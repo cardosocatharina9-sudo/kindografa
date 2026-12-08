@@ -1,2 +1,2 @@
 # kindografa
-Minha biblioteca e meu pet
+Minha biblioteca
