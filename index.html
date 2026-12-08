@@ -202,6 +202,12 @@ body.account-gate .app{margin:0;min-height:100dvh}body.account-gate .view{max-wi
 .book-editor-compact .edition img,.book-editor-compact .cover-placeholder-mini{grid-row:1/4;align-self:center;width:37px;height:55px;object-fit:cover;margin:0}
 .book-editor-compact .edition strong{grid-column:2;font-size:.75rem;line-height:1.3}
 .book-editor-compact .edition small{grid-column:2;font-size:.67rem;line-height:1.35}
+.author-memory-field{min-width:0}
+.book-editor-compact .author-memory{margin-top:7px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);color:var(--ink)}
+.book-editor-compact .author-memory-label{margin:0;padding:8px 10px 6px;font-size:.7rem;line-height:1.4;color:var(--muted)}
+.book-editor-compact #author-memory-options{max-height:190px;overflow:auto;overscroll-behavior:contain}
+.book-editor-compact .author-memory-option{display:block;width:100%;min-height:40px;border:0;border-radius:0;background:transparent;color:var(--ink);padding:9px 11px;text-align:left;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.book-editor-compact .author-memory-option:hover,.book-editor-compact .author-memory-option[aria-selected=true]{background:var(--sage-light);color:var(--ink)}
 .book-editor-compact .form-error{margin:14px 0 0;font-size:.8rem}
 @media(max-width:560px){
   .dialog:has(.book-editor-compact){width:calc(100% - 18px);max-height:calc(100dvh - 18px);border-radius:15px}
@@ -243,6 +249,9 @@ body.account-gate .app{margin:0;min-height:100dvh}body.account-gate .view{max-wi
   .dialog:has(.book-editor-compact){width:100%;max-height:none;border:0}
   .dialog:has(.book-editor-compact) .dialog-body{padding:0}
 }
+
+/* Explica a abrangência do total sem misturar páginas do diário. */
+.home-pages-note{margin:-6px 0 26px;line-height:1.5}
 
 /* Small shared layout for the experiences; reading forms stay compact. */
 .feature-tabs{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:4px;margin:0 0 24px}
@@ -381,6 +390,64 @@ body.account-gate .app{margin:0;min-height:100dvh}body.account-gate .view{max-wi
 .lab-comparison>.btn{font-size:.73rem;margin-top:9px;padding-left:0}
 .lab-compare-result strong{font-size:.86rem;line-height:1.6;display:block;overflow-wrap:anywhere}
 .lab-compare-result .field-help{margin:9px 0 14px}
+/* Memories use one plain-language view at a time. */
+.lab-memory-shell{min-width:0}
+.lab-memory-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:7px 0 19px}
+.lab-memory-tab{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:17px 18px;display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;line-height:1.4}
+.lab-memory-tab strong{font-size:.92rem;font-weight:650}
+.lab-memory-tab span{font-size:.76rem;color:var(--muted)}
+.lab-memory-tab:hover{background:var(--paper)}
+.lab-memory-tab.active{background:var(--sage-light);border-color:var(--sage);box-shadow:inset 0 -3px 0 var(--sage)}
+.lab-memory-header{justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 22px}
+.lab-memory-header>.field-help{margin:0;flex:1;min-width:200px}
+.lab-memory-header>.lab-select-label{width:175px;flex:0 0 175px}
+.lab-memory-section-head{margin:0 0 22px}
+.lab-memory-section-head h2{font-size:1.65rem;margin-bottom:8px}
+.lab-memory-section-head p{max-width:690px;line-height:1.65}
+.lab-memory-shell .lab-era-section{margin:0 0 26px}
+.lab-memory-shell .lab-era h3{font-size:1.55rem;text-transform:capitalize;margin-bottom:9px}
+.lab-memory-insight{display:inline-block;padding:6px 10px;margin:0 0 12px;border-radius:8px;background:var(--sage-light);color:var(--ink);font-size:.75rem;line-height:1.45}
+.lab-memory-shell .lab-era-books{gap:17px;padding:4px 3px 10px;align-items:flex-start}
+.lab-memory-shell .lab-era-books>button{width:92px;flex-basis:92px;color:var(--ink);display:flex;align-items:flex-start;flex-direction:column;gap:7px;text-align:left}
+.lab-memory-shell .lab-era-books>button .cover-wrap{width:65px}
+.lab-memory-book-title{font-size:.74rem;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lab-memory-book-rating{font-size:.7rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere;max-width:100%}
+.lab-memory-undated{margin:20px 0 0;padding:23px 25px}
+.lab-memory-undated h3{font-size:1.15rem;margin-bottom:9px}
+.lab-memory-undated>.small{max-width:660px;line-height:1.6}
+.lab-memory-empty{padding:32px;text-align:center;border-style:dashed}
+.lab-memory-empty h3{font:1.5rem Georgia,serif;line-height:1.3;margin-bottom:12px}
+.lab-memory-empty p{max-width:490px;margin:0 auto 19px;font-size:.85rem;color:var(--muted);line-height:1.7}
+.lab-memory-cat{display:block;width:72px;margin:0 auto 17px;color:var(--ink)}
+.lab-memory-cat svg{max-height:70px;width:100%}
+.lab-memory-filters{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:15px;margin:0 0 23px;max-width:700px}
+.lab-memory-reference{display:flex;gap:16px;align-items:center;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:21px;min-width:0}
+.lab-memory-reference>.cover-wrap,.lab-memory-reference>.lab-simple-cover{width:60px;flex:0 0 60px}
+.lab-memory-reference>div:last-child{min-width:0}
+.lab-memory-reference h3{font-size:1.04rem;line-height:1.35;margin:5px 0;overflow-wrap:anywhere}
+.lab-memory-reference p{margin:0;overflow-wrap:anywhere}
+.lab-memory-reference .btn{margin-top:7px}
+.lab-memory-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.lab-connection-card{display:flex;gap:13px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.lab-connection-card>.cover-wrap,.lab-connection-card>.lab-simple-cover{width:48px;flex:0 0 48px}
+.lab-connection-card>div:last-child{min-width:0;flex:1}
+.lab-connection-card h3{font-size:.95rem;line-height:1.35;margin:0 0 5px;overflow-wrap:anywhere}
+.lab-connection-card p{margin:0;overflow-wrap:anywhere}
+.lab-connection-card .row{gap:5px 12px}
+.lab-connection-card .btn{font-size:.73rem;white-space:normal;text-align:left}
+.lab-connection-reasons{list-style:none;padding:0;margin:12px 0;font-size:.75rem;line-height:1.6;color:var(--muted)}
+.lab-connection-reasons li{overflow-wrap:anywhere}
+.lab-memory-next{margin-top:24px;padding-top:23px;border-top:1px solid var(--line)}
+.lab-memory-next h3{font-size:1rem;margin-bottom:8px}
+.lab-memory-next p{line-height:1.6;max-width:650px}
+.lab-memory-empty-inline{padding:20px 0}
+.lab-memory-empty-inline h3{font-size:1.05rem;line-height:1.4}
+.lab-memory-empty-inline p{max-width:650px;line-height:1.65}
+.lab-memory-shell .lab-review-list{margin-top:0}
+.lab-memory-shell .lab-review-list article>.cover-wrap,.lab-memory-shell .lab-review-list article>.lab-simple-cover{width:46px;flex:0 0 46px}
+.lab-memory-shell .lab-review-list .lab-memory-rating-line{margin-top:7px;font-size:.81rem;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:950px){.lab-memory-links{grid-template-columns:1fr}}
+@media(max-width:680px){.lab-memory-tabs{gap:7px}.lab-memory-tab{padding:13px 9px;border-radius:10px;text-align:center;align-items:center}.lab-memory-tab strong{font-size:.79rem}.lab-memory-tab span{display:none}.lab-memory-header{gap:12px;margin-bottom:21px}.lab-memory-header>.field-help{flex-basis:100%;min-width:0}.lab-memory-header>.lab-select-label{flex:1;width:100%}.lab-memory-section-head h2{font-size:1.45rem}.lab-memory-shell .lab-era h3{font-size:1.35rem}.lab-memory-undated{padding:20px}.lab-memory-shell .lab-era-books>button{width:80px;flex-basis:80px}.lab-memory-shell .lab-era-books>button .cover-wrap{width:57px}.lab-memory-shell .lab-era-books{gap:12px}.lab-memory-empty{padding:25px 20px}.lab-memory-filters{grid-template-columns:1fr;gap:12px}.lab-memory-reference{padding:14px;gap:12px}.lab-memory-reference>.cover-wrap{width:49px;flex-basis:49px}.lab-connection-card{padding:14px;gap:12px}.lab-memory-shell .lab-review-list article{gap:12px;flex-wrap:wrap}.lab-memory-shell .lab-review-list article>.grow{flex-basis:calc(100% - 60px)}.lab-memory-shell .lab-review-list article>.btn{margin-left:58px}.lab-memory-shell .lab-review-list h3{font-size:.86rem}}
 @media(max-width:1100px){.lab-discovery-grid{grid-template-columns:1fr}.lab-discovery-grid h2{max-width:none}.lab-blind-card{min-height:0}.lab-transition>.field-help{min-height:0}.lab-network{height:430px}}
 @media(max-width:680px){.lab-book-grid{grid-template-columns:1fr}.lab-network{display:none}.lab-network-section>.lab-select-label{margin-top:17px;max-width:none}.lab-network-section>h3{margin-top:22px}.lab-network-section>.row>.lab-select-label{width:100%}.lab-link-list li{flex-wrap:wrap;gap:7px}.lab-link-list li>div{flex:0 0 100%;margin-bottom:3px}.lab-link-list .btn{padding:7px 10px}.lab-memory-header{margin-top:0;justify-content:flex-start}.lab-memory-header>.lab-select-label{width:100%}.lab-review-invite{gap:14px;align-items:flex-start}.lab-review-symbol{width:42px;flex-basis:42px}.lab-review-invite .row{gap:7px}.lab-review-invite h2{font-size:1.45rem}.lab-review-invite .btn{font-size:.74rem;white-space:normal}.lab-discovery-grid>.card,.lab-network-section,.lab-trail,.lab-review-collection{padding:21px}.lab-era{padding:20px}.lab-era-timeline{padding-left:16px;margin-left:6px}.lab-era-dot{left:-24px;top:26px;width:12px;height:12px}.lab-era h3{font-size:1.45rem}.lab-era-books{gap:10px}.lab-book-card{padding:15px;gap:13px}.lab-book-card>.cover-wrap,.lab-book-card>.lab-simple-cover{width:64px;flex-basis:64px}.lab-trail>ol>li{gap:8px}.lab-trail .lab-book-card{padding:13px;gap:10px}.lab-trail .lab-book-card>.cover-wrap{width:49px;flex-basis:49px}.lab-trail .lab-book-card h3{font-size:.95rem}.lab-trail .lab-step{width:25px;height:25px;flex-basis:25px}.lab-trail>ol>li:not(:last-child):before{left:12px}.lab-history>ol>li>div{flex-wrap:wrap;gap:3px 10px}}
 @media(prefers-reduced-motion:reduce){.lab-era-books>button{transition:none}}
@@ -415,7 +482,7 @@ body.account-gate .app{margin:0;min-height:100dvh}body.account-gate .view{max-wi
 .story-adventure-copy h3{font-size:22px;font-family:var(--font-display,Georgia,serif);line-height:1.2;margin:6px 0 11px}.story-adventure-copy .story-button{margin-top:17px}
 .story-episodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .story-episode{display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:1fr auto;gap:3px 7px;align-content:start;min-height:91px;text-align:left;background:var(--story-paper);border:1px solid var(--story-line);padding:12px 9px;border-radius:10px 7px 12px 9px;color:inherit;font:inherit;cursor:pointer;min-width:0}.story-episode>span{grid-row:1/3;font-size:11px;opacity:.55;font-weight:600;padding-top:1px}.story-episode strong{font-size:12px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.story-episode small{font-size:9px;opacity:.65;margin-top:4px}.story-episode.is-open:hover{border-color:var(--accent,#768568);background:#92a27f10}.story-episode.is-seen{background:#92a27f15}.story-episode.is-locked{opacity:.5;cursor:default;border-style:dashed}
-.story-chapter .story-eyebrow{display:block;margin-bottom:15px}.story-chapter-scene{aspect-ratio:1.8;max-width:560px;margin:0 auto 20px;min-height:225px}.story-chapter-scene .story-scene-cat{width:45%;left:20%;max-width:260px}.story-chapter-scene .story-scene-prop{right:14%;width:20%;height:47%}.story-chapter>p{font-size:17px;line-height:1.85;max-width:56ch;margin:0 auto;color:inherit}.story-chapter>.story-footnote{margin:15px auto 0;max-width:56ch}
+.story-chapter .story-eyebrow{display:block;margin-bottom:15px}.story-chapter-scene{aspect-ratio:1.8;max-width:560px;margin:0 auto 20px;min-height:225px}.story-chapter-scene .story-scene-cat{width:45%;left:20%;max-width:260px}.story-chapter-scene .story-scene-prop{right:14%;width:20%;height:47%}.story-chapter>p{font-size:17px;line-height:1.85;max-width:56ch;margin:0 auto;color:inherit}.story-chapter>p+p{margin-top:15px}.story-chapter>.story-footnote{margin:15px auto 0;max-width:56ch}
 .story-comic{background:var(--story-paper);margin-top:26px;border-top:1px dashed var(--story-line);padding-top:24px}.story-comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.story-panel{position:relative;min-width:0;min-height:310px;padding:22px 19px 19px;border:1.5px solid var(--story-ink);border-radius:9px 14px 9px 13px;background:var(--story-paper);display:flex;flex-direction:column}.story-panel:nth-child(even){transform:rotate(.25deg)}.story-panel:nth-child(odd){transform:rotate(-.2deg)}.story-panel-opening{background:#9ba98412}.story-panel-rating{background:#c68b6a12}.story-panel-memory{background:#a999be12}.story-panel-number{position:absolute;right:12px;top:12px;font-size:10px;opacity:.55}.story-panel h3{font-family:var(--font-display,Georgia,serif);font-size:21px;line-height:1.25;margin:0 18px 13px 0;letter-spacing:-.015em}.story-panel p{font-size:12px;line-height:1.65;margin:13px 0 0;overflow-wrap:anywhere}.story-comic-cat{height:160px;display:flex;align-items:center;justify-content:center}.story-comic-cat>svg{height:100%;max-width:100%}.story-comic-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-content:start}.story-comic-book{min-width:0;padding:0;border:none;background:none;color:inherit;cursor:pointer;font:inherit;text-align:left;display:grid;grid-template-columns:48px minmax(0,1fr);gap:7px;align-items:center}.story-comic-book .cover-wrap{width:48px;height:71px;min-width:0;margin:0;aspect-ratio:auto}.story-comic-book .cover-wrap img{width:100%;height:100%;object-fit:cover}.story-comic-book .cover-fallback{font-size:5px;padding:3px}.story-comic-book .cover-fallback svg{max-height:25px}.story-comic-book>span{font-size:10px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.story-cover-card{background:var(--surface,#f1f0e7);font-size:9px;line-height:1.4;min-height:70px;padding:5px;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center}.story-cover-card span{font-size:8px;margin-top:5px}.story-comic-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-height:185px}.story-comic-empty>.story-object{height:90px}.story-comic-empty p{text-align:center}.story-comic-more{font-size:11px;margin-top:15px;line-height:1.6}.story-comic-more summary{cursor:pointer}.story-comic-more ul{padding-left:20px;margin:7px 0}.story-rating-wrap{display:flex;align-items:center;gap:10px;min-height:125px;margin:10px 0}.story-rating-wrap .story-object{width:83px;height:95px;flex-shrink:0}.story-big-rating{font-size:clamp(23px,4vw,40px);font-weight:650;line-height:1.2;min-width:0;overflow-wrap:anywhere;max-height:142px;overflow:auto;padding-right:2px}.story-big-rating small{font-size:14px;opacity:.65;margin-left:5px;white-space:nowrap}.story-memory-objects{display:flex;justify-content:center;gap:6px;height:110px;align-items:center;margin:8px 0}.story-memory-objects>span{height:100px;width:85px;min-width:0}.story-memory-objects>.story-object{height:100px}.story-panel .story-footnote{font-size:10px;margin-top:10px}
 body.dark .story-room,body.dark .story-adventure-scene{background:repeating-linear-gradient(0deg,transparent,transparent 26px,#7d887e10 27px,#7d887e10 28px),#2b3029}body.dark .story-object{filter:brightness(.85)}body.dark .story-panel{border-color:#a6aa98}body.dark .story-panel-opening{background:#2e372a}body.dark .story-panel-rating{background:#382d26}body.dark .story-panel-memory{background:#332e3b}
 @media(max-width:1000px){.story-episodes{grid-template-columns:repeat(2,minmax(0,1fr))}.story-adventure-preview{grid-template-columns:minmax(170px,.8fr) minmax(0,1fr);gap:17px}.story-section{padding:20px}.story-section-head{gap:13px}}
@@ -445,11 +512,11 @@ body.dark .story-room,body.dark .story-adventure-scene{background:repeating-line
 @media(max-width:520px){.kindle-row{gap:10px}.kindle-pick{gap:8px}.kindle-book-text h3{font-size:14px}.kindle-row .cover-wrap{width:38px;min-width:38px;height:55px}.kindle-controls{margin:16px 0}.kindle-help{padding:11px}}
 
 /* Room palettes live with the scene, so labels and illustrations remain readable at night. */
-.pet-house-scene,.house-controls,.house-object-detail,.house-object-svg{--house-ink:#3b4031;--house-paper:#fffdf3;--house-object:#f7f0dc;--house-wall:#f5f0e5;--house-floor:#e9dec9;--house-furniture:#d4dbbf;--house-accent:#a5b389;--house-line:#c5bea8;--house-sky:#e9eee5;--house-sun:#d4b777;--house-water:#6f989e;--house-rug:#dce1c9;--house-deep:#454b3b;--house-garden:#dce2c9}
+.pet-house-scene,.house-controls,.house-object-detail,.house-object-svg{--house-ink:#3b4031;--house-paper:#fffdf3;--house-object:#f7f0dc;--house-wall:#f5f0e5;--house-floor:#e9dec9;--house-furniture:#d4dbbf;--house-accent:#a5b389;--house-line:#c5bea8;--house-sky:#e9eee5;--house-sun:#d4b777;--house-water:#6f989e;--house-rug:#dce1c9;--house-deep:#454b3b;--house-garden:#dce2c9;--house-trim:#e7ddc9;--house-panel:#e9e9dc;--house-curtain:#dfcfb5;--house-hill:#bfcdb4;--house-cloud:#fffdf2;--house-shadow:#4e523e;--house-metal:#99805a}
 .pet-house-scene{margin:0;min-width:0;background:var(--surface);color:var(--ink);position:relative}
-.house-palette-sage{--house-wall:#edf0e4;--house-floor:#dedfc8;--house-furniture:#c6d1b2;--house-rug:#e8dec4}
-.house-palette-rose{--house-wall:#f5e9e1;--house-floor:#e9d5c6;--house-furniture:#e0bfb1;--house-accent:#b28d76;--house-rug:#dddac6}
-.house-palette-lavender{--house-wall:#efebf3;--house-floor:#dfd7e3;--house-furniture:#c5bad4;--house-accent:#a293b4;--house-rug:#e7dfcc}
+.house-palette-sage{--house-wall:#edf0e4;--house-floor:#dedfc8;--house-furniture:#c6d1b2;--house-rug:#e8dec4;--house-trim:#d3d7ba;--house-panel:#e3e8d7;--house-curtain:#d9cbaa}
+.house-palette-rose{--house-wall:#f5e9e1;--house-floor:#e9d5c6;--house-furniture:#e0bfb1;--house-accent:#b28d76;--house-rug:#dddac6;--house-trim:#ecd6c4;--house-panel:#ecdcd2;--house-curtain:#d4ab9d;--house-hill:#c8c9ab}
+.house-palette-lavender{--house-wall:#efebf3;--house-floor:#dfd7e3;--house-furniture:#c5bad4;--house-accent:#a293b4;--house-rug:#e7dfcc;--house-trim:#ddd3e4;--house-panel:#e7dfeb;--house-curtain:#c7b8d3;--house-hill:#c4c6b8}
 .house-scene-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--sage) var(--soft);overscroll-behavior-x:contain;padding:2px 8px 0}
 .house-scene-scroll:focus-visible{outline:2px solid var(--sage);outline-offset:-3px}
 .house-scene-svg{width:100%;height:auto;display:block;overflow:visible;max-width:none!important}
@@ -483,13 +550,41 @@ body.dark .story-room,body.dark .story-adventure-scene{background:repeating-line
 .house-object-detail{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:start;color:var(--ink)}.house-object-detail .eyebrow{font-size:.6rem;line-height:1.6;margin-bottom:10px}.house-object-detail h3{font:400 1.5rem/1.2 Georgia,serif;overflow-wrap:anywhere}.house-object-detail p{font-size:.82rem;line-height:1.7}.house-object-portrait{background:var(--paper);border:1px dashed var(--line);border-radius:44% 47% 43% 49%;padding:17px 10px;transform:rotate(-3deg)}.house-object-portrait svg{width:100%;display:block}.house-object-svg{overflow:visible}.house-location{display:inline-flex;align-items:center;gap:6px;background:var(--sage-light);color:var(--sage-dark);border-radius:99px;padding:6px 12px 6px 8px;font-size:.72rem}.house-location svg{width:22px;height:22px}.house-object-detail .house-waiting{font-size:.73rem;color:var(--muted);margin-top:13px;margin-bottom:0}
 .pet-house-scene.is-compact .house-scene-caption{padding:0 13px 12px;gap:10px}.pet-house-scene.is-compact .house-scene-room{font-size:.91rem}.pet-house-scene.is-compact .house-scene-room>.house-room-icon{width:29px;height:29px}.pet-house-scene.is-compact .house-scene-note{font-size:.61rem;max-width:150px}.pet-house-scene.is-compact .house-scene-room small{font-size:.6rem}
 #pet-preview:has(.pet-house-scene){padding-top:0;overflow:auto;max-height:360px!important}#pet-preview .house-scene-svg{max-height:290px}#pet-preview .house-scene-caption{padding-bottom:10px}
-body.dark .pet-house-scene,body.dark .house-controls,body.dark .house-object-detail,body.dark .house-object-svg{--house-ink:#e3e2c9;--house-paper:#f8f4df;--house-object:#62684c;--house-wall:#353c30;--house-floor:#454734;--house-furniture:#586246;--house-accent:#a4b67d;--house-line:#60684e;--house-sky:#354a45;--house-sun:#c6b17a;--house-water:#a0c5c4;--house-rug:#65704d;--house-deep:#333c34;--house-garden:#485840}
-body.dark .house-palette-rose{--house-wall:#443833;--house-floor:#514438;--house-furniture:#755b4b;--house-accent:#cfad8e;--house-rug:#6c6b4f}
-body.dark .house-palette-lavender{--house-wall:#393646;--house-floor:#454151;--house-furniture:#665a77;--house-accent:#b7a6ce;--house-rug:#6b6558}
-body.dark .house-palette-sage{--house-wall:#343f30;--house-floor:#424c34;--house-furniture:#56694a}
+body.dark .pet-house-scene,body.dark .house-controls,body.dark .house-object-detail,body.dark .house-object-svg{--house-ink:#e3e2c9;--house-paper:#f8f4df;--house-object:#62684c;--house-wall:#353c30;--house-floor:#454734;--house-furniture:#586246;--house-accent:#a4b67d;--house-line:#60684e;--house-sky:#354a45;--house-sun:#c6b17a;--house-water:#a0c5c4;--house-rug:#65704d;--house-deep:#333c34;--house-garden:#485840;--house-trim:#566047;--house-panel:#3b4434;--house-curtain:#6e7051;--house-hill:#426050;--house-cloud:#b7cebc;--house-shadow:#1d281f;--house-metal:#d0b985}
+body.dark .house-palette-rose{--house-wall:#443833;--house-floor:#514438;--house-furniture:#755b4b;--house-accent:#cfad8e;--house-rug:#6c6b4f;--house-trim:#725849;--house-panel:#514038;--house-curtain:#8e6a58;--house-hill:#59634c}
+body.dark .house-palette-lavender{--house-wall:#393646;--house-floor:#454151;--house-furniture:#665a77;--house-accent:#b7a6ce;--house-rug:#6b6558;--house-trim:#625569;--house-panel:#454052;--house-curtain:#78688a;--house-hill:#565f62}
+body.dark .house-palette-sage{--house-wall:#343f30;--house-floor:#424c34;--house-furniture:#56694a;--house-trim:#596849;--house-panel:#3b4b34;--house-curtain:#7b7952}
 body.dark .pet-room:has(.pet-house-scene){background:var(--surface)}body.dark .pet-room:has(.pet-house-scene) .pet-bubble{color:var(--ink);background:var(--paper);border-color:var(--line)}body.dark .pet-room:has(.pet-house-scene) .pet-status .tag{background:var(--sage-light);color:var(--sage-dark)}
 @media(max-width:600px){.house-controls{padding:21px 18px}.house-controls-intro h3{font-size:1.23rem}.house-controls-intro p{font-size:.74rem}.house-book-count{min-width:54px;height:54px}.house-book-count>b{font-size:1.5rem}.house-next-room{padding:12px 10px;gap:9px}.house-next-room strong{font-size:.74rem}.house-growth-dots{gap:3px}.house-growth-dots i{width:6px;height:6px}.house-plan-rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.house-room-choice{display:grid;justify-items:start;gap:5px;padding:10px 8px}.house-room-choice strong{font-size:.67rem}.house-room-choice small{font-size:.57rem}.house-room-choice .house-room-icon{width:28px;height:28px}.house-plan-floor{padding:9px 8px 10px}.house-blueprint>summary{font-size:.72rem}.house-plan-count{font-size:.59rem}.house-scene-caption{padding:1px 18px 17px;gap:12px}.house-scene-note{font-size:.62rem;max-width:150px}.house-scene-room{font-size:.96rem}.house-scene-room>.house-room-icon{width:32px;height:32px}.pet-room:has(.pet-house-scene){padding-top:58px}.pet-room:has(.pet-house-scene) .pet-status{top:18px;left:17px}.pet-room:has(.pet-house-scene) .pet-bubble{top:11px;right:17px;max-width:58%;font-size:.65rem}.house-object-detail{grid-template-columns:85px 1fr;gap:15px}.house-object-portrait{padding:14px 4px}.house-object-detail h3{font-size:1.28rem}.house-object-detail p{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.house-plan-count>span{transition:none}}
+
+/* Navigation is part of the room's floor, outside the object's hit areas. */
+.house-scene-stage{position:relative;isolation:isolate;min-height:255px}
+.house-room-navigation{position:absolute;z-index:3;left:28px;right:28px;bottom:22px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;max-width:440px;margin-inline:auto;padding:7px 8px;border:1px solid var(--house-line);border-radius:13px 17px 12px 16px;background:var(--surface);color:var(--ink);box-shadow:2px 3px 0 color-mix(in srgb,var(--house-shadow) 13%,transparent)}
+.house-room-arrow{display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1px solid var(--line);border-radius:50% 45% 49% 46%;background:var(--paper);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:background .15s,transform .15s}
+.house-room-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.house-room-arrow:hover:not(:disabled){background:var(--sage-light);transform:translateY(-1px)}
+.house-room-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.house-room-arrow:disabled{opacity:.34;cursor:default}
+.house-room-current{display:grid;gap:5px;min-width:0;text-align:center}
+.house-room-current strong{font:400 1.08rem/1.2 Georgia,serif;overflow-wrap:anywhere}
+.house-room-current span{font:400 .65rem/1.4 system-ui,sans-serif;color:var(--muted)}
+.house-room-navigation.is-static{grid-template-columns:1fr;max-width:280px;pointer-events:none}
+.house-night-mark{display:none}body.dark .house-day-mark{display:none}body.dark .house-night-mark{display:inline}
+.pet-house-scene.is-compact .house-room-navigation{left:18px;right:18px;bottom:14px;gap:7px;padding:5px 6px}
+.pet-house-scene.is-compact .house-room-current strong{font-size:.94rem}
+.pet-house-scene.is-compact .house-room-current span{font-size:.59rem}
+.house-scene-caption{padding-top:5px;align-items:flex-start}.house-scene-room{font-size:.9rem;min-width:0;flex-shrink:1}.house-scene-room small{max-width:235px;line-height:1.5}.house-scene-note{padding-top:4px}
+#pet-preview .house-scene-stage{min-height:235px}#pet-preview .house-room-navigation{bottom:7px}#pet-preview .house-room-current span{font-size:.6rem}
+@media(max-width:600px){.house-scene-stage{min-height:264px}.house-room-navigation{left:17px;right:17px;bottom:13px;padding:5px 6px;gap:6px}.house-room-current strong{font-size:.95rem}.house-room-current span{font-size:.59rem}.house-scene-caption{gap:10px;padding-inline:17px}.house-scene-room{font-size:.8rem}.house-scene-room small{font-size:.61rem;max-width:155px}.house-scene-note{font-size:.61rem;max-width:118px}.house-scene-room>.house-room-icon{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.house-room-arrow{transition:none}.house-room-arrow:hover:not(:disabled){transform:none}}
+
+/* A cena principal agora é interativa e precisa do espaço completo do cômodo. */
+.hero-art .pet-house-scene{width:100%;pointer-events:auto;align-self:center}
+.hero-art .house-scene-svg{width:100%;height:auto;max-height:none;margin:0}
+.hero-art .house-room-arrow svg{width:20px;height:20px;max-height:none;margin:0}
+.hero-art .house-scene-room>.house-room-icon{width:30px;height:30px;max-height:none;margin:0}
+@media(max-width:480px){.hero-art{height:auto;min-height:0;margin:0;padding:10px 0 8px;align-items:stretch;justify-content:center;pointer-events:auto}.hero-art .house-scene-stage{min-height:260px}.hero-art .house-scene-caption{padding-bottom:12px}}
 
 /* Kindógrafa · legibilidade do tema noturno.
    As variáveis de cor vivem no body; declarar color aqui evita herdar
@@ -573,6 +668,31 @@ body.dark .hero-copy { color-scheme: light; }
       return true;
     });
   }
+  function normalizedAuthorHistory(history) {
+    if (history === undefined) return [];
+    if (!Array.isArray(history)) throw new Error('O histórico de autores está inválido. Sua biblioteca foi preservada.');
+    const names = [], seen = new Set();
+    for (const value of history) {
+      if (typeof value !== 'string') throw new Error('Há um nome inválido no histórico de autores. Sua biblioteca foi preservada.');
+      const name = value.trim().replace(/\s+/g, ' '), key = norm(name);
+      if (!key) throw new Error('Há um nome vazio no histórico de autores. Sua biblioteca foi preservada.');
+      if (!seen.has(key)) { seen.add(key); names.push(name); }
+    }
+    return names;
+  }
+  function authorNames(state) {
+    const history = normalizedAuthorHistory(state?.authorHistory);
+    // Legacy books were appended when saved. Their timestamps take precedence
+    // when available; sorting a separate list never rearranges the library.
+    const books = (Array.isArray(state?.books) ? state.books : []).map((book, index) => ({
+      name: typeof book?.author === 'string' ? book.author.trim().replace(/\s+/g, ' ') : '', index,
+      time: Date.parse(book?.updatedAt) || Date.parse(book?.createdAt) || 0
+    })).filter(book => book.name).sort((a, b) => b.time - a.time || b.index - a.index);
+    return normalizedAuthorHistory([...history, ...books.map(book => book.name)]);
+  }
+  function rememberAuthor(history, name) {
+    return normalizedAuthorHistory([name, ...normalizedAuthorHistory(history)]);
+  }
   function validDate(value) {
     const s = text(value);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -621,7 +741,11 @@ body.dark .hero-copy { color-scheme: light; }
     const xx = xf.padEnd(length, '0'), yy = yf.padEnd(length, '0');
     return xx === yy ? 0 : xx < yy ? -1 : 1;
   }
-  const displayRating = value => rating(value).replace('.', ',');
+  function roundRating(value) {
+    if (value != null && typeof value !== 'string' && typeof value !== 'number') throw new Error('A nota deve ser um número entre 0 e 5.');
+    return meanRating([rating(value)], 2);
+  }
+  const displayRating = value => roundRating(value).replace('.', ',');
   function safeCover(value) {
     const source = text(value).trim();
     if (!source || source.length > 250000) return '';
@@ -646,13 +770,13 @@ body.dark .hero-copy { color-scheme: light; }
     const str = rounded.toString().padStart(precision + 1, '0');
     return precision ? str.slice(0, -precision) + '.' + str.slice(-precision) : str;
   }
-  function criteriaRating(book, digits = 3) {
+  function criteriaRating(book, digits = 2) {
     return meanRating(CRITERIA.map((_, i) => rating(book['c' + i] ?? book['criterion' + i])), digits);
   }
   function defaults() {
     return {
       schemaVersion: VERSION, schema: VERSION,
-      books: [], logs: [],
+      books: [], logs: [], authorHistory: [],
       pet: {name: 'Mochi', color: '#d6ae87', room: 'sage', accessory: 'none', lastCare: '', adoptedAt: today(),
         pattern: 'solid', hat: 'none', glasses: false, neck: 'none', neckColor: '#b97860', toy: 'yarn', decoration: 'cozy'},
       goal: 24, goals: {}, dark: false,
@@ -685,7 +809,8 @@ body.dark .hero-copy { color-scheme: light; }
     b.author = text(raw.author).trim();
     b.status = status(raw.status);
     b.ratingMode = raw.ratingMode === 'criteria' ? 'criteria' : 'manual';
-    b.rating = b.ratingMode === 'criteria' ? '' : rating(raw.rating);
+    try { b.rating = rating(raw.rating); }
+    catch (error) { if (b.ratingMode !== 'criteria') throw error; b.rating = ''; }
     b.year = text(raw.year).trim();
     b.fav = raw.fav === true || raw.fav === 1;
     for (const key of ['genre', 'themes', 'country', 'setting', 'language', 'published', 'publisher', 'isbn', 'series', 'volume', 'started', 'finished', 'stopped', 'notes', 'quotes', 'characters', 'letter', 'rereads', 'cover']) {
@@ -698,7 +823,9 @@ body.dark .hero-copy { color-scheme: light; }
     b.totalChapters = count(raw.totalChapters ?? raw.chapters, 'Total de capítulos', {blank: true});
     for (let i = 0; i < CRITERIA.length; i++) b['c' + i] = rating(raw['c' + i] ?? raw['criterion' + i]);
     b.ratingComputed = criteriaRating(b);
-    if (b.ratingMode === 'criteria') b.rating = b.ratingComputed;
+    // Reading a saved library must not rewrite the precision of an older note.
+    // Explicit book validation still computes new criteria ratings below.
+    if (b.ratingMode === 'criteria' && b.rating === '') b.rating = b.ratingComputed;
     // Datas de criação podem ser recuperadas de IDs numéricos antigos; o término nunca é inventado.
     const timestamp = Number(raw.id);
     b.createdAt = text(raw.createdAt) || (Number.isFinite(timestamp) && timestamp >= 946684800000 && timestamp <= Date.now() + 86400000 ? new Date(timestamp).toISOString() : '');
@@ -761,6 +888,7 @@ body.dark .hero-copy { color-scheme: light; }
     const d = defaults();
     const state = {...raw, schemaVersion: VERSION, schema: VERSION};
     state.books = raw.books.map(normalizeBook);
+    state.authorHistory = authorNames(state);
     state.logs = (raw.logs || []).map(normalizeLog);
     for (const [list, label] of [[state.books, 'livros'], [state.logs, 'sessões']]) {
       const ids = new Set();
@@ -866,6 +994,7 @@ body.dark .hero-copy { color-scheme: light; }
       contexts.set(store, {basePrimary: serialized, rawBackup: serialized, sourceKey: KEY, migrated: false, blocked: false});
       state.schemaVersion = VERSION;
       state.schema = VERSION;
+      state.authorHistory = [...safe.authorHistory];
       state.updatedAt = safe.updatedAt;
       return {ok: true, error: ''};
     } catch (e) {
@@ -993,6 +1122,7 @@ body.dark .hero-copy { color-scheme: light; }
   function merge(current, incoming) {
     const state = normalize(clone(current), {strict: true});
     const addition = normalize(incoming, {strict: true});
+    state.authorHistory = normalizedAuthorHistory([...state.authorHistory, ...addition.authorHistory]);
     const ids = new Map(state.books.map(b => [b.id, b]));
     const keyFor = b => [norm(b.title), norm(b.author), norm(b.isbn).replace(/[^0-9x]/g, '')].join('|');
     const editions = new Map(state.books.map(b => [keyFor(b), b.id]));
@@ -1018,8 +1148,8 @@ body.dark .hero-copy { color-scheme: light; }
     }
     return {state, addedBooks, addedLogs, skippedBooks, skippedLogs, conflicts};
   }
-  global.KCore = Object.freeze({KEY, VERSION, STATUS, LIMITS, STAGES, CRITERIA, MAX_RATING_DECIMALS, defaults, normalize, load, persist, today, uid, norm, tags,
-    validDate, dateNumber, rating, ratingCompare, displayRating, meanRating, criteriaRating, safeCover, validateBook, validateLog,
+  global.KCore = Object.freeze({KEY, VERSION, STATUS, LIMITS, STAGES, CRITERIA, MAX_RATING_DECIMALS, defaults, normalize, load, persist, today, uid, norm, tags, authorNames, rememberAuthor,
+    validDate, dateNumber, rating, roundRating, ratingCompare, displayRating, meanRating, criteriaRating, safeCover, validateBook, validateLog,
     completedYear, actualFinished, stats, petState, wrappedOffer, merge});
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2546,8 +2676,8 @@ global.KAuthorMetadata=Object.freeze({enrich,local,refsFor,seedFor,countryClaims
     const conflict=info.sync==='conflict',syncing=info.sync==='syncing';
     return `<section class="account-banner is-${esc(info.sync)}" aria-live="polite"><div>${syncState(info)}</div>${syncing?'':button(conflict?'Revisar versões':'Tentar sincronizar',conflict?'account-conflict':'account-sync','small')}</section>`;
   }
-  function countsCard(title,books,logs,kind=''){
-    return `<section class="account-version ${esc(kind)}"><h3>${esc(title)}</h3><dl><div><dt>Livros</dt><dd>${count(books)}</dd></div><div><dt>Registros de leitura</dt><dd>${count(logs)}</dd></div></dl></section>`;
+  function countsCard(title,books,logs,kind='',authors){
+    return `<section class="account-version ${esc(kind)}"><h3>${esc(title)}</h3><dl><div><dt>Livros</dt><dd>${count(books)}</dd></div><div><dt>Registros de leitura</dt><dd>${count(logs)}</dd></div>${authors!=null?`<div><dt>Autores lembrados</dt><dd>${count(authors)}</dd></div>`:''}</dl></section>`;
   }
   function conflict(raw={}){
     const info=obj(raw),local=obj(info.local),cloud=obj(info.cloud);
@@ -2556,7 +2686,7 @@ global.KAuthorMetadata=Object.freeze({enrich,local,refsFor,seedFor,countryClaims
   }
   function migration(raw={}){
     const info=obj(raw);
-    return `<div class="account-review"><div class="account-review-intro"><div class="account-review-cat">${cat('reading')}</div><div><h3>Levar estas histórias para sua conta?</h3><p class="small muted">Revise os registros locais e confirme que eles são seus antes de importá-los.</p></div></div><p class="account-email-label">${esc(info.email||'Conta conectada')}</p><div class="account-version-grid">${countsCard('Biblioteca deste navegador',info.guestBooks,info.guestLogs,'local')}${countsCard('Biblioteca da conta',info.cloudBooks,info.cloudLogs,'cloud')}</div><p class="account-review-note">Os registros locais serão mesclados à biblioteca da conta. Se a conta estiver vazia, seu pet e suas preferências também serão trazidos. Se já houver registros na conta, o pet e as preferências dela serão mantidos. A biblioteca local original continua neste navegador. A importação só começa quando você confirmar abaixo.</p><div class="account-actions row wrap">${button('Trazer meus registros para esta conta','account-migrate-confirm','primary')}${button('Cancelar','close-modal','')}</div></div>`;
+    return `<div class="account-review"><div class="account-review-intro"><div class="account-review-cat">${cat('reading')}</div><div><h3>Levar estas histórias para sua conta?</h3><p class="small muted">Revise os registros locais e confirme que eles são seus antes de importá-los.</p></div></div><p class="account-email-label">${esc(info.email||'Conta conectada')}</p><div class="account-version-grid">${countsCard('Biblioteca deste navegador',info.guestBooks,info.guestLogs,'local',info.guestAuthors)}${countsCard('Biblioteca da conta',info.cloudBooks,info.cloudLogs,'cloud',info.cloudAuthors)}</div><p class="account-review-note">Os registros locais e o histórico de autores serão mesclados à biblioteca da conta. Se a conta estiver vazia, seu pet e suas preferências também serão trazidos. Se já houver registros na conta, o pet e as preferências dela serão mantidos. A biblioteca local original continua neste navegador. A importação só começa quando você confirmar abaixo.</p><div class="account-actions row wrap">${button('Trazer meus registros para esta conta','account-migrate-confirm','primary')}${button('Cancelar','close-modal','')}</div></div>`;
   }
   global.KAccountViews=Object.freeze({gate,panel,chip,banner,conflict,migration});
 })(window);
@@ -2587,14 +2717,15 @@ function create(options={}){
  function guestInfo(){
   const g=currentGuest();
   const count=g.blocked?0:g.state.books.length, logs=g.blocked?0:g.state.logs.length;
-  const available=!g.blocked&&(count>0||logs>0);
-  const already=state&&available&&g.state.books.every(b=>state.books.some(x=>x.id===b.id))&&g.state.logs.every(l=>state.logs.some(x=>x.id===l.id));
-  return {loaded:g,count,logs,available,canMigrate:mode==='account'&&available&&!already};
+  const authors=g.blocked?[]:C.authorNames(g.state), knownAuthors=new Set(state?C.authorNames(state).map(C.norm):[]);
+  const available=!g.blocked&&(count>0||logs>0||authors.length>0);
+  const already=state&&available&&g.state.books.every(b=>state.books.some(x=>x.id===b.id))&&g.state.logs.every(l=>state.logs.some(x=>x.id===l.id))&&authors.every(name=>knownAuthors.has(C.norm(name)));
+  return {loaded:g,count,logs,authors:authors.length,available,canMigrate:mode==='account'&&available&&!already};
  }
  function info(){
   const g=guestInfo();
   return {mode,configured,user:user?{...user}:null,sync:status,syncMessage,view,gate:gate(),busy,error:authError,message:authMessage,
-   pending,lastSynced,guestCount:g.count,guestLogs:g.logs,guestAvailable:g.available,canMigrate:g.canMigrate,cacheIssue};
+   pending,lastSynced,guestCount:g.count,guestLogs:g.logs,guestAuthors:g.authors,guestAvailable:g.available,canMigrate:g.canMigrate,cacheIssue};
  }
  function gate(){if(view)return view;if(mode==='loading')return 'loading';if(mode==='signedout')return 'login';if(mode==='verify')return 'verify';if(mode==='error')return 'error';return '';}
  function envelope(){
@@ -2778,12 +2909,12 @@ function create(options={}){
   const result=commit(next);if(!result.ok){restore(before);notify();return result;}
   adopt(result.state);await flush();return {ok:true,merged};
  }
- function migrationInfo(){const g=guestInfo();return {guestBooks:g.count,guestLogs:g.logs,cloudBooks:state?.books.length||0,cloudLogs:state?.logs.length||0,email:user?.email||''};}
+ function migrationInfo(){const g=guestInfo();return {guestBooks:g.count,guestLogs:g.logs,guestAuthors:g.authors,cloudBooks:state?.books.length||0,cloudLogs:state?.logs.length||0,cloudAuthors:state?C.authorNames(state).length:0,email:user?.email||''};}
  async function migrate(){
   if(mode!=='account')return {ok:false,error:'Entre na sua conta primeiro.'};
   if(status==='conflict')return {ok:false,error:'Resolva as duas versões antes de importar a biblioteca deste navegador.'};
   const g=guestInfo();if(g.loaded.blocked||!g.available)return {ok:false,error:'Não encontramos uma biblioteca local válida para importar.'};
-  const empty=state.books.length===0&&state.logs.length===0;
+  const empty=state.books.length===0&&state.logs.length===0&&C.authorNames(state).length===0;
   const next=empty?g.loaded.state:C.merge(state,g.loaded.state).state;
   const result=commit(next);if(result.ok){adopt(result.state);await flush();}return result;
  }
@@ -2887,13 +3018,17 @@ global.KAccounts={create,readConfig};
   const result=clone(next),before=previous&&validRating(previous.rating),after=validRating(next.rating);
   result.ratingHistory=history(previous||next);
   if(next.status!=='Lido'||after==='')return result;
+  const sameMode=ratingSnapshot(previous||{}).mode===ratingSnapshot(next).mode;
+  const sameAspects=next.ratingMode!=='criteria'||Array.from({length:8},(_,i)=>i).every(i=>{const a=validRating(previous?.['c'+i]),b=validRating(next['c'+i]);return a===''||b===''?a===b:C().ratingCompare(a,b)===0;});
+  if(previous?.status==='Lido'&&before!==''&&C().ratingCompare(before,after)===0&&sameMode&&sameAspects)return result;
+  if(result.ratingMode==='criteria')for(let i=0;i<8;i++)if(validRating(result['c'+i])!=='')result['c'+i]=C().roundRating(result['c'+i]);
+  result.rating=result.ratingMode==='criteria'?C().criteriaRating(result,2):C().roundRating(after);
   if(previous?.status==='Lido'&&before!==''){
-   if(C().ratingCompare(before,after)===0&&ratingSnapshot(previous).mode===ratingSnapshot(next).mode)return result;
    if(!result.ratingHistory.length){const entry=initialEntry(previous);if(entry)result.ratingHistory.push(entry);}
-   result.ratingHistory.push({id:C().uid(),date:day,recordedAt:day,rating:after,kind:'edit',...ratingSnapshot(next)});
+   result.ratingHistory.push({id:C().uid(),date:day,recordedAt:day,rating:result.rating,kind:'edit',...ratingSnapshot(result)});
    result.ratingReview={...(previous.ratingReview||{}),lastAt:day,nextAt:dayAdd(day,30),dismissedAt:''};
   }else{
-   const entry=initialEntry(next,day);if(entry){if(result.ratingHistory.length)entry.kind='edit';result.ratingHistory.push(entry);}
+   const entry=initialEntry(result,day);if(entry){if(result.ratingHistory.length)entry.kind='edit';result.ratingHistory.push(entry);}
    result.ratingReview={...(next.ratingReview||{}),nextAt:dayAdd(day,30),dismissedAt:''};
   }
   return result;
@@ -2904,13 +3039,13 @@ global.KAccounts={create,readConfig};
    return {book,next,due:!review.dismissedAt&&!!next&&next<=day};
   }).filter(x=>x.due).sort((a,b)=>a.next.localeCompare(b.next)||a.book.title.localeCompare(b.book.title,'pt-BR'));
  }
- function applyRevisit(state,bookId,newRating,day=C().today()){
+ function applyRevisit(state,bookId,newRating,day=C().today(),{preserveCurrent=false}={}){
   const book=arr(state.books).find(b=>b.id===bookId);if(!book||book.status!=='Lido')throw new Error('Escolha um livro concluído para revisitar a nota.');
-  const value=C().rating(newRating);if(value==='')throw new Error('Informe uma nota de 0 a 5.');
+  const value=C().roundRating(preserveCurrent?book.rating:newRating);if(value==='')throw new Error('Informe uma nota de 0 a 5.');
   const entries=history(book);if(!entries.length){const first=initialEntry(book);if(first)entries.push(first);}
-  const changed=C().ratingCompare(book.rating,value)!==0;
+  const changed=!preserveCurrent&&C().ratingCompare(C().roundRating(book.rating),value)!==0;
   entries.push({id:C().uid(),date:day,recordedAt:day,rating:value,kind:'revisit',...ratingSnapshot(changed?{...book,ratingMode:'manual'}:book)});
-  book.ratingHistory=entries;book.rating=value;if(changed)book.ratingMode='manual';
+  book.ratingHistory=entries;if(changed){book.rating=value;book.ratingMode='manual';}
   book.ratingReview={...(book.ratingReview||{}),lastAt:day,nextAt:dayAdd(day,30),dismissedAt:''};book.updatedAt=new Date().toISOString();return book;
  }
  function readingEras(state,year='all'){
@@ -2956,7 +3091,7 @@ global.KAccounts={create,readConfig};
  function create(host){
   const H=host.helpers||{},e=H.esc||esc;
   let serial=0,ui;
-  const initial=()=>({blindDirection:'near',blind:null,revealed:false,blindSeen:[],blindBusy:false,blindMessage:'',remote:[],transitionMode:'same',transitionBase:'',transitionResults:[],transitionBusy:false,transitionMessage:'',memoryYear:'all',networkType:'all',networkBook:'',trail:[],reviewBook:'',compare:null});
+  const initial=()=>({blindDirection:'near',blind:null,revealed:false,blindSeen:[],blindBusy:false,blindMessage:'',remote:[],transitionMode:'same',transitionBase:'',transitionResults:[],transitionBusy:false,transitionMessage:'',memoryYear:'all',memoryView:'timeline',networkType:'all',networkBook:'',trail:[],reviewBook:'',compare:null});
   ui=initial();
   const state=()=>host.getState();
   const btn=(label,action,id='',cls='')=>'<button type="button" class="btn '+cls+'" data-lab-action="'+e(action)+'"'+(id!==''?' data-id="'+e(id)+'"':'')+(action==='transition-mode'?' aria-pressed="'+(ui.transitionMode===id)+'"':'')+((['blind-pick','blind-refresh'].includes(action)&&ui.blindBusy)||(action==='transition-search'&&ui.transitionBusy)?' disabled':'')+'>'+e(label)+'</button>';
@@ -2997,27 +3132,34 @@ global.KAccounts={create,readConfig};
   }
   function eraHtml(){
    const data=readingEras(state(),ui.memoryYear);
-   return '<section class="lab-era-section"><div class="section-head"><div><p class="eyebrow">suas eras de leitura</p><h2>O gosto também percorre caminhos.</h2></div></div>'+(data.periods.length?'<div class="lab-era-timeline">'+data.periods.map(p=>'<article class="card lab-era"><span class="lab-era-dot" aria-hidden="true"></span><p class="eyebrow">'+e(month(p.period))+'</p><h3>'+e(p.title)+'</h3><p class="muted small">'+p.books.length+' '+(p.books.length===1?'livro concluído':'livros concluídos')+' · '+p.authors+' '+(p.authors===1?'autoria':'autorias')+(p.average!==''?' · nota média '+rating(p.average):'')+'</p>'+(p.genres.length?'<p class="lab-reason">'+e(p.genres.slice(0,3).map(g=>g.name+': '+g.count).join(' · '))+'</p>':'')+'<div class="lab-era-books">'+p.books.map(b=>'<button type="button" data-lab-action="open" data-id="'+e(b.id)+'" aria-label="Abrir '+e(b.title)+'">'+cover(b)+'</button>').join('')+'</div></article>').join('')+'</div>':'<div class="card lab-empty"><h3>As suas fases começam com as datas.</h3><p>Livros concluídos com data de término aparecem aqui mês a mês.</p></div>')+(data.undated.length?'<details class="lab-undated"><summary>'+data.undated.length+' '+(data.undated.length===1?'leitura com apenas o ano':'leituras com apenas o ano')+'</summary><p class="field-help">Estes livros continuam no seu histórico, sem serem colocados em um mês que você não informou.</p><div class="row wrap">'+data.undated.map(b=>btn(b.title+' · '+C().completedYear(b),'open',b.id,'small')).join('')+'</div></details>':'')+(data.unknown.length?'<p class="field-help">'+data.unknown.length+' '+(data.unknown.length===1?'livro concluído está':'livros concluídos estão')+' sem ano de leitura e continua'+(data.unknown.length===1?'':'m')+' na sua estante.</p>':'')+'</section>';
+   const bookStrip=books=>'<div class="lab-era-books">'+books.map(b=>'<button type="button" data-lab-action="open" data-id="'+e(b.id)+'" aria-label="Abrir '+e(b.title)+'">'+cover(b)+'<span class="lab-memory-book-title">'+e(b.title)+'</span>'+(validRating(b.rating)!==''?'<span class="lab-memory-book-rating">Nota '+rating(b.rating)+'</span>':'')+'</button>').join('')+'</div>';
+   const unknownYears=new Map();for(const b of data.undated){const year=C().completedYear(b);if(!unknownYears.has(year))unknownYears.set(year,[]);unknownYears.get(year).push(b);}
+   let body=data.periods.length?'<div class="lab-era-timeline">'+data.periods.map(p=>'<article class="card lab-era"><span class="lab-era-dot" aria-hidden="true"></span><h3>'+e(month(p.period))+'</h3><p class="muted small">'+p.books.length+' '+(p.books.length===1?'livro concluído':'livros concluídos')+(p.average!==''?' · nota média '+rating(p.average):'')+'</p>'+(p.title!=='Um mês de histórias'?'<p class="lab-memory-insight">'+e(p.title)+'</p>':'')+bookStrip(p.books)+'</article>').join('')+'</div>':'';
+   body+=[...unknownYears].sort((a,b)=>b[0].localeCompare(a[0])).map(([year,books])=>'<article class="card lab-memory-undated"><h3>'+e(year)+' · mês não informado</h3><p class="muted small">Você registrou apenas o ano destas leituras. Elas também fazem parte da sua história.</p>'+bookStrip(books)+'</article>').join('');
+   if(data.unknown.length)body+='<article class="card lab-memory-undated"><h3>Sem data de conclusão</h3><p class="muted small">Estes livros estão marcados como lidos. Se lembrar quando terminou, você pode abrir a ficha e acrescentar a data.</p>'+bookStrip(data.unknown)+'</article>';
+   if(!body)body='<div class="card lab-memory-empty"><span class="lab-memory-cat" aria-hidden="true">'+(global.KDoodles?.sticker('reading')||'')+'</span><h3>'+(ui.memoryYear==='all'?'Sua próxima leitura já pode virar uma memória.':'Nenhum livro concluído neste ano.')+'</h3><p>Marque um livro como Lido na sua estante. Ele aparece aqui com a data ou o ano que você informar.</p><button type="button" class="btn primary small" data-action="tab" data-id="library">Abrir minha estante</button></div>';
+   return '<section class="lab-era-section" aria-labelledby="lab-memory-timeline-title"><div class="lab-memory-section-head"><h2 id="lab-memory-timeline-title">Sua linha do tempo</h2><p class="muted small">Relembre o que terminou de ler. Toque em um livro para abrir sua ficha.</p></div>'+body+'</section>';
   }
   function networkHtml(){
    const net=networkFor(state(),ui.networkBook,ui.networkType,ui.memoryYear),focus=net.selected;
-   let picture='';
-   if(focus){const neighbors=net.links.slice(0,8),nodes=[{book:focus,x:50,y:50,central:true},...neighbors.map((link,i)=>{const angle=-Math.PI/2+i*2*Math.PI/Math.max(neighbors.length,1);return {book:link.book,x:50+38*Math.cos(angle),y:50+35*Math.sin(angle),link};})];
-    picture='<div class="lab-network" aria-label="Rede de livros com ligações explicadas"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+nodes.filter(n=>!n.central).map(n=>'<path d="M50 50 Q'+(50+n.x)/2+' '+(n.y>50?48:52)+' '+n.x+' '+n.y+'"/>').join('')+'</svg>'+nodes.map(n=>'<button type="button" class="lab-network-node '+(n.central?'central':'')+'" style="left:'+n.x+'%;top:'+n.y+'%" data-lab-action="network-book" data-id="'+e(n.book.id)+'" aria-label="Explorar conexões de '+e(n.book.title)+'"'+(n.central?' aria-pressed="true"':'')+'>'+cover(n.book)+'<span>'+e(n.book.title)+'</span></button>').join('')+'</div>';
-   }
-   return '<section class="card lab-network-section"><div class="row between wrap"><div><p class="eyebrow">fios de histórias</p><h2>Um livro puxa outro.</h2></div><label class="lab-select-label">Tipo de ligação<select id="lab-network-type">'+[['all','Todas as ligações'],['genre','Gênero'],['author','Autoria'],['theme','Temas'],['favorites','Favoritos']].map(([v,l])=>'<option value="'+v+'"'+(ui.networkType===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label></div>'+(focus?'<label class="lab-select-label">Livro no centro<select id="lab-network-book">'+net.books.map(b=>'<option value="'+e(b.id)+'"'+(focus.id===b.id?' selected':'')+'>'+e(b.title)+'</option>').join('')+'</select></label>'+picture+'<h3>'+e(focus.title)+'</h3><p class="field-help">Cada fio corresponde a dados registrados. Toque em uma capa para mudar o centro.</p>'+(net.links.length?'<ul class="lab-link-list">'+net.links.map(x=>'<li><div><strong>'+e(x.book.title)+'</strong><p>'+e(x.reasons.map(r=>r.text).join(' · '))+'</p></div>'+btn('Explorar','network-book',x.book.id,'small')+btn('Abrir ficha','open',x.book.id,'ghost small')+'</li>').join('')+'</ul>':'<p class="muted small">Ainda não há ligações confirmadas para este livro e filtro. Gêneros e temas podem vir da busca automática.</p>')+'<div class="row wrap lab-trail-launch">'+btn('Criar uma trilha a partir daqui','trail-build',focus.id,'primary small')+btn('Abrir esta ficha','open',focus.id,'small')+'</div>':'<p class="muted">Adicione livros em andamento ou concluídos para explorar os fios da sua estante.</p>')+'</section>';
+   const controls=focus?'<div class="lab-memory-filters"><label class="lab-select-label">Escolha um livro<select id="lab-network-book">'+net.books.map(b=>'<option value="'+e(b.id)+'"'+(focus.id===b.id?' selected':'')+'>'+e(b.title)+'</option>').join('')+'</select></label><label class="lab-select-label">O que comparar<select id="lab-network-type">'+[['all','Tudo em comum'],['genre','Gênero'],['author','Autoria'],['theme','Temas'],['favorites','Favoritos']].map(([v,l])=>'<option value="'+v+'"'+(ui.networkType===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label></div>':'';
+   const selected=focus?'<div class="lab-memory-reference">'+cover(focus)+'<div><span class="small muted">Você está comparando com</span><h3>'+e(focus.title)+'</h3><p class="small muted">'+e(focus.author)+'</p>'+btn('Abrir ficha','open',focus.id,'ghost small')+'</div></div>':'';
+   const links=net.links.length?'<ul class="lab-memory-links">'+net.links.map(x=>'<li class="lab-connection-card">'+cover(x.book)+'<div><h3>'+e(x.book.title)+'</h3><p class="small muted">'+e(x.book.author)+'</p><ul class="lab-connection-reasons">'+x.reasons.map(r=>'<li>'+e(r.text)+'</li>').join('')+'</ul><div class="row wrap">'+btn('Abrir ficha','open',x.book.id,'small')+btn('Ver ligações deste livro','network-book',x.book.id,'ghost small')+'</div></div></li>').join('')+'</ul>':'<div class="lab-memory-empty-inline"><h3>'+(focus?'Ainda não encontramos algo em comum.':'Seus livros vão se encontrar aqui.')+'</h3><p class="muted small">'+(focus?'Experimente outro livro ou outro tipo de comparação. As ligações usam a autoria, os gêneros, os temas e os favoritos registrados.':'Adicione leituras em andamento ou concluídas à sua estante para comparar as histórias.')+'</p></div>';
+   return '<section class="card lab-network-section" aria-labelledby="lab-memory-connections-title"><div class="lab-memory-section-head"><h2 id="lab-memory-connections-title">O que seus livros têm em comum</h2><p class="muted small">Veja as ligações entre livros da sua estante. Cada resultado explica o que os aproxima.</p></div>'+controls+selected+links+(focus?'<div class="lab-memory-next"><h3>Quer continuar a partir desta leitura?</h3><p class="muted small">Encontre até três sugestões, cada uma com um gênero ou tema em comum com a anterior.</p>'+btn('Ver próximas leituras','trail-build',focus.id,'small primary')+'</div>':'')+'</section>';
   }
   function trailHtml(){
    if(!ui.trail.length)return '';
-   return '<section class="card lab-trail"><p class="eyebrow">sua trilha de descoberta</p><h2>Um caminho em '+ui.trail.length+' '+(ui.trail.length===1?'passo':'passos')+'.</h2><p class="field-help">Cada passo tem um gênero ou tema em comum com o anterior. São sugestões para escolher, sem adicionar automaticamente.</p><ol>'+ui.trail.map((x,i)=>'<li><span class="lab-step">'+(i+1)+'</span>'+smallBook(x.book,'A partir de '+x.fromTitle+': '+x.reason+(x.newGenre?' · Também explora '+x.newGenre:''),'trail-add',String(i))+'</li>').join('')+'</ol></section>';
+   return '<section class="card lab-trail"><h2>Próximas leituras para você</h2><p class="field-help">Comece pela primeira sugestão e siga as conexões. Use Quero ler para guardar as que gostou.</p><ol>'+ui.trail.map((x,i)=>'<li><span class="lab-step">'+(i+1)+'</span>'+smallBook(x.book,'A partir de '+x.fromTitle+': '+x.reason+(x.newGenre?' · Também explora '+x.newGenre:''),'trail-add',String(i))+'</li>').join('')+'</ol></section>';
   }
   function reviewCollectionHtml(){
    const books=arr(state().books).filter(b=>b.status==='Lido'&&validRating(b.rating)!==''&&(ui.memoryYear==='all'||C().completedYear(b)===ui.memoryYear)).sort((a,b)=>(bookDate(b)||b.updatedAt||'').localeCompare(bookDate(a)||a.updatedAt||''));
-   return '<section class="card lab-review-collection"><p class="eyebrow">a nota que amadurece</p><h2>O que ficou com você?</h2><p class="muted small">Revisite quando quiser. A nota atual aparece na estante; a primeira continua guardada.</p>'+(books.length?'<div class="lab-review-list">'+books.map(b=>{const hs=history(b),initial=hs[0]?.rating||validRating(b.rating),current=validRating(b.rating),changed=C().ratingCompare(initial,current)!==0;return '<article><div class="grow"><h3>'+e(b.title)+'</h3><p class="small muted">'+(changed?'Inicial '+rating(initial)+' → atual '+rating(current):'Nota atual '+rating(current))+(hs.filter(h=>h.kind==='revisit').length?' · '+hs.filter(h=>h.kind==='revisit').length+' revisita(s)':'')+'</p></div>'+btn('Revisitar','review',b.id,'small')+'</article>';}).join('')+'</div>':'<p class="field-help">Seus livros concluídos com nota aparecerão aqui.</p>')+'</section>';
+   return '<section class="card lab-review-collection" aria-labelledby="lab-memory-ratings-title"><div class="lab-memory-section-head"><h2 id="lab-memory-ratings-title">Suas notas ao longo do tempo</h2><p class="muted small">Mudou de ideia sobre um livro? Você pode rever a nota. As avaliações anteriores continuam guardadas.</p></div>'+(books.length?'<div class="lab-review-list">'+books.map(b=>{const hs=history(b),initial=hs[0]?.rating||validRating(b.rating),current=validRating(b.rating),changed=C().ratingCompare(C().roundRating(initial),C().roundRating(current))!==0;return '<article>'+cover(b)+'<div class="grow"><h3>'+e(b.title)+'</h3><p class="small muted">'+e(b.author)+'</p><p class="lab-memory-rating-line">'+(changed?'Primeira nota '+rating(initial)+' <span aria-hidden="true">→</span> Atual '+rating(current):'Nota atual '+rating(current))+'</p></div>'+btn('Rever nota','review',b.id,'small')+'</article>';}).join('')+'</div>':'<div class="lab-memory-empty-inline"><h3>Suas avaliações começam na estante.</h3><p class="muted small">Quando você der uma nota a um livro concluído, ele aparece aqui. Não precisa escrever uma resenha.</p><button type="button" class="btn small" data-action="tab" data-id="library">Abrir minha estante</button></div>')+'</section>';
   }
   function memoriesHtml(){
    const years=[...new Set(arr(state().books).filter(b=>b.status==='Lido').map(C().completedYear).filter(Boolean))].sort().reverse();
-   return '<div class="lab-memory-header"><label class="lab-select-label">Período<select id="lab-memory-year"><option value="all"'+(ui.memoryYear==='all'?' selected':'')+'>Todos os anos</option>'+years.map(y=>'<option value="'+y+'"'+(ui.memoryYear===y?' selected':'')+'>'+y+'</option>').join('')+'</select></label></div>'+eraHtml()+networkHtml()+trailHtml()+reviewCollectionHtml();
+   const views=[['timeline','O que li','Seus livros mês a mês'],['connections','Livros em comum','O que aproxima suas leituras'],['ratings','Minhas notas','Avaliações e mudanças']];
+   const current=views.find(v=>v[0]===ui.memoryView)||views[0];
+   return '<div class="lab-memory-shell"><div class="lab-memory-tabs" role="group" aria-label="O que ver nas memórias">'+views.map(([id,label,description])=>'<button type="button" class="lab-memory-tab'+(current[0]===id?' active':'')+'" data-lab-action="memory-view" data-id="'+id+'" aria-pressed="'+(current[0]===id)+'" aria-controls="lab-memory-content"><strong>'+label+'</strong><span>'+description+'</span></button>').join('')+'</div><div class="lab-memory-header"><p class="field-help">Tudo aparece a partir dos livros que você já cadastrou.</p>'+(years.length?'<label class="lab-select-label">Ano de leitura<select id="lab-memory-year"><option value="all"'+(ui.memoryYear==='all'?' selected':'')+'>Todos os anos</option>'+years.map(y=>'<option value="'+y+'"'+(ui.memoryYear===y?' selected':'')+'>'+y+'</option>').join('')+'</select></label>':'')+'</div><div id="lab-memory-content" data-memory-view="'+current[0]+'" role="region" aria-label="'+current[1]+'">'+(current[0]==='timeline'?eraHtml():current[0]==='connections'?networkHtml()+trailHtml():reviewCollectionHtml())+'</div></div>';
   }
   function ratingAssistHtml(book){
    return '<div class="lab-rating-assist" id="lab-rating-assist" data-book-id="'+e(book.id||'')+'">'+btn('Estou em dúvida sobre a nota','compare-start',book.id||'','ghost small')+'<div id="lab-compare-content" hidden></div></div>';
@@ -3073,9 +3215,12 @@ global.KAccounts={create,readConfig};
    const book=arr(state().books).find(b=>b.id===id);if(!book||book.status!=='Lido'||validRating(book.rating)===''){host.toast('Escolha uma leitura concluída com nota.');return;}
    ui.reviewBook=id;
    const first=history(book)[0]?.rating||book.rating;
-   host.dialog('A nota que amadurece','<div class="lab-review-dialog"><div class="lab-comparison-book">'+cover(book)+'<div><h3>'+e(book.title)+'</h3><p class="muted small">'+e(book.author)+'</p><p class="small">Nota inicial '+rating(first)+' · atual '+rating(book.rating)+'</p></div></div><label>Sua nota hoje<input id="lab-review-rating" type="text" inputmode="decimal" maxlength="204" value="'+e(C().displayRating(book.rating))+'" placeholder="De 0 a 5"></label><p class="field-help">Ao mudar a nota, este valor passa a ser a nota atual da estante. A anterior e os critérios já preenchidos continuam guardados.</p><p id="lab-review-error" class="form-error" role="alert" hidden></p>'+historyHtml(book)+'</div>',btn('Continua igual','review-keep',id,'small')+btn('Salvar minha nota de hoje','review-save',id,'primary'),{kind:'lab-review',bookId:id});
+   host.dialog('Rever nota','<div class="lab-review-dialog"><div class="lab-comparison-book">'+cover(book)+'<div><h3>'+e(book.title)+'</h3><p class="muted small">'+e(book.author)+'</p><p class="small">Primeira nota '+rating(first)+' · atual '+rating(book.rating)+'</p></div></div><label>Sua nota hoje<input id="lab-review-rating" type="text" inputmode="decimal" maxlength="204" value="'+e(C().displayRating(book.rating))+'" placeholder="Ex.: 4,75"></label><p class="field-help">De 0 a 5, com duas casas decimais. A nota atualiza sua estante e as avaliações anteriores continuam guardadas.</p><p id="lab-review-error" class="form-error" role="alert" hidden></p>'+historyHtml(book)+'</div>',btn('Manter minha nota','review-keep',id,'small')+btn('Salvar nova nota','review-save',id,'primary'),{kind:'lab-review',bookId:id});
   }
   async function handle(action,id,target){
+   if(action==='memory-view'){
+    if(['timeline','connections','ratings'].includes(id)){ui.memoryView=id;render();global.document?.querySelector('[data-lab-action="memory-view"][data-id="'+id+'"]')?.focus({preventScroll:true});}return true;
+   }
    if(action==='open'){host.openBook(id);return true;}
    if(action==='review'){openReview(id);return true;}
    if(action==='snooze'||action==='dismiss'){
@@ -3083,7 +3228,7 @@ global.KAccounts={create,readConfig};
    }
    if(action==='review-save'||action==='review-keep'){
     const book=arr(state().books).find(b=>b.id===id);if(!book)return true;
-    try{const value=action==='review-keep'?book.rating:global.document.getElementById('lab-review-rating')?.value;C().rating(value);if(host.change(next=>applyRevisit(next,id,value),action==='review-keep'?'Sua impressão continua a mesma. Revisita guardada.':'Sua nota atual foi atualizada; a anterior continua guardada.')){host.close();render();}}catch(error){const el=global.document?.getElementById('lab-review-error');if(el){el.textContent=error.message;el.hidden=false;}else host.toast(error.message,true);}return true;
+    try{const value=action==='review-keep'?book.rating:global.document.getElementById('lab-review-rating')?.value;C().rating(value);if(host.change(next=>applyRevisit(next,id,value,C().today(),{preserveCurrent:action==='review-keep'}),action==='review-keep'?'Sua impressão continua a mesma. Revisita guardada.':'Sua nota atual foi atualizada; a anterior continua guardada.')){host.close();render();}}catch(error){const el=global.document?.getElementById('lab-review-error');if(el){el.textContent=error.message;el.hidden=false;}else host.toast(error.message,true);}return true;
    }
    if(action==='blind-pick'){if(ui.blindBusy)return true;pickBlind();render();return true;}
    if(action==='blind-refresh'){if(ui.blindBusy)return true;if(await fetchCandidates('blind')){pickBlind();render();}return true;}
@@ -3111,6 +3256,7 @@ global.KAccounts={create,readConfig};
   }
   function onChange(target){
    if(!target)return false;
+   if(target.id==='lab-review-rating'){try{if(target.value.trim())target.value=C().displayRating(C().roundRating(target.value));}catch(_){}return true;}
    if(target.id==='lab-blind-direction'&&['near','step','surprise'].includes(target.value)){cancelFetch();ui.blindDirection=target.value;ui.blind=null;ui.revealed=false;ui.blindMessage='';render();return true;}
    if(target.id==='lab-transition-base'){cancelFetch();ui.transitionBase=target.value;ui.transitionResults=[];ui.transitionMessage='';render();return true;}
    if(target.id==='lab-memory-year'){ui.memoryYear=target.value;ui.networkBook='';ui.trail=[];render();return true;}
@@ -3439,33 +3585,105 @@ global.KAccounts={create,readConfig};
     const shapes={living:p('M21 51L21 31Q49 19 79 32L79 51M22 48Q9 41 10 56L14 78L86 78L90 55Q88 43 78 48L75 63L25 63ZM24 79L22 88M77 79L79 88',clear),bathroom:p('M14 50L87 50L81 75Q48 90 23 75ZM72 48L72 25Q72 13 86 21M28 79L24 89M73 79L78 88',clear),kitchen:p('M16 39L85 39L85 85L16 85ZM16 57L85 57M46 39L46 85M58 69L73 69M26 48L35 48M28 38L28 23Q44 12 56 24L56 38M70 17L70 33',clear),bedroom:p('M12 85L12 43L89 43L89 85M12 69L89 69M16 43L16 24L86 24L86 43M23 43L23 34L43 34L43 43M55 43L55 34L76 34L76 43',clear),study:p('M11 50L90 50M20 50L20 87M80 50L80 87M27 49L27 30L55 30L55 49M70 47L70 17M61 17L80 17L87 31L55 31M30 60L69 60',clear),garden:p('M14 87L87 87M48 84L48 29M49 57Q19 54 20 34Q44 33 48 57M49 44Q77 43 79 22Q55 20 49 44M32 87L26 72M69 86L76 71',clear)};
     return `<svg viewBox="0 0 100 100" class="house-room-icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">${shapes[type]||shapes.living}</g></svg>`;
   }
-  function windowArt(x,y,w=94,h=120){
-    return `<g transform="translate(${x} ${y})" stroke="var(--house-ink)" stroke-width="1.6" fill="none">${p(`M0 ${h}L0 10Q${w/2} -12 ${w} 10L${w} ${h}Z`,'fill="var(--house-sky)"')}${p(`M7 ${h-7}L7 15Q${w/2} -1 ${w-7} 15L${w-7} ${h-7}ZM${w/2} 4L${w/2} ${h-6}M7 ${h*.49}L${w-7} ${h*.49}M-8 ${h+5}L${w+8} ${h+5}`)}${circle(w*.74,h*.25,10,'fill="var(--house-sun)" stroke="none"')}${p(`M10 ${h*.81}Q${w*.2} ${h*.6} ${w*.43} ${h*.76}Q${w*.65} ${h*.55} ${w-8} ${h*.79}`,'stroke="var(--house-accent)"')}${p(`M-12 4Q-2 22 -11 ${h*.8}M${w+12} 3Q${w+2} 24 ${w+12} ${h*.8}`)}</g>`;
+  function windowArt(x,y,w=94,h=120,style='curtains'){
+    const isBath=style==='frosted',isStudy=style==='arched';
+    const top=isStudy?-17:-8;
+    let art=`<g class="house-window house-window-${style}" transform="translate(${x} ${y})" stroke="var(--house-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+    art+=p(`M-7 ${h+8}L-7 11Q${w/2} ${top-10} ${w+7} 11L${w+7} ${h+8}Z`,'fill="var(--house-trim)"');
+    art+=p(`M0 ${h}L0 13Q${w/2} ${top} ${w} 13L${w} ${h}Z`,'fill="var(--house-sky)"');
+    if(!isBath){
+      art+=p(`M4 ${h*.82}Q${w*.22} ${h*.59} ${w*.48} ${h*.78}Q${w*.7} ${h*.51} ${w-4} ${h*.76}L${w-4} ${h-4}L4 ${h-4}Z`,'fill="var(--house-hill)" stroke="none"');
+      art+=`<g class="house-day-mark">${circle(w*.74,h*.27,9,'fill="var(--house-sun)" stroke="none"')}${p(`M${w*.13} ${h*.34}q5 -7 11 -2q7 -5 13 2`,'stroke="var(--house-cloud)" stroke-width="2.2"')}</g>`;
+      art+=`<g class="house-night-mark">${p(`M${w*.8} ${h*.16}a10 10 0 1 0 3 16a9 9 0 0 1 -3 -16`,'fill="var(--house-sun)" stroke="none"')}${p(`M${w*.19} ${h*.2}v5m-2.5 -2.5h5M${w*.4} ${h*.37}v4m-2 -2h4`,'stroke="var(--house-sun)" stroke-width="1.1"')}</g>`;
+    }else{
+      art+=p(`M8 ${h*.27}L${w-8} ${h*.27}M8 ${h*.54}L${w-8} ${h*.54}M8 ${h*.8}L${w-8} ${h*.8}`,'stroke="var(--house-water)" opacity=".45"');
+      art+=p(`M${w*.2} 18L${w*.2} ${h-4}M${w*.43} 12L${w*.43} ${h-4}M${w*.67} 14L${w*.67} ${h-4}`,'stroke="var(--house-cloud)" stroke-width="4" opacity=".38"');
+    }
+    art+=p(`M6 ${h-6}L6 17Q${w/2} ${top+9} ${w-6} 17L${w-6} ${h-6}ZM${w/2} 5L${w/2} ${h-6}M6 ${h*.51}L${w-6} ${h*.51}M-13 ${h+8}L${w+13} ${h+8}L${w+12} ${h+13}L-12 ${h+13}Z`,'fill="none"');
+    art+=p(`M${w*.59} 27L${w*.84} 18M${w*.59} 37L${w*.89} 27`,'stroke="var(--house-cloud)" stroke-width="2" opacity=".8"');
+    if(style==='curtains'||style==='bedroom'){
+      art+=p(`M-20 -1Q${w/2} -19 ${w+20} -1M-13 -3L-21 ${h-4}Q-9 ${h-1} 2 ${h-5}L-1 20Q${w*.16} 5 ${w*.24} -6M${w+13} -3L${w+21} ${h-4}Q${w+8} ${h} ${w-2} ${h-5}L${w+1} 20Q${w*.84} 5 ${w*.76} -6`,'fill="var(--house-curtain)"');
+      art+=p(`M-13 18L-17 ${h-13}M-5 29L-10 ${h-14}M${w+13} 18L${w+17} ${h-13}M${w+5} 29L${w+10} ${h-14}M-18 ${h*.7}L-1 ${h*.69}M${w+1} ${h*.69}L${w+18} ${h*.7}`,'stroke="var(--house-line)"');
+    }
+    return art+'</g>';
+  }
+  function cabinetFront(x,y,w,h,drawers=false){
+    let art=box(x,y,w,h,2,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.35"');
+    art+=box(x+7,y+7,w-14,h-14,2,'fill="none" stroke="var(--house-line)" stroke-width="1"');
+    art+=drawers?p(`M${x+3} ${y+h/2}H${x+w-3}M${x+w*.39} ${y+13}H${x+w*.61}M${x+w*.39} ${y+h/2+12}H${x+w*.61}`,'fill="none" stroke="var(--house-ink)" stroke-width="1.4"'):circle(x+w-14,y+14,2.3,'fill="var(--house-metal)" stroke="var(--house-ink)" stroke-width=".8"');
+    return art;
   }
   function roomBackground(room,w){
-    const type=room.type, y=300, center=360;
-    let art=`<path d="M23 26Q${w/2} 18 ${w-23} 26L${w-18} 300L25 301Z" fill="var(--house-wall)" stroke="var(--house-ink)" stroke-width="1.4"/><path d="M25 300L${w-18} 300L${w-3} 416Q${w/2} 428 5 416Z" fill="var(--house-floor)" stroke="var(--house-ink)" stroke-width="1.3"/><g stroke="var(--house-line)" stroke-width="1" fill="none">${p(`M25 290L${w-19} 290M6 361L${w-8} 361M4 406L${w-4} 406`)}${Array.from({length:Math.ceil(w/105)},(_,i)=>p(`M${i*105+29} 302L${i*107+8} 415`)).join('')}</g>`;
-    if(type==='bathroom'){
-      art+=`<g stroke="var(--house-line)" stroke-width="1" fill="none">${[92,158,224,290].map(yy=>p(`M26 ${yy}L${w-23} ${yy}`)).join('')}${Array.from({length:Math.ceil(w/66)},(_,i)=>p(`M${28+i*66} 28L${28+i*66} 290`)).join('')}</g>`+windowArt(316,61,86,112);
-      art+=p(`M54 248L245 248L240 300L61 300ZM473 248L${w-57} 248L${w-63} 300L478 300Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.5"')+p(`M54 248Q145 239 245 248M473 248Q${(w+416)/2} 237 ${w-57} 248M149 249L149 299M564 248L564 298M87 259L121 259M182 259L217 259M495 259L531 259`,'fill="none" stroke="var(--house-ink)" stroke-width="1.2"');
-    }else if(type==='kitchen'){
-      art+=windowArt(315,58,95,116)+p(`M44 249L${w-45} 249L${w-43} 300L46 300Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.4"');
-      art+=`<g fill="none" stroke="var(--house-ink)" stroke-width="1.2">${p(`M43 244L${w-44} 244`)}${Array.from({length:Math.ceil((w-90)/92)},(_,i)=>p(`M${46+i*92} 251L${46+i*92} 299M${70+i*92} 263L${100+i*92} 263`)).join('')}</g>`;
-    }else if(type==='bedroom'){
-      art+=windowArt(318,52,87,111)+p('M242 286L243 232Q358 211 471 232L474 288M248 254Q359 237 467 254L483 314L229 314Z','fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.5"')+p('M263 254Q258 232 297 236L326 240L326 255M385 255L385 239Q415 230 452 240L454 257M238 280Q358 266 477 281M241 315L241 325M471 315L471 325','stroke="var(--house-ink)" stroke-width="1.3" fill="none"')+p(`M45 272L233 272L233 304L45 304ZM486 272L${w-46} 272L${w-46} 304L486 304Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.3"');
-    }else if(type==='study'){
-      art+=windowArt(314,48,98,123)+p(`M53 250L${w-54} 250M65 252L65 307M${w-64} 252L${w-64} 307M244 251L244 294M${w-243} 252L${w-243} 294`,'stroke="var(--house-ink)" stroke-width="4" fill="none"')+p(`M52 243L${w-54} 243L${w-54} 251L52 251Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.4"');
-    }else if(type==='garden'){
-      art=p(`M23 26Q${w/2} 18 ${w-23} 26L${w-18} 301L25 301Z`,'fill="var(--house-sky)" stroke="var(--house-ink)" stroke-width="1.3"')+p(`M23 282Q${w/2} 251 ${w-18} 284L${w-3} 416Q${w/2} 428 5 416Z`,'fill="var(--house-garden)" stroke="var(--house-ink)" stroke-width="1.4"');
-      art+=circle(365,94,28,'fill="var(--house-sun)" stroke="none"')+`<g fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.3">${Array.from({length:Math.ceil(w/37)},(_,i)=>p(`M${30+i*37} 274L${30+i*37} 190L${38+i*37} 181L${46+i*37} 190L${46+i*37} 275Z`)).join('')}</g>`+p(`M27 221L${w-22} 221M27 253L${w-22} 253`,'stroke="var(--house-ink)" stroke-width="2" fill="none"');
-      art+=`<g stroke="var(--house-accent)" stroke-width="1.5" fill="none">${Array.from({length:Math.ceil(w/42)},(_,i)=>p(`M${17+i*42} 333L${14+i*42} 323M${17+i*42} 333L${24+i*42} 324`)).join('')}</g>`;
-    }else{
-      art+=windowArt(307,55,107,129)+p(`M45 272L241 272L238 302L46 302ZM475 272L${w-46} 272L${w-47} 302L478 302Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.4"')+p('M82 302L80 310M225 302L227 310M490 302L489 310M635 302L637 310','stroke="var(--house-ink)" fill="none" stroke-width="1.3"');
+    const type=room.type,edge=w-23;
+    let art=`<g class="house-room-architecture" stroke-linecap="round" stroke-linejoin="round">`;
+    art+=p(`M23 26Q${w/2} 18 ${edge} 26L${w-18} 300L25 301Z`,'fill="var(--house-wall)" stroke="var(--house-ink)" stroke-width="1.5"');
+    art+=p(`M25 300L${w-18} 300L${w-3} 536Q${w/2} 550 5 536Z`,'fill="var(--house-floor)" stroke="var(--house-ink)" stroke-width="1.35"');
+    if(type!=='garden'){
+      art+=p(`M27 178H${edge-2}V299H27Z`,'fill="var(--house-panel)" stroke="none"');
+      art+=p(`M26 178H${edge}M26 184H${edge}M25 291H${edge+3}M25 298H${edge+4}`,'fill="none" stroke="var(--house-line)" stroke-width="1.1"');
+      if(!['bathroom','kitchen'].includes(type)){
+        art+=`<g fill="none" stroke="var(--house-line)" stroke-width=".85" opacity=".8">${Array.from({length:Math.ceil(w/55)},(_,i)=>p(`M${29+i*55} 185V291M${33+i*55} 185V290`)).join('')}</g>`;
+      }
+      art+=`<g stroke="var(--house-line)" stroke-width=".9" fill="none" opacity=".65">${[338,388,446,511].map(yy=>p(`M7 ${yy}H${w-7}`)).join('')}${Array.from({length:Math.ceil(w/98)},(_,i)=>p(`M${i*98+42} 302L${i*105+10} 539`)).join('')}</g>`;
+      art+=p(`M34 307H${w-30}L${w-28} 316H32Z`,'fill="var(--house-shadow)" stroke="none" opacity=".13"');
     }
-    if(type!=='garden')art+=p('M233 354Q362 323 485 356Q478 390 358 392Q257 391 233 354Z','fill="var(--house-rug)" stroke="var(--house-ink)" stroke-width="1.4"')+p('M248 355Q359 382 471 356M245 359L240 368M258 365L252 375M272 370L267 380M447 368L452 379M461 363L466 374','stroke="var(--house-ink)" fill="none" stroke-width=".9"');
-    // A hand-drawn cornice and small corner joins keep the room a paper cutaway.
-    art+=p(`M17 23Q${w/2} 12 ${w-16} 22M25 26L32 33M${w-24} 27L${w-31} 35`,'fill="none" stroke="var(--house-ink)" stroke-width="1.1"');
-    return art;
+    if(type==='bathroom'){
+      art+=`<g stroke="var(--house-line)" stroke-width=".9" fill="none" opacity=".8">${[66,107,148,189,230,271].map((yy,row)=>p(`M26 ${yy}H${edge}`)+Array.from({length:Math.ceil(w/82)},(_,i)=>p(`M${28+i*82+(row%2)*41} ${yy-40}V${yy}`)).join('')).join('')}</g>`;
+      art+=p(`M26 181H${edge}M26 188H${edge}`,'stroke="var(--house-water)" stroke-width="2" fill="none"');
+      art+=windowArt(316,58,86,116,'frosted');
+      art+=p(`M52 248H245V300H54ZM474 248H${w-55}V300H476Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.4"');
+      art+=cabinetFront(59,252,86,47)+cabinetFront(150,252,88,47)+cabinetFront(481,252,86,47)+cabinetFront(572,252,Math.max(82,w-635),47);
+      art+=p(`M51 244H247V251H51ZM472 244H${w-53}V251H472Z`,'fill="var(--house-trim)" stroke="var(--house-ink)" stroke-width="1.2"');
+      art+=p('M282 194Q359 179 437 194L431 255H287Z','fill="var(--house-object)" stroke="var(--house-ink)" stroke-width="1.3"')+ellipse(360,195,76,12,'fill="var(--house-sky)" stroke="var(--house-ink)" stroke-width="1.2"')+p('M361 190V169Q361 155 374 163V171M369 171H380','fill="none" stroke="var(--house-metal)" stroke-width="3"');
+      art+=`<g stroke="var(--house-water)" fill="none" stroke-width=".9" opacity=".4">${[355,411,475].map(y=>Array.from({length:Math.ceil(w/68)},(_,i)=>p(`M${27+i*68} ${y}l5 -5l5 5l-5 5Z`)).join('')).join('')}</g>`;
+    }else if(type==='kitchen'){
+      art+=`<g stroke="var(--house-line)" stroke-width=".8" fill="none" opacity=".7">${[149,181,213,241].map(y=>p(`M27 ${y}H${edge}`)).join('')}${Array.from({length:Math.ceil(w/42)},(_,i)=>p(`M${28+i*42} 122V243`)).join('')}</g>`;
+      art+=windowArt(314,49,98,117,'arched');
+      art+=p(`M45 245H${w-45}V301H45Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.4"');
+      art+=Array.from({length:Math.floor((w-92)/92)},(_,i)=>cabinetFront(47+i*92,250,88,49,i%3===0)).join('');
+      art+=p(`M42 240H${w-42}V249H42ZM46 302H${w-47}`,'fill="var(--house-trim)" stroke="var(--house-ink)" stroke-width="1.3"');
+      art+=box(302,252,113,43,3,'fill="var(--house-shadow)" stroke="var(--house-ink)" stroke-width="1.3"')+box(312,269,93,19,3,'fill="var(--house-sky)" stroke="var(--house-line)" stroke-width="1"')+p('M328 261H389M325 276L344 272','stroke="var(--house-cloud)" fill="none" stroke-width="1.8"');
+      art+=p('M285 45Q359 34 435 45M286 50Q359 40 434 50','fill="none" stroke="var(--house-metal)" stroke-width="1.2"');
+    }else if(type==='bedroom'){
+      art+=windowArt(318,48,87,114,'bedroom');
+      art+=p('M243 282V220Q244 210 258 209Q358 181 461 210Q474 213 474 226V286Z','fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.6"')+p('M254 254V224Q358 196 463 224V254M260 220Q357 194 457 220','fill="none" stroke="var(--house-line)" stroke-width="1.3"');
+      art+=p('M249 250Q358 230 469 252L483 316L230 316Z','fill="var(--house-curtain)" stroke="var(--house-ink)" stroke-width="1.4"')+p('M262 250Q259 230 294 232L327 237L327 252M386 251L386 236Q421 227 454 237L457 253M236 282Q359 265 477 282M241 316L240 326M473 316L474 326','fill="none" stroke="var(--house-ink)" stroke-width="1.2"');
+      art+=`<g fill="none" stroke="var(--house-line)" stroke-width=".8">${[266,293].map(y=>p(`M240 ${y}Q359 ${y-15} 476 ${y}`)).join('')}${[264,294,324,355,386,417,448].map(x=>p(`M${x} 262l-4 42`)).join('')}</g>`;
+      art+=cabinetFront(46,274,189,33,true)+cabinetFront(487,274,w-534,33,true)+p(`M44 270H237V276H44ZM485 270H${w-45}V276H485Z`,'fill="var(--house-trim)" stroke="var(--house-ink)" stroke-width="1.2"');
+    }else if(type==='study'){
+      art+=windowArt(309,44,109,126,'arched');
+      art+=p(`M53 249H${w-54}M65 251V310M${w-64} 251V310M246 251V294M${w-244} 251V294`,'stroke="var(--house-ink)" stroke-width="3.4" fill="none"');
+      art+=cabinetFront(61,255,181,37,true)+cabinetFront(w-241,255,177,37,true);
+      art+=p(`M51 241H${w-52}V251H51ZM57 245H${w-58}`,'fill="var(--house-trim)" stroke="var(--house-ink)" stroke-width="1.4"');
+      art+=p('M281 43L281 176M445 43L445 176M275 178H451','fill="none" stroke="var(--house-metal)" stroke-width="1.2"');
+      art+=p('M276 47H286M276 63H286M276 79H286M276 95H286M276 111H286M276 127H286M276 143H286M440 47H450M440 63H450M440 79H450M440 95H450M440 111H450M440 127H450M440 143H450','stroke="var(--house-line)" stroke-width="1" fill="none"');
+    }else if(type==='garden'){
+      art+=p(`M24 27Q${w/2} 20 ${edge} 27L${w-19} 301H25Z`,'fill="var(--house-sky)" stroke="none"');
+      art+=p(`M25 166Q135 96 250 163T480 153T${w-20} 149V302H25Z`,'fill="var(--house-hill)" stroke="none" opacity=".6"');
+      art+=p(`M23 283Q${w/2} 249 ${w-18} 283L${w-3} 536Q${w/2} 550 5 536Z`,'fill="var(--house-garden)" stroke="var(--house-ink)" stroke-width="1.3"');
+      art+=`<g class="house-day-mark">${circle(365,98,24,'fill="var(--house-sun)" stroke="none"')}${p('M273 106Q281 94 291 102Q303 90 313 103M435 77Q444 64 455 75Q465 69 474 80','stroke="var(--house-cloud)" fill="none" stroke-width="3"')}</g>`;
+      art+=`<g class="house-night-mark">${p('M377 74a25 25 0 1 0 9 38a22 22 0 0 1 -9 -38','fill="var(--house-sun)" stroke="none"')}${p('M291 77v8m-4 -4h8M432 113v6m-3 -3h6M464 66v5m-2.5 -2.5h5','fill="none" stroke="var(--house-sun)" stroke-width="1.3"')}</g>`;
+      art+=`<g fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.2">${Array.from({length:Math.ceil(w/37)},(_,i)=>p(`M${30+i*37} 274V191l8 -10l8 10V275Z`)).join('')}</g>`+p(`M27 221H${w-22}M27 253H${w-22}`,'stroke="var(--house-ink)" stroke-width="2" fill="none"');
+      art+=p(`M31 289L37 36H${w-36}L${w-30} 289M36 44H${w-36}M45 34V51M${w-45} 34V51`,'fill="none" stroke="var(--house-trim)" stroke-width="8"')+p(`M31 289L37 36H${w-36}L${w-30} 289M36 44H${w-36}`,'fill="none" stroke="var(--house-ink)" stroke-width="1.2"');
+      art+=p(`M40 58Q${w/2} 99 ${w-40} 58`,'fill="none" stroke="var(--house-ink)" stroke-width="1"');
+      art+=Array.from({length:Math.ceil((w-120)/75)},(_,i)=>{const x=68+i*75;return circle(x,61+17*Math.sin(x/w*Math.PI),3.2,'fill="var(--house-sun)" stroke="var(--house-ink)" stroke-width=".7"');}).join('');
+      art+=p(`M32 256Q59 226 38 195Q18 155 42 122Q55 91 38 67M${w-32} 256Q${w-58} 224 ${w-38} 194Q${w-20} 155 ${w-42} 120Q${w-55} 91 ${w-38} 67`,'fill="none" stroke="var(--house-accent)" stroke-width="2.5"');
+      art+=[88,132,177,219,250].map((yy,i)=>p(`M36 ${yy}q${i%2?20:-18} -21 ${i%2?24:-19} -4q-4 14 ${i%2?-24:19} 4ZM${w-37} ${yy}q${i%2?-20:18} -21 ${i%2?-24:19} -4q4 14 ${i%2?24:-19} 4Z`,'fill="var(--house-accent)" stroke="var(--house-ink)" stroke-width=".7"')).join('');
+      art+=p('M311 391Q357 382 404 392L420 428Q358 442 297 428ZM296 454Q359 443 424 456L437 495Q359 510 283 497Z','fill="var(--house-trim)" stroke="var(--house-line)" stroke-width="1.2"');
+      art+=`<g stroke="var(--house-accent)" stroke-width="1.2" fill="none" opacity=".7">${[337,386,437,496].map((yy,row)=>Array.from({length:Math.ceil(w/73)},(_,i)=>{const x=24+i*73+row*6;return p(`M${x} ${yy}l-3 -7m3 7l5 -6`);}).join('')).join('')}</g>`;
+    }else{
+      art+=windowArt(307,49,107,132,'curtains');
+      art+=p(`M45 273H241V302H46ZM475 273H${w-46}V302H478Z`,'fill="var(--house-furniture)" stroke="var(--house-ink)" stroke-width="1.4"');
+      art+=p(`M43 269H243V277H43ZM473 269H${w-44}V277H473Z`,'fill="var(--house-curtain)" stroke="var(--house-ink)" stroke-width="1.2"');
+      art+=p(`M52 283H234M483 283H${w-54}M97 280V300M188 280V300M526 280V300M${w-96} 280V300M82 302L80 311M225 302L227 311M490 302L489 311M${w-80} 302L${w-78} 311`,'fill="none" stroke="var(--house-line)" stroke-width="1.1"');
+      art+=p('M291 195Q359 207 432 195M297 199L295 212M425 200L428 213','fill="none" stroke="var(--house-metal)" stroke-width="1.2"');
+    }
+    if(type!=='garden'){
+      art+=p('M227 354Q359 319 493 356Q486 397 359 399Q246 399 227 354Z','fill="var(--house-rug)" stroke="var(--house-ink)" stroke-width="1.4"');
+      art+=p('M240 355Q358 329 479 356Q475 386 359 388Q254 388 240 355ZM249 356Q359 377 469 357M238 358L233 369M252 367L247 378M269 373L265 385M289 379L286 390M431 377L435 389M450 371L455 382M467 363L472 374','stroke="var(--house-line)" fill="none" stroke-width="1.1"');
+    }
+    art+=p(`M17 23Q${w/2} 12 ${w-16} 22M25 26L33 34M${w-24} 27L${w-32} 35M27 35Q${w/2} 29 ${w-28} 35`,'fill="none" stroke="var(--house-ink)" stroke-width="1.1"');
+    return art+'</g>';
   }
   const wallKinds=new Set(['hanger','cloudmobile','stainedglass','wallclock','umbrella','violin','marionette','mirror','necklace','brooch','towel','shower','apron','windchime','rake','shovel','butterflynet']);
   const floorKinds=new Set(['armchair','floorlamp','suitcase','trunk','bathtub','bathmat','telescope','easel','plough','fountain','gardenbench','greenhouse','wheelbarrow','hammock','windmill']);
@@ -3517,13 +3735,15 @@ global.KAccounts={create,readConfig};
     const color=['sage','rose','lavender','paper'].includes(pet.room)?pet.room:'paper';
     const expansionNote=model.totalBooks?`${model.totalBooks} ${model.totalBooks===1?'livro fez':'livros fizeram'} esta casa crescer`:'A primeira leitura já aumenta este cantinho';
     const minWidth=width>baseWidth?Math.max(680,width*.78):0;
-    const catExtras=pet.decoration==='plants'?p('M256 362Q259 353 263 360M465 364Q467 354 473 360','fill="none" stroke="var(--house-accent)" stroke-width="2"'):pet.decoration==='books'?p('M279 386L304 386M282 382L303 382M285 378L301 378','fill="none" stroke="var(--house-ink)" stroke-width="1.4"'):'';
     let art=roomBackground(room,width)+layout.items.map(item=>drawPlaced(item,interactive)).join('');
     art+=`<g class="house-pet-layer" transform="translate(${(360-130*size).toFixed(1)} ${(377-226*size).toFixed(1)}) scale(${size.toFixed(3)})">${cat}</g>`;
     art+=global.KDoodles?.toyLayer?.(pet,455,366)||'';
-    art+=catExtras;
     if(ps.mood==='happy')art+=p('M266 245L258 239M267 256L256 257M448 247L457 239M449 257L462 257','fill="none" stroke="var(--house-ink)" stroke-width="1.5"');
-    return `<figure class="pet-house-scene house-room-${esc(room.type)} house-palette-${color}${compact?' is-compact':''}${interactive?' is-interactive':''}" data-house-room="${esc(room.id)}"><div class="house-scene-scroll${minWidth?' is-wide':''}"${minWidth?' tabindex="0" role="region" aria-label="Cômodo ampliado. Role para ver todos os objetos."':''}><svg class="house-scene-svg" style="${minWidth?'min-width:'+minWidth+'px;':''}" viewBox="0 0 ${width} 440" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="${id}-title"><title id="${id}-title">${esc(title)}</title>${art}</svg></div><figcaption class="house-scene-caption"><span class="house-scene-room">${roomIcon(room.type)}<span>${esc(room.label)}<small>${items.length} ${items.length===1?'lembrança':'lembranças'}</small></span></span><span class="house-scene-note">${esc(minWidth?'Deslize pelo cômodo para ver todas as lembranças.':items.length&&interactive?'Toque em um objeto para ver o livro.':expansionNote)}</span></figcaption></figure>`;
+    const roomIndex=model.rooms.findIndex(candidate=>candidate.id===room.id),canMove=model.rooms.length>1;
+    const previous=model.rooms[(roomIndex-1+model.rooms.length)%model.rooms.length],next=model.rooms[(roomIndex+1)%model.rooms.length];
+    const arrow=(target,direction)=>`<button class="house-room-arrow" type="button" data-house-action="room" data-direction="${direction}" data-id="${esc(target.id)}"${canMove?'':' disabled'} aria-label="${esc(canMove?(direction==='previous'?'Cômodo anterior: ':'Próximo cômodo: ')+target.label:'Mais cômodos serão liberados com suas leituras')}" title="${esc(canMove?target.label:'O próximo cômodo abre aos 5 livros concluídos')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${direction==='previous'?'M15 5L8 12L15 19':'M9 5L16 12L9 19'}"/></svg></button>`;
+    const nav=`<div class="house-room-navigation${canMove?'':' is-single'}${interactive?'':' is-static'}" role="group" aria-label="Navegar pelos cômodos">${interactive?arrow(previous,'previous'):''}<div class="house-room-current" aria-live="polite"><strong>${esc(room.label)}</strong><span>${canMove?'Cômodo '+(roomIndex+1)+' de '+model.rooms.length+' · '+(room.floor===1?'Térreo':(room.floor-1)+'º andar'):'O próximo cômodo abre aos 5 livros'}</span></div>${interactive?arrow(next,'next'):''}</div>`;
+    return `<figure class="pet-house-scene house-room-${esc(room.type)} house-palette-${color}${compact?' is-compact':''}${interactive?' is-interactive':''}" data-house-room="${esc(room.id)}"><div class="house-scene-stage"><div class="house-scene-scroll${minWidth?' is-wide':''}"${minWidth?' tabindex="0" role="region" aria-label="Cômodo ampliado. Role para ver todos os objetos."':''}><svg class="house-scene-svg" style="${minWidth?'min-width:'+minWidth+'px;':''}" viewBox="0 0 ${width} 560" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="${id}-title"><title id="${id}-title">${esc(title)}</title>${art}</svg></div>${nav}</div><figcaption class="house-scene-caption"><span class="house-scene-room">${roomIcon(room.type)}<span>${items.length} ${items.length===1?'lembrança':'lembranças'}<small>${esc(expansionNote)}</small></span></span><span class="house-scene-note">${esc(minWidth?'Deslize pelo cômodo para ver todas as lembranças.':items.length&&interactive?'Toque em um objeto para ver o livro.':canMove?'Use as setas para visitar a casa.':'Cada leitura deixa uma lembrança aqui.')}</span></figcaption></figure>`;
   }
   function create(host){
     const S=()=>host.getState();
@@ -3569,15 +3789,55 @@ global.KAccounts={create,readConfig};
   const C=global.KCore;
   const MONTHS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const EPISODES=Object.freeze([
-    {title:'Um envelope na estante',xp:0,prop:'envelope',text:'{pet} encontra um envelope entre a estante e a parede. Na frente, uma patinha desenhada. Dentro, só uma frase: “Procure onde a luz gosta de descansar.”'},
-    {title:'O fio da janela',xp:9,prop:'ribbon',text:'Perto da janela, {pet} percebe uma fita presa ao marcador de um livro. A fita contorna o vaso, faz uma curva e termina num pequeno mapa de papel.'},
-    {title:'Três marcas no mapa',xp:24,prop:'map',text:'Janela, almofada, estante. {pet} segue as três marcas sem pressa. Debaixo da almofada há um embrulho tão leve que quase parece vazio.'},
-    {title:'Uma chave miudinha',xp:45,prop:'key',text:'O embrulho guarda uma chave de latão. {pet} experimenta a fechadura da gaveta mais baixa. Clique! Lá dentro, uma lanterna dobrada e um bilhete: “Acenda uma ideia.”'},
-    {title:'A lanterna de papel',xp:75,prop:'lantern',text:'{pet} abre a lanterna junto à janela. A luz atravessa os recortes de papel e desenha uma porta na parede. Mas a porta parece estar… na própria estante.'},
-    {title:'A porta entre as páginas',xp:120,prop:'door',text:'Atrás de um painel solto, {pet} descobre um cantinho secreto. Há espaço para um livro, uma lembrança e uma almofada. Nenhum tesouro barulhento: só um lugar esperando companhia.'},
-    {title:'Um livro ainda em branco',xp:180,prop:'book',text:'No cantinho há um livro quase vazio, chamado “Nossas leituras cabem aqui”. {pet} encosta a patinha na primeira página. Cada leitura já tem um lugar na memória dos dois.'},
-    {title:'A casa das lembranças',xp:270,prop:'house',text:'{pet} distribui as lembranças pela casa e ajeita a almofada. O mistério terminou, mas o cantinho continua crescendo com vocês. Na última página, uma patinha e um convite: “Até a próxima leitura.”'}
-  ]);
+  {
+    "title": "A carta sem assinatura",
+    "xp": 0,
+    "prop": "envelope",
+    "text": "Quando a chuva começou, {pet} estava tentando alcançar um marcador caído atrás da estante. Foi ali que encontrou o envelope: papel morno, apesar do frio, e uma mancha de tinta em forma de meia-lua. No lugar do destinatário, alguém escrevera: “Para quem ainda sabe voltar para casa.”\n\nDentro havia um pedido estranho: “As páginas estão sumindo. Se eu disser que está tudo bem, não acredite. Abra a última gaveta.” A assinatura tinha sido raspada. {pet} virou a folha contra a janela e conseguiu enxergar duas palavras escondidas no verso: “Na margem.”\n\nUm estalo veio da parede. A estante se afastou o suficiente para revelar um corredor estreito, iluminado por janelas que não existiam do lado de fora. Ao fundo, uma porta estava perdendo o próprio desenho. Primeiro a maçaneta, depois as dobradiças. Como se uma borracha enorme passasse por ela.\n\n{pet} amarrou uma ponta do marcador na estante, para encontrar o caminho de volta, e atravessou. A porta desapareceu logo depois. Do outro lado do corredor, uma voz sussurrou: “Você trouxe a carta?”"
+  },
+  {
+    "title": "O rastro vermelho",
+    "xp": 9,
+    "prop": "ribbon",
+    "text": "Um gato cinza saiu debaixo de uma mesa, puxando uma fita vermelha. Tinha páginas dobradas nos bolsos de um colete e a ponta da cauda manchada de tinta. Quando viu o envelope na pata de {pet}, avançou para pegá-lo.\n\n— Não dê isso a ele. — O gato olhou para trás. — Meu nome é Bruma. Se alguém oferecer um final perfeito, não aceite.\n\nAntes que {pet} pudesse perguntar qualquer coisa, um sino tocou. Bruma recolheu as folhas que se soltavam da parede e prendeu uma delas à maçaneta, com dois nós na fita. Guardou as outras no colete e desapareceu por uma fresta. Atrás dele, a sala perdeu uma janela. Parecia mesmo um roubo.\n\n{pet} correu até a fita. Os nós seguravam a folha no lugar; onde o papel encostava na parede, o desenho da janela reaparecia por um instante. Havia também um recado minúsculo, escrito num retalho do colete, preso à fita: “Uma casa de papel ainda tem margens.”\n\nA sombra de outro gato se alongou sobre o chão. — Então você viu o ladrão — disse uma voz tranquila. — Agora precisamos recuperar o que ele levou."
+  },
+  {
+    "title": "O mapa incompleto",
+    "xp": 24,
+    "prop": "map",
+    "text": "O recém-chegado era um gato branco de gravata azul. Levava uma pena de escrever atrás da orelha e tinha uma meia-lua escura na pata. Apresentou-se como Guardião da Casa. {pet} olhou para a marca, depois para o envelope, mas ele logo estendeu um mapa sobre a mesa.\n\n— Bruma arrancou páginas importantes. Sem elas, a casa não se sustenta. — O Guardião apontou três cômodos riscados. — Aqui tudo deve terminar bem. Eu cuido disso.\n\n{pet} perguntou seu nome. A pena parou no ar. — Guardião — repetiu ele, como se essa fosse a única resposta possível. Entretanto, no mapa, a cadeira onde estava sentado trazia outro nome, coberto por várias camadas de tinta.\n\nO desenho se movia. Um corredor acabava exatamente onde terminava um traço de lápis; além dele, havia uma faixa de papel vazia. {pet} a tocou e a parede cedeu, macia. A margem. Então a carta dizia a verdade.\n\nO Guardião entregou uma pequena chave de latão. — A última gaveta está no quarto dos retratos. Lá você vai entender por que Bruma precisa parar. — E, com um sorriso cuidadoso, acrescentou: — Está tudo bem."
+  },
+  {
+    "title": "A última gaveta",
+    "xp": 45,
+    "prop": "key",
+    "text": "A chave deu duas voltas antes de a gaveta abrir. Lá dentro, {pet} encontrou retratos sem rostos, bilhetes com frases interrompidas e uma lanterna de papel. Um caderno se chamava Inventário das ausências. A lista era comprida demais para caber numa única página.\n\nNo primeiro retrato ainda legível, dois filhotes dividiam uma almofada: um cinza, outro branco, com uma meia-lua na pata. A legenda dizia “Bruma e Re…”. O restante tinha sido apagado com tanta força que o papel estava quase furado.\n\nDebaixo da fotografia havia um bilhete: “Vou visitar o mar. Volto quando as flores da janela abrirem.” Ao lado, outro, amassado: “Se eu tirar a despedida da história, talvez ninguém precise ir embora.” A mesma letra inclinada da carta que levara {pet} até ali.\n\nUm ruído de tesoura atravessou a parede. {pet} olhou pela fechadura e viu o Guardião recortar uma frase de um livro. No mesmo instante, um dos retratos da gaveta ficou completamente branco.\n\nBruma estava longe. Ainda assim, outra lembrança acabara de desaparecer. {pet} segurou a lanterna e apagou a luz do quarto."
+  },
+  {
+    "title": "O que a lanterna revela",
+    "xp": 75,
+    "prop": "lantern",
+    "text": "A lanterna não iluminava os móveis. Quando {pet} a abriu, as letras apagadas surgiram no teto, como pequenas estrelas: uma discussão por causa de uma almofada, uma xícara quebrada, uma despedida na estação. Entre elas, havia abraços, pedidos de desculpa e risadas.\n\nBruma apareceu na janela, assustado. {pet} levantou o caderno. — Você não estava roubando as páginas.\n\n— Eu estava segurando o que sobrava. — Bruma abriu o colete. Cada folha guardava uma lembrança; as fitas impediam que se desfizesse. — Ele começou apagando o que doía. Só que uma despedida também pertence a alguém que a gente ama. Quando tirou uma coisa, levou a outra junto.\n\nO sino tocou novamente. Desta vez, o Guardião entrou sem sorrir. Ao ver as páginas, estendeu a pata para a lanterna. — Eu só queria que ninguém ficasse triste nesta casa.\n\nBruma recuou. A própria cauda começava a perder a cor. {pet} colocou a luz entre os dois. Sobre a parede surgiu o retrato dos filhotes, inteiro. A legenda finalmente podia ser lida: “Bruma e Remendo, no dia em que construíram uma casa.” O Guardião deixou a tesoura cair."
+  },
+  {
+    "title": "Do outro lado da porta",
+    "xp": 120,
+    "prop": "door",
+    "text": "Remendo levou a pata ao peito, como quem procura algo que esqueceu num bolso. — Eu conheço esse nome — murmurou. A lanterna revelou uma porta atrás dele. Na madeira, em vez de fechadura, havia o desenho de uma meia-lua.\n\nA chave encaixou. O cômodo guardava uma escrivaninha e um único livro, enorme, com o mesmo mapa desenhado na capa. {pet} abriu na última página: “Bruma partiu.” Abaixo, uma frase fora escrita tantas vezes que a tinta atravessara o papel: “E nada mais mudou.”\n\nO envelope começou a brilhar. Remendo reconheceu a letra antes mesmo de tocar nele. — Fui eu quem pediu ajuda. Escrevi antes de esquecer meu próprio nome. Achei que, apagando a partida, conseguiria manter meu amigo aqui.\n\n— Mas eu voltei — disse Bruma. — Encontrei a janela fechada. Você já não sabia quem eu era.\n\n{pet} virou o livro. Todas as folhas arrancadas se encaixavam nos rasgos da lombada. A casa inteira era aquela história interrompida. Então as capas começaram a se fechar sozinhas. No corredor, Bruma perdeu o contorno das patas."
+  },
+  {
+    "title": "A página que faltava",
+    "xp": 180,
+    "prop": "book",
+    "text": "{pet} se atirou sobre o livro para impedir que fechasse. Remendo segurou a outra capa; Bruma amarrou a fita vermelha em torno da lombada. Os dois nós aguentaram o primeiro puxão. No segundo, o chão sob a mesa começou a ficar branco.\n\n— Eu devia ter escrito um final melhor — disse Remendo, procurando a tesoura. {pet} afastou a ferramenta. Um final perfeito era o que os havia prendido ali. O que faltava era contar o que acontecera depois.\n\nA margem ainda estava vazia. Com a pena na boca, {pet} escreveu três palavras: “Mas Bruma voltou.” Uma janela se abriu na parede. O ar entrou com cheiro de chuva e flores. Bruma empurrou a primeira página resgatada para dentro do livro; Remendo segurou o rasgo, sem tentar esconder a marca.\n\nVieram as outras folhas: a despedida, a espera, a viagem, as coisas bobas de que os dois sentiam falta. Quando a última encontrou seu lugar, a fita arrebentou. {pet} fechou os olhos, esperando o estrondo.\n\nOuviu um ronronar. O chão continuava ali. E Remendo chorava baixinho, com o rosto enterrado no colete de Bruma, chamando o amigo pelo nome."
+  },
+  {
+    "title": "A janela acesa",
+    "xp": 270,
+    "prop": "house",
+    "text": "Na manhã seguinte, a casa tinha rachaduras, retratos tortos e uma janela que só fechava com um empurrão. Remendo foi buscar a tesoura. {pet} ergueu as orelhas, preocupado. Mas o gato branco apenas cortou um pedaço de fita para remendar a cortina.\n\nBruma colocou o livro sobre a mesa. Na capa, Remendo escreveu os três nomes. Depois deixou algumas folhas em branco no final. Não para apagar o que viesse: para haver espaço quando acontecesse.\n\nEra hora de voltar. {pet} procurou o marcador amarrado à estante e encontrou a ponta do outro lado de uma porta nova. Antes de atravessá-la, recebeu o envelope. Remendo havia recuperado a assinatura e acrescentado uma linha: “Pode bater quando quiser. Agora eu sei abrir a janela.”\n\nEm casa, tudo parecia no lugar. {pet} deitou na almofada, ouvindo a chuva diminuir. Então percebeu dois nós vermelhos presos ao próprio marcador — e pegadas de tinta indo até a cozinha.\n\nBruma e Remendo esperavam junto à janela, equilibrando três xícaras. Uma tinha a alça remendada. {pet} abriu espaço entre os livros. Dessa vez, o começo da próxima história não precisou de uma carta."
+  }
+]);
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const list=x=>Array.isArray(x)?x:[];
   const bounded=(n,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+n)?Math.floor(+n):min));
@@ -3645,7 +3905,7 @@ global.KAccounts={create,readConfig};
     const bookCover=book=>host.helpers?.cover?host.helpers.cover(book):`<div class="story-cover-card"><strong>${esc(book.title)}</strong><span>${esc(book.author)}</span></div>`;
     function adventureHtml(){
       const state=S(),a=adventureState(state),episode=EPISODES[Math.max(0,a.seen<0?0:a.seen)];
-      return `<section class="story-adventure story-section" aria-labelledby="story-adventure-title"><div class="story-section-head"><div><span class="story-eyebrow">Uma aventura de ${esc(state.pet.name)}</span><h2 id="story-adventure-title">O envelope atrás da estante</h2><p>Vocês leem. Uma pequena história ganha páginas. Cada episódio usa o progresso que você já registrou.</p></div><span class="story-badge">${a.unlocked+1} de ${EPISODES.length} episódios abertos</span></div><div class="story-adventure-preview"><div class="story-adventure-scene" aria-hidden="true"><span class="story-scene-window"></span><div class="story-scene-cat">${cat(state)}</div><div class="story-scene-prop">${objectSVG(episode.prop)}</div><span class="story-scene-floor"></span></div><div class="story-adventure-copy"><span class="story-eyebrow">${a.seen<0?'Comece por aqui':'Seu último capítulo alcançado'}</span><h3>${esc(episode.title)}</h3><p>${a.next?`Faltam ${number(a.remaining)} pontos de leitura para o próximo episódio. Capítulos, páginas ou minutos registrados também contam.`:'Os oito episódios estão abertos. A casa continua crescendo com suas próximas leituras.'}</p>${action('adventure-open',a.seen<0?'Abrir o envelope':'Revisitar o capítulo',String(Math.max(0,a.seen)))}</div></div><div class="story-episodes" aria-label="Episódios da aventura">${EPISODES.map((e,i)=>`<button type="button" class="story-episode ${i<=a.unlocked?'is-open':'is-locked'} ${i<=a.seen?'is-seen':''}" data-story-action="adventure-open" data-id="${i}" ${i>a.unlocked?'disabled':''} aria-label="Episódio ${i+1}: ${esc(e.title)}${i>a.unlocked?`, disponível com ${number(e.xp)} pontos de leitura`:''}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(e.title)}</strong><small>${i>a.unlocked?`${number(e.xp)} pontos`:i<=a.seen?'Pode revisitar':'Disponível'}</small></button>`).join('')}</div><p class="story-footnote">Uma história original da Kindógrafa. Suas pausas não apagam capítulos, e abrir episódios não cria pontos nem registros de leitura.</p></section>`;
+      return `<section class="story-adventure story-section" aria-labelledby="story-adventure-title"><div class="story-section-head"><div><span class="story-eyebrow">Uma aventura de ${esc(state.pet.name)}</span><h2 id="story-adventure-title">A casa dos nomes apagados</h2><p>Uma carta sem assinatura leva seu gatinho a uma casa onde as lembranças estão desaparecendo. Siga as pistas, descubra em quem confiar e encontre a página que falta.</p></div><span class="story-badge">${a.unlocked+1} de ${EPISODES.length} episódios abertos</span></div><div class="story-adventure-preview"><div class="story-adventure-scene" aria-hidden="true"><span class="story-scene-window"></span><div class="story-scene-cat">${cat(state)}</div><div class="story-scene-prop">${objectSVG(episode.prop)}</div><span class="story-scene-floor"></span></div><div class="story-adventure-copy"><span class="story-eyebrow">${a.seen<0?'Comece por aqui':'Seu último capítulo alcançado'}</span><h3>${esc(episode.title)}</h3><p>${a.next?`Faltam ${number(a.remaining)} pontos de leitura para o próximo episódio. Capítulos, páginas ou minutos registrados também contam.`:'Os oito episódios estão abertos. A casa continua crescendo com suas próximas leituras.'}</p>${action('adventure-open',a.seen<0?'Começar a história':'Revisitar o capítulo',String(Math.max(0,a.seen)))}</div></div><div class="story-episodes" aria-label="Episódios da aventura">${EPISODES.map((e,i)=>`<button type="button" class="story-episode ${i<=a.unlocked?'is-open':'is-locked'} ${i<=a.seen?'is-seen':''}" data-story-action="adventure-open" data-id="${i}" ${i>a.unlocked?'disabled':''} aria-label="Episódio ${i+1}: ${esc(e.title)}${i>a.unlocked?`, disponível com ${number(e.xp)} pontos de leitura`:''}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(e.title)}</strong><small>${i>a.unlocked?`${number(e.xp)} pontos`:i<=a.seen?'Pode revisitar':'Disponível'}</small></button>`).join('')}</div><p class="story-footnote">Uma história original da Kindógrafa. Suas pausas não apagam capítulos, e abrir episódios não cria pontos nem registros de leitura.</p></section>`;
     }
     function adventureDialog(index){
       const state=S(),a=adventureState(state),i=Number(index);
@@ -3654,8 +3914,8 @@ global.KAccounts={create,readConfig};
         if(!host.change(d=>{d.experiences=d.experiences||{};d.experiences.adventureSeen=i;}))return;
         host.render();
       }
-      const e=EPISODES[i],text=e.text.replaceAll('{pet}',state.pet.name||'Mochi');
-      const body=`<article class="story-chapter"><span class="story-eyebrow">Episódio ${i+1} de ${EPISODES.length}</span><div class="story-adventure-scene story-chapter-scene" aria-hidden="true"><span class="story-scene-window"></span><div class="story-scene-cat">${cat(state)}</div><div class="story-scene-prop">${objectSVG(e.prop)}</div><span class="story-scene-floor"></span></div><p>${esc(text)}</p><span class="story-footnote">A aventura fica aqui para você voltar no seu ritmo.</span></article>`;
+      const e=EPISODES[i],paragraphs=e.text.split(/\n\s*\n/).map(paragraph=>'<p>'+esc(paragraph.replaceAll('{pet}',state.pet.name||'Mochi'))+'</p>').join('');
+      const body=`<article class="story-chapter"><span class="story-eyebrow">Episódio ${i+1} de ${EPISODES.length}</span><div class="story-adventure-scene story-chapter-scene" aria-hidden="true"><span class="story-scene-window"></span><div class="story-scene-cat">${cat(state)}</div><div class="story-scene-prop">${objectSVG(e.prop)}</div><span class="story-scene-floor"></span></div>${paragraphs}<span class="story-footnote">A aventura fica aqui para você voltar no seu ritmo.</span></article>`;
       const footer=(i? action('adventure-open','← Anterior',String(i-1)):'')+ (i<a.unlocked?action('adventure-open','Próximo →',String(i+1)):action('close','Voltar para meu pet'));
       host.dialog(e.title,body,footer,{story:'adventure',episode:i});
     }
@@ -4161,9 +4421,11 @@ function home(){
  if(storageBlocked)h+='<div class="hint error" style="margin-top:20px">'+esc(loaded.warning||'Não foi possível abrir os dados salvos com segurança.')+' '+action('Abrir backup e recuperação','tab','small','settings')+'</div>';
  if(offer)h+='<section class="wrapped-invite"><div><div class="eyebrow light">sua retrospectiva chegou</div><h2>'+esc(monthName(offer.period))+' entre páginas.</h2><p>As histórias, os caminhos e os pequenos encontros do seu mês.</p></div><div class="stack-sm">'+action('Abrir meu Wrapped','wrapped','light',offer.period,'gift')+action('Dispensar neste mês','dismiss-wrapped','outline small',offer.period)+'</div></section>';
  if(Lab)h+=Lab.homeReviewHtml();
- h+='<section class="metrics" aria-label="Resumo da sua biblioteca">'+metric(fnum(stats.readCount),'livros concluídos','book')+metric(fnum(stats.loggedPages),'páginas registradas','diary')+metric(fnum(allCountries.size),'países e territórios','globe')+metric(fnum(ps.xp),'experiência do pet','paw')+'</section>';
+ h+='<section class="metrics" aria-label="Resumo da sua biblioteca">'+metric(fnum(stats.readCount),'livros concluídos','book')+metric(fnum(stats.pages),'páginas lidas','diary')+metric(fnum(allCountries.size),'países e territórios','globe')+metric(fnum(ps.xp),'experiência do pet','paw')+'</section>';
+ const countedPages=stats.books.filter(book=>Number(book.pages)>0).length;
+ h+='<p class="home-pages-note muted small">'+(stats.readCount?'Páginas informadas em '+fnum(countedPages)+' de '+fnum(stats.readCount)+' '+(stats.readCount===1?'livro concluído.':'livros concluídos.'):'As páginas dos livros concluídos aparecem aqui automaticamente.')+'</p>';
  h+='<div class="home-columns"><section><div class="section-head"><h2>Suas histórias em andamento<span class="count-badge">'+active.length+'</span></h2>'+action('Ver estante','tab','ghost small','library','arrow')+'</div><div class="stack">'+(active.length?active.slice(0,3).map(currentBook).join(''):empty('A próxima história começa aqui.','Cadastre o livro que está lendo para acompanhar seu progresso e cuidar do seu companheiro.',action('Estou lendo um livro','new','primary','','book')) )+'</div></section><aside class="home-side stack"><section class="card pet-mini"><div><div class="eyebrow">seu companheiro</div><h3>'+esc(S.pet.name)+' está por aqui.</h3><p class="muted">'+petMessage(ps)+'</p>'+action('Visitar meu pet','tab','ghost small','pet','arrow')+'</div>'+catArt(S.pet,null,true)+'</section><section class="card"><div class="row between"><h2>Sua meta de '+year+'</h2>'+icon('leaf')+'</div><p class="muted small">No seu ritmo, uma história de cada vez.</p><div class="row between"><span class="serif" style="font-size:2.3rem">'+yearCount+' <span class="muted" style="font-size:1.2rem">/ '+goal+'</span></span>'+tag(Math.round(Math.min(100,100*yearCount/goal))+'%','neutral')+'</div><div class="progress"><span style="width:'+Math.min(100,100*yearCount/goal)+'%"></span></div><p class="small muted" style="margin-top:13px">'+(yearCount>=goal?'Sua meta já floresceu. Tudo o que vier agora é uma nova descoberta.':(goal-yearCount)+' histórias até a sua meta anual.')+'</p>'+action('Ajustar minha meta','goal','ghost small')+'</section></aside></div>';
- h+='<div class="section-head"><h2>Um universo para explorar</h2></div><div class="grid3"><section class="card">'+icon('globe','large')+'<h3 style="margin-top:15px">Seu passaporte literário</h3><p class="muted small">Conheça os países de origem dos autores que estão nas suas leituras.</p>'+action('Passear pelo mapa','tab','ghost small','map','arrow')+'</section><section class="card">'+icon('sparkles','large')+'<h3 style="margin-top:15px">E depois da última página?</h3><p class="muted small">Busque histórias com temas e gêneros parecidos com suas leituras.</p>'+action('Descobrir uma leitura','tab','ghost small','discover','arrow')+'</section><section class="card">'+icon('diary','large')+'<h3 style="margin-top:15px">Memórias entre as páginas</h3><p class="muted small">Veja suas fases de leitura, conexões entre livros e notas que mudaram com o tempo.</p>'+action('Explorar minhas memórias','tab','ghost small','memories','arrow')+'</section></div>';
+ h+='<div class="section-head"><h2>Um universo para explorar</h2></div><div class="grid3"><section class="card">'+icon('globe','large')+'<h3 style="margin-top:15px">Seu passaporte literário</h3><p class="muted small">Conheça os países de origem dos autores que estão nas suas leituras.</p>'+action('Passear pelo mapa','tab','ghost small','map','arrow')+'</section><section class="card">'+icon('sparkles','large')+'<h3 style="margin-top:15px">E depois da última página?</h3><p class="muted small">Busque histórias com temas e gêneros parecidos com suas leituras.</p>'+action('Descobrir uma leitura','tab','ghost small','discover','arrow')+'</section><section class="card">'+icon('diary','large')+'<h3 style="margin-top:15px">Memórias entre as páginas</h3><p class="muted small">Relembre suas leituras e veja como suas notas mudaram com o tempo.</p>'+action('Explorar minhas memórias','tab','ghost small','memories','arrow')+'</section></div>';
  return h;
 }
 function filterBooks(){
@@ -4184,7 +4446,7 @@ function dialog(title,body,footer='',context=null){
  modalContext=context;UI.formTouched=false;
  $('modal').innerHTML='<div class="dialog-head"><h2 id="dialog-title">'+esc(title)+'</h2>'+iconButton('Fechar janela','close-modal','close')+'</div><div class="dialog-body">'+body+'</div>'+(footer?'<div class="dialog-foot">'+footer+'</div>':'');
  $('modal').showModal();
- if(context?.kind==='book')setTimeout(()=>$('field-title')?.focus(),20);
+ if(context?.kind==='book')$('field-title')?.focus({preventScroll:true});
 }
 function closeModal(force=false){
  if(!force&&UI.formTouched&&modalContext?.kind==='book'&&!confirm('Fechar sem salvar as alterações deste livro?'))return;
@@ -4203,18 +4465,19 @@ function commit(next,message='',replaceBlocked=false){
 function change(mutator,message=''){const next=cloneState();mutator(next);return commit(next,message);}
 function ratingPanel(b){
  const mode=b.ratingMode||'manual', criteria=[[0,'Enredo'],[1,'Personagens'],[2,'Escrita'],[3,'Ambientação'],[4,'Desenvolvimento'],[7,'Plot twist'],[5,'Final'],[6,'Impacto emocional']];
- return '<section data-status-group="done" class="form-section rating-section"><input type="hidden" name="ratingMode" value="'+mode+'"><div class="pill-tabs" role="group" aria-label="Forma de avaliação">'+action('Nota direta','rating-mode',mode==='manual'?'active':'','manual')+action('Por aspectos (opcional)','rating-mode',mode==='criteria'?'active':'','criteria')+'</div><div id="manual-rating-panel" '+(mode!=='manual'?'hidden':'')+'>'+field('rating','Nota de 0 a 5',C.displayRating(b.rating??''),'text','inputmode="decimal" maxlength="204" placeholder="Ex.: 4,875"')+'<p class="field-help">Use vírgula ou ponto. Pode deixar sem nota.</p>'+(Lab?Lab.ratingAssistHtml(b):'')+'</div><div id="criteria-panel" '+(mode!=='criteria'?'hidden':'')+'><p class="field-help">Avalie só os aspectos que quiser. A nota final é a média.</p><div class="rating-criteria">'+criteria.map(([i,label])=>{
+ return '<section data-status-group="done" class="form-section rating-section"><input type="hidden" name="ratingMode" value="'+mode+'"><div class="pill-tabs" role="group" aria-label="Forma de avaliação">'+action('Nota direta','rating-mode',mode==='manual'?'active':'','manual')+action('Por aspectos (opcional)','rating-mode',mode==='criteria'?'active':'','criteria')+'</div><div id="manual-rating-panel" '+(mode!=='manual'?'hidden':'')+'>'+field('rating','Nota de 0 a 5',C.displayRating(b.rating??''),'text','inputmode="decimal" maxlength="204" placeholder="Ex.: 4,85"')+'<p class="field-help">Duas casas decimais. Use vírgula ou ponto; pode deixar sem nota.</p>'+(Lab?Lab.ratingAssistHtml(b):'')+'</div><div id="criteria-panel" '+(mode!=='criteria'?'hidden':'')+'><p class="field-help">Avalie só os aspectos que quiser. A nota final é a média.</p><div class="rating-criteria">'+criteria.map(([i,label])=>{
  const value=b['c'+i]??'', has=value!=='';return '<div class="criterion-row" data-criterion="'+i+'"><div class="row between"><label class="inline-checkbox"><input type="checkbox" data-criterion-toggle="'+i+'" '+(has?'checked':'')+'><span>'+label+'</span></label><input type="text" inputmode="decimal" maxlength="204" name="c'+i+'" value="'+esc(C.displayRating(value))+'" class="criterion-number" aria-label="Nota para '+label+'" placeholder="—" data-criterion-input="'+i+'"></div><input type="range" min="0" max="5" step="0.01" value="'+(has?Math.min(5,Number(value)):2.5)+'" aria-label="Ajustar nota de '+label+'" data-criterion-range="'+i+'" class="'+(!has?'unset':'')+'"></div>';
  }).join('')+'</div><div class="calculated-rating"><span class="eyebrow">nota final</span><strong id="calculated-rating">—</strong><span class="small muted" id="calculated-note">Nenhum aspecto avaliado.</span></div></div></section>';
 }
 function editor(book={},overrides={}){
  const b={status:'Lendo',ratingMode:'manual',...book,...overrides},existing=!!book.id;
  if(b.ratingMode==='criteria'&&!Array.from({length:8},(_,i)=>b['c'+i]).some(v=>v!==''&&v!=null))b.ratingMode='manual';
- const ctx={kind:'book',book:{...b},cover:b.cover||'',matches:[],selectedKey:b.key||'',autoApplied:false,autofilled:{},coverVersion:0,coverChangedByUser:false,touched:new Set(),manualFields:{...(b.metadataManual||{})},metadata:{metadataEvidence:copyMetadata(b.metadataEvidence||{}),metadataStatus:{...(b.metadataStatus||{})}}};
+ const ctx={kind:'book',book:{...b},cover:b.cover||'',matches:[],selectedKey:b.key||'',autoApplied:false,autofilled:{},coverVersion:0,coverChangedByUser:false,touched:new Set(),ratingTouched:new Set(),ratingModeTouched:false,manualFields:{...(b.metadataManual||{})},metadata:{metadataEvidence:copyMetadata(b.metadataEvidence||{}),metadataStatus:{...(b.metadataStatus||{})}}};
  const body='<form id="book-form" class="book-editor-compact">'
   +'<div class="form-intro"><div class="form-cover"><div id="edit-cover">'+cover(b)+'</div>'+action('Trocar capa','cover-options','small','','image')+'</div><div class="stack">'
   +field('title','Título do livro',b.title||'','text','required maxlength="500" placeholder="Digite o título ou ISBN" autocomplete="off"')
-  +field('author','Autor ou autora',b.author||'','text','required maxlength="500" placeholder="Preenchido pela busca" autocomplete="off"')
+  +'<div class="author-memory-field">'+field('author','Autor ou autora',b.author||'','text','required maxlength="500" placeholder="Digite ou escolha a autoria" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="author-memory-options"')
+  +'<div id="author-memory" class="author-memory" hidden><p class="author-memory-label">Autores que você já usou</p><div id="author-memory-options" role="listbox" aria-label="Autores da sua biblioteca"></div></div></div>'
   +'<div class="row wrap">'+action('Buscar livro','lookup','small','','search')+'<span id="catalog-online" hidden>'+action('Outras edições','lookup-online','ghost small')+'</span>'+(existing?action('Completar informações','complete-metadata','ghost small','','sparkles'):'')+'</div></div></div>'
   +'<p id="catalog-status" class="search-state" role="status">'+(b.cover?'Capa salva. Você pode escolher outra edição.':'Digite o título para buscar automaticamente.')+'</p><div id="metadata-summary" aria-live="polite">'+metadataSummary(b)+'</div><div id="catalog-matches" class="editions" hidden></div>'
   +'<div id="cover-options" hidden class="form-section"><div class="form-grid">'+field('coverUrl','Endereço da imagem',/^https:/.test(b.cover||'')?b.cover:'','url','placeholder="https://…"')+'<label>Ou escolher uma imagem<input type="file" id="cover-upload" accept="image/jpeg,image/png,image/webp"></label></div><div class="row">'+action('Usar endereço','apply-cover-url','small')+action('Remover capa','remove-cover','ghost small')+'</div></div>'
@@ -4237,6 +4500,40 @@ function editor(book={},overrides={}){
  dialog(existing?'Editar livro':'Adicionar livro',body,action('Cancelar','close-modal','')+'<button type="submit" form="book-form" class="btn primary">'+icon('check')+'Salvar livro</button>',ctx);
  syncBookFields();updateRatingPreview();
 }
+function closeAuthorSuggestions(){
+ const input=$('field-author'),list=$('author-memory');if(list)list.hidden=true;
+ if(input){input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');}
+ if(modalContext?.kind==='book')modalContext.authorActive=-1;
+}
+function updateAuthorSuggestions(){
+ const ctx=modalContext,input=$('field-author'),list=$('author-memory'),options=$('author-memory-options');
+ if(ctx?.kind!=='book'||!input||!list||!options||document.activeElement!==input)return;
+ const parts=C.norm(input.value).split(/\s+/).filter(Boolean);
+ ctx.authorOptions=C.authorNames(S).filter(name=>parts.every(part=>C.norm(name).includes(part))).slice(0,8);
+ ctx.authorActive=-1;input.removeAttribute('aria-activedescendant');
+ options.innerHTML=ctx.authorOptions.map((name,i)=>'<button type="button" role="option" aria-selected="false" tabindex="-1" class="author-memory-option" id="author-memory-option-'+i+'" data-action="remembered-author" data-id="'+i+'">'+esc(name)+'</button>').join('');
+ list.hidden=!ctx.authorOptions.length;input.setAttribute('aria-expanded',String(!list.hidden));
+}
+function chooseRememberedAuthor(index){
+ const ctx=modalContext,input=$('field-author'),name=ctx?.authorOptions?.[index];
+ if(ctx?.kind!=='book'||!input||!name)return;
+ input.value=name;input.focus({preventScroll:true});
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ closeAuthorSuggestions();
+}
+function authorSuggestionKey(event){
+ const input=event.target,ctx=modalContext,list=$('author-memory');
+ if(input.id!=='field-author'||ctx?.kind!=='book'||!list)return;
+ if(event.key==='Escape'&&!list.hidden){event.preventDefault();event.stopPropagation();closeAuthorSuggestions();return;}
+ if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+  if(list.hidden)updateAuthorSuggestions();
+  const count=ctx.authorOptions?.length||0;if(!count)return;
+  event.preventDefault();
+  ctx.authorActive=event.key==='ArrowDown'?(ctx.authorActive+1)%count:ctx.authorActive<0?count-1:(ctx.authorActive+count-1)%count;
+  $('author-memory-options').querySelectorAll('[role="option"]').forEach((option,i)=>option.setAttribute('aria-selected',String(i===ctx.authorActive)));
+  const active=$('author-memory-option-'+ctx.authorActive);input.setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});
+ }else if(event.key==='Enter'&&!list.hidden&&ctx.authorActive>=0){event.preventDefault();chooseRememberedAuthor(ctx.authorActive);}
+}
 function syncBookFields(){
  const f=$('book-form');if(!f)return;
  const status=f.elements.status.value;
@@ -4246,17 +4543,18 @@ function syncBookFields(){
  if(status==='Lido'&&f.elements.finished.value)f.elements.year.value=f.elements.finished.value.slice(0,4);
 }
 function setRatingMode(mode){
- const f=$('book-form');if(!f)return;f.elements.ratingMode.value=mode;UI.formTouched=true;$('criteria-panel').hidden=mode!=='criteria';$('manual-rating-panel').hidden=mode!=='manual';
+ const f=$('book-form');if(!f)return;if(f.elements.ratingMode.value!==mode&&modalContext)modalContext.ratingModeTouched=true;f.elements.ratingMode.value=mode;UI.formTouched=true;$('criteria-panel').hidden=mode!=='criteria';$('manual-rating-panel').hidden=mode!=='manual';
  f.querySelectorAll('[data-action=rating-mode]').forEach(b=>b.classList.toggle('active',b.dataset.id===mode));updateRatingPreview();
 }
 function updateRatingPreview(){
  const f=$('book-form');if(!f||!$('calculated-rating'))return;
  const values={};let count=0;
  for(let i=0;i<8;i++){const value=f.elements['c'+i]?.value||'';values['c'+i]=value;if(value.trim())count++;}
- try{const average=C.criteriaRating(values,3);$('calculated-rating').textContent=average?'★ '+C.displayRating(average):'—';$('calculated-note').textContent=count?'Média de '+count+' aspecto'+(count===1?'':'s')+' · exibida com 3 casas decimais':'Avalie pelo menos um aspecto. Itens sem nota ficam fora da média.';}
+ try{const average=C.criteriaRating(values,2);$('calculated-rating').textContent=average?'★ '+C.displayRating(average):'—';$('calculated-note').textContent=count?'Média de '+count+' aspecto'+(count===1?'':'s')+' · exibida com 2 casas decimais':'Avalie pelo menos um aspecto. Itens sem nota ficam fora da média.';}
  catch(e){$('calculated-rating').textContent='—';$('calculated-note').textContent=e.message;}
 }
 function updateCriterion(index,kind,target){
+ modalContext?.ratingTouched?.add('c'+index);
  const f=$('book-form'),textInput=f.elements['c'+index],slider=f.querySelector('[data-criterion-range="'+index+'"]'),toggle=f.querySelector('[data-criterion-toggle="'+index+'"]');
  if(kind==='range'){textInput.value=Number(slider.value).toFixed(2).replace('.',',');toggle.checked=true;}
  if(kind==='text'){toggle.checked=textInput.value.trim()!=='';const n=Number(textInput.value.replace(',','.'));if(Number.isFinite(n)&&n>=0&&n<=5)slider.value=n;}
@@ -4432,8 +4730,13 @@ function submitBook(form){
   if(data.status==='Quero ler'){draft.started='';draft.stopped='';draft.currentPage=0;draft.currentChapter=0;}
   if(data.status!=='Abandonado')draft.stopped='';
   draft.country=M.split(draft.country||'').join('; ');draft.setting=M.split(draft.setting||'').join('; ');
-  const validated=C.validateBook(draft),book=window.KReadingLab?KReadingLab.trackRatingChange(ctx.book,validated,C.today()):validated,next=cloneState(),at=next.books.findIndex(b=>b.id===book.id);
+  const ratingChanged=!ctx.book.id||ctx.book.status!=='Lido'||ctx.ratingModeTouched||ctx.ratingTouched.size>0;
+  if(data.status==='Lido')for(const key of ['rating',...Array.from({length:8},(_,i)=>'c'+i)])draft[key]=ratingChanged?C.roundRating(draft[key]):ctx.book[key]??'';
+  const validated=C.validateBook(draft);
+  if(data.status==='Lido'&&!ratingChanged)validated.rating=ctx.book.rating??'';
+  const book=window.KReadingLab?KReadingLab.trackRatingChange(ctx.book,validated,C.today()):validated,next=cloneState(),at=next.books.findIndex(b=>b.id===book.id);
   if(at<0)next.books.push(book);else next.books[at]=book;
+  next.authorHistory=C.rememberAuthor(C.authorNames(next),book.author);
   if(commit(next,'Sua história foi guardada na estante.')){closeModal(true);render();}
  }catch(e){$('book-error').textContent=e.message;$('book-error').hidden=false;$('book-error').scrollIntoView({block:'nearest',behavior:'smooth'});}
 }
@@ -4445,7 +4748,7 @@ function detail(b){
  h+=metadataSummary(b);
  if(b.synopsis)h+='<h3>Sobre esta história</h3><p class="prose">'+esc(b.synopsis)+'</p>';
  if(b.themes)h+='<div class="favorite-themes" style="margin:18px 0">'+C.tags(b.themes).map(t=>tag(t,'neutral')).join('')+'</div>';
- if(b.status==='Lido'&&Array.from({length:8},(_,i)=>b['c'+i]).some(v=>v!==''&&v!=null))h+='<details><summary>Como essa nota foi construída</summary><div class="stack-sm">'+[...C.CRITERIA].map((label,i)=>b['c'+i]!==''&&b['c'+i]!=null?'<div class="row between"><span>'+esc(typeof label==='string'?label:label.label||label.name||'Aspecto')+'</span>'+ratingLabel(b['c'+i])+'</div>':'').join('')+'</div><p class="field-help" style="margin-top:14px">'+(b.ratingMode==='criteria'?'Nota final = média dos aspectos avaliados, com três casas decimais.':'Sua nota final foi definida no modo livre.')+'</p></details>';
+ if(b.status==='Lido'&&Array.from({length:8},(_,i)=>b['c'+i]).some(v=>v!==''&&v!=null))h+='<details><summary>Como essa nota foi construída</summary><div class="stack-sm">'+[...C.CRITERIA].map((label,i)=>b['c'+i]!==''&&b['c'+i]!=null?'<div class="row between"><span>'+esc(typeof label==='string'?label:label.label||label.name||'Aspecto')+'</span>'+ratingLabel(b['c'+i])+'</div>':'').join('')+'</div><p class="field-help" style="margin-top:14px">'+(b.ratingMode==='criteria'?'Nota final = média dos aspectos avaliados, com duas casas decimais.':'Sua nota final foi definida no modo livre.')+'</p></details>';
  h+='<div class="stack" style="margin-top:20px">'+notes.filter(([key])=>b[key]).map(([key,label])=>'<details><summary>'+label+' <span class="muted small">· pode conter spoilers</span></summary><div class="spoiler">'+esc(b[key])+'</div></details>').join('')+'</div>';
  if(b.series)h+='<p class="small muted" style="margin-top:20px">Saga: '+esc(b.series)+(b.volume?' · volume '+esc(b.volume):'')+'</p>';
  if(b.sourceUrl&&/^https:\/\//.test(b.sourceUrl))h+='<p class="small muted" style="margin-top:18px">Ficha consultada em <a href="'+esc(b.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(b.source||'catálogo')+'</a>.</p>';
@@ -4478,13 +4781,13 @@ function petPage(){
  const body=Stories&&UI.petView==='adventures'?Stories.adventureHtml():petMain();
  return heading('Seu pequeno <em>companheiro.</em>','Uma vida entre livros, carinho e boas histórias.',action('Personalizar','customize-pet','primary','','edit'))+tabs+body;
 }
-function memoriesPage(){return heading('O que fica <em>depois da última página.</em>','Suas fases, os fios entre as histórias e o tempo de cada nota.')+(Lab?Lab.memoriesHtml():empty('Suas memórias estão na estante.','Abra um livro para ver seus registros.',action('Abrir estante','tab','primary','library')));}
+function memoriesPage(){return heading('Suas memórias <em>de leitura.</em>','Relembre os livros que terminou, veja o que eles têm em comum e acompanhe suas notas ao longo do tempo.')+(Lab?Lab.memoriesHtml():empty('Suas memórias estão na estante.','Abra um livro para ver seus registros.',action('Abrir estante','tab','primary','library')));}
 function petMain(){
  const ps=C.petState(S),progress=ps.progress,stages=['Bebê','Filhote','Jovem','Adulto','Guardião'],limits=[0,30,120,300,700],recent=S.logs.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
  return '<div class="pet-layout"><section class="card flush"><div class="pet-room pet-house-room"><div class="pet-status">'+tag(ps.stage,'neutral')+'</div><div class="pet-bubble">'+esc(ps.mood==='happy'?'Essa história foi boa, né? ♡':ps.mood==='sad'?'Senti saudade de você…':ps.mood==='sleepy'?'Só mais um cochilinho.':'Tem um lugar aqui para você.')+'</div>'+catArt()+'</div>'+(House?House.controlsHtml():'')+'<div class="pet-room-summary"><div class="row between"><div><div class="eyebrow">seu único e precioso pet</div><h2>'+esc(S.pet.name)+'</h2></div><span class="log-xp">'+fnum(ps.xp)+' XP</span></div><p class="muted small">'+petMessage(ps)+'</p><div class="progress" style="margin-top:20px"><span style="width:'+Math.max(0,Math.min(100,progress))+'%"></span></div><div class="progress-label"><span>'+ps.stage+'</span><span>'+(ps.nextThreshold?fnum(Math.max(0,ps.nextThreshold-ps.xp))+' XP para crescer':'Um guardião cheio de histórias')+'</span></div><div class="milestones">'+stages.map((s,i)=>'<div class="milestone '+(i<=ps.level?'unlocked ':'')+(i===ps.level?'current':'')+'"><span class="dot">'+(i<ps.level?'✓':i+1)+'</span>'+s+'<br><span class="muted">'+limits[i]+' XP</span></div>').join('')+'</div><div class="pet-actions">'+action('Dar carinho','care','', 'pet','heart')+action('Brincar','care','', 'play','yarn')+action('Dar petisco','care','', 'treat','food')+'</div><div style="margin-top:14px">'+action('Ler junto e crescer','log','primary full','','book')+'</div></div></section><aside class="stack"><section class="card"><div class="eyebrow">nosso vínculo</div><h2>Presença vira carinho.</h2><p class="small muted">A leitura faz '+esc(S.pet.name)+' crescer. Brincadeiras e carinho melhoram o humor, sem somar experiência.</p><div class="room-item">'+icon('paw')+'<div><strong class="small">'+(ps.readToday?'Vocês leram juntos hoje.':'Um novo capítulo pode começar hoje.')+'</strong><p class="small muted">'+(ps.daysAway>0?fnum(ps.daysAway)+' dia'+(ps.daysAway===1?'':'s')+' desde a última leitura.':'Aproveitem o tempo juntos.')+'</p></div></div><div class="room-item">'+icon('heart')+'<p class="small muted">Depois de alguns dias sem leitura, ele sente saudade. O crescimento já conquistado permanece.</p></div></section><section class="card"><div class="eyebrow">o guarda-roupa do seu pet</div><h3>Um gatinho com a sua cara.</h3><p class="small muted">Combine pelagem, chapéu, óculos, laço, lenço, brinquedo e decoração. Tudo fica disponível para você experimentar.</p>'+action('Abrir meu ateliê','customize-pet','ghost small','','arrow')+'</section><section class="card"><h3>As últimas histórias de vocês</h3>'+ (recent.length?recent.map(l=>'<div class="log-row"><div class="row between"><span class="small">'+esc(getBook(l.book)?.title||l.bookTitle||'Leitura avulsa')+'</span><span class="log-xp">+'+fnum(l.xp)+'</span></div><p class="muted small" style="margin-top:5px">'+fmtDate(l.date)+'</p></div>').join(''):'<p class="small muted">Seu primeiro registro vai aparecer aqui.</p>')+'</section></aside></div>';
 }
 function petEditor(){
- const p=S.pet,body='<div id="pet-preview" class="pet-room" style="max-height:300px">'+catArt(S.pet,null,false,false)+'</div><form id="pet-form" style="margin-top:22px"><div class="form-grid">'+field('name','Nome do seu companheiro',p.name,'text','required maxlength="30"')+field('color','Cor principal da pelagem',p.color,'color')+select('pattern','Desenho da pelagem',[['solid','Uma cor só'],['tabby','Tigradinho'],['tuxedo','Frajolinha'],['calico','Tricolor']],p.pattern||'solid')+select('hat','Na cabeça',[['none','Sem chapéu'],['beret','Boina de artista'],['witch','Chapéu de feiticeiro'],['flower','Flor delicada'],['crown','Coroa de papel']],p.hat||'none')+select('neck','No pescoço',[['none','Sem acessório'],['scarf','Cachecol'],['bow','Laço'],['bandana','Bandana']],p.neck||'none')+field('neckColor','Cor do acessório',p.neckColor||'#b77870','color')+select('toy','Brinquedinho favorito',[['yarn','Novelo de lã'],['mouse','Ratinho de tecido'],['book','Livrinho de histórias']],p.toy||'yarn')+select('room','Cor do cantinho',[['paper','Papel e tinta'],['sage','Verde sálvia'],['rose','Rosa antigo'],['lavender','Lavanda']],p.room||'sage')+select('decoration','Decoração',[['plants','Jardim de plantinhas'],['books','Livros por toda parte'],['cozy','Almofadas e aconchego']],p.decoration||'plants')+'<label class="inline-checkbox" style="align-self:center"><input type="checkbox" name="glasses" '+(p.glasses?'checked':'')+'>Óculos de gatinho leitor</label></div><p class="field-help" style="margin-top:19px">Você pode combinar os acessórios. A prévia muda enquanto escolhe.</p></form>';
+ const p=S.pet,body='<div id="pet-preview" class="pet-room" style="max-height:300px">'+catArt(S.pet,null,false,false)+'</div><form id="pet-form" style="margin-top:22px"><div class="form-grid">'+field('name','Nome do seu companheiro',p.name,'text','required maxlength="30"')+field('color','Cor principal da pelagem',p.color,'color')+select('pattern','Desenho da pelagem',[['solid','Uma cor só'],['tabby','Tigradinho'],['tuxedo','Frajolinha'],['calico','Tricolor']],p.pattern||'solid')+select('hat','Na cabeça',[['none','Sem chapéu'],['beret','Boina de artista'],['witch','Chapéu de feiticeiro'],['flower','Flor delicada'],['crown','Coroa de papel']],p.hat||'none')+select('neck','No pescoço',[['none','Sem acessório'],['scarf','Cachecol'],['bow','Laço'],['bandana','Bandana']],p.neck||'none')+field('neckColor','Cor do acessório',p.neckColor||'#b77870','color')+select('toy','Brinquedinho favorito',[['yarn','Novelo de lã'],['mouse','Ratinho de tecido'],['book','Livrinho de histórias']],p.toy||'yarn')+select('room','Cor do cantinho',[['paper','Papel e tinta'],['sage','Verde sálvia'],['rose','Rosa antigo'],['lavender','Lavanda']],p.room||'sage')+'<label class="inline-checkbox" style="align-self:center"><input type="checkbox" name="glasses" '+(p.glasses?'checked':'')+'>Óculos de gatinho leitor</label></div><p class="field-help" style="margin-top:19px">Combine a pelagem e os acessórios do seu gatinho. A decoração da casinha cresce com os livros que você termina.</p></form>';
  dialog('Ateliê do meu gatinho',body,action('Cancelar','close-modal')+'<button class="btn primary" type="submit" form="pet-form">'+icon('check')+'Salvar visual</button>',{kind:'pet'});
 }
 function petDraft(){const f=$('pet-form');if(!f)return S.pet;const d=Object.fromEntries(new FormData(f));return {...S.pet,...d,glasses:f.elements.glasses.checked,accessory:'none'};}
@@ -4534,7 +4837,7 @@ function extras(){
  if(UI.extras==='stats'){
   body='<div class="row between wrap" style="margin:23px 0 20px"><p class="small muted">As estatísticas de conclusão e as notas consideram apenas os livros marcados como “Lido”.</p><select id="stats-year" style="width:auto" aria-label="Ano das estatísticas">'+option('all','Toda a minha história',year)+years.map(y=>option(y,y,year)).join('')+'</select></div><div class="metrics">'+metric(stats.readCount,'livros concluídos','book')+metric(stats.average?C.displayRating(stats.average):'—','nota média','star')+metric(fnum(stats.pages),'páginas dos livros lidos','diary')+metric(stats.favorites,'favoritos concluídos','heart')+'</div><div class="grid2" style="margin-top:24px"><section class="card"><div class="eyebrow">seu dna literário</div><h2>O que mais te encontra.</h2>'+(stats.genres.length?stats.genres.map((g,i)=>'<div class="stat-bar-row"><div class="label-row"><span>'+esc(g.name)+'</span><strong>'+g.count+'</strong></div><div class="progress"><span style="width:'+Math.min(100,g.count/Math.max(1,stats.readCount)*100)+'%"></span></div><small>Nota média: '+(g.average?C.displayRating(g.average):'sem avaliação')+'</small></div>').join(''):'<p class="small muted">Inclua gêneros nas fichas dos livros concluídos para conhecer seus padrões.</p>')+'</section><section class="card"><div class="eyebrow">pequenos achados da sua estante</div><h2>Entre linhas e afinidades.</h2><div class="room-item">'+icon('book')+'<div><span class="small muted">Seu livro mais bem avaliado</span><h3 style="margin:5px 0">'+esc(stats.topBook?.title||'Ainda sem avaliações')+'</h3>'+(stats.topBook?ratingLabel(stats.topBook.rating):'')+'</div></div><div class="room-item">'+icon('heart')+'<div><span class="small muted">Autoria mais presente</span><h3 style="margin:5px 0">'+esc(stats.topAuthor?.name||'Ainda sem leituras concluídas')+'</h3><p class="small muted">'+(stats.topAuthor?stats.topAuthor.count+' livros neste recorte':'')+'</p></div></div><div class="room-item">'+icon('diary')+'<div><span class="small muted">A história com mais páginas cadastradas</span><h3 style="margin:5px 0">'+esc(stats.longestBook?.title||'Ainda sem páginas informadas')+'</h3></div></div></section></div>';
   const chartYear=year==='all'?currentYear:year,yearStats=C.stats(S,{year:chartYear});
-  body+='<section class="card" style="margin-top:24px"><div class="row between"><h2>Suas conclusões em '+chartYear+'</h2>'+icon('chart')+'</div>'+chartBars(yearStats.months,['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'])+'<p class="field-help" style="margin-top:19px">Os meses usam a data real de término.'+(yearStats.unknownDates?' '+yearStats.unknownDates+' livro(s) com apenas o ano ficam fora das colunas mensais.':'')+'</p></section><div class="grid2" style="margin-top:24px"><section class="card"><h2>Seu ranking pessoal</h2>'+(stats.ranking.length?rankRows(stats.ranking.slice(0,10)):'<p class="small muted">Suas avaliações vão aparecer aqui, sem arredondar a nota individual.</p>')+'</section><section class="card"><h2>Os temas que te acompanham</h2><div class="favorite-themes">'+(stats.themes.length?stats.themes.map(t=>'<span class="tag neutral" style="font-size:'+Math.min(1.2,.73+t.count*.05)+'rem">'+esc(t.name)+' · '+t.count+'</span>').join(''):'<p class="small muted">Adicione temas e atmosferas às suas fichas.</p>')+'</div><hr><p class="small muted">O Wrapped mensal aparece no seu cantinho quando o mês chega ao fim. Estas estatísticas ficam disponíveis para consultar seu percurso a qualquer momento.</p></section></div>';
+  body+='<section class="card" style="margin-top:24px"><div class="row between"><h2>Suas conclusões em '+chartYear+'</h2>'+icon('chart')+'</div>'+chartBars(yearStats.months,['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'])+'<p class="field-help" style="margin-top:19px">Os meses usam a data real de término.'+(yearStats.unknownDates?' '+yearStats.unknownDates+' livro(s) com apenas o ano ficam fora das colunas mensais.':'')+'</p></section><div class="grid2" style="margin-top:24px"><section class="card"><h2>Seu ranking pessoal</h2>'+(stats.ranking.length?rankRows(stats.ranking.slice(0,10)):'<p class="small muted">Suas avaliações vão aparecer aqui, com duas casas decimais.</p>')+'</section><section class="card"><h2>Os temas que te acompanham</h2><div class="favorite-themes">'+(stats.themes.length?stats.themes.map(t=>'<span class="tag neutral" style="font-size:'+Math.min(1.2,.73+t.count*.05)+'rem">'+esc(t.name)+' · '+t.count+'</span>').join(''):'<p class="small muted">Adicione temas e atmosferas às suas fichas.</p>')+'</div><hr><p class="small muted">O Wrapped mensal aparece no seu cantinho quando o mês chega ao fim. Estas estatísticas ficam disponíveis para consultar seu percurso a qualquer momento.</p></section></div>';
  }else if(UI.extras==='bingo'){
   const books=readBooks(),countries=new Set(books.flatMap(b=>countryNames(b))),bingo=[['A primeira história',books.length>=1,'book'],['Cinco encontros',books.length>=5,'books'],['Um mundo de fantasia',books.some(b=>/fantas/i.test(b.genre)),'cat'],['Mistério nas páginas',books.some(b=>/mist[eé]rio|mystery|suspense/i.test(b.genre)),'search'],['Dois gêneros na estante',new Set(books.flatMap(b=>C.tags(b.genre).map(strip))).size>=2,'books'],['400 páginas de viagem',books.some(b=>Number(b.pages)>=400),'diary'],['Favorito do coração',books.some(b=>b.fav),'heart'],['Três países visitados',countries.size>=3,'globe'],['Uma nota inesquecível',books.some(b=>b.rating!==''&&C.ratingCompare(b.rating,'4.5')>=0),'paw']];
   body='<section class="card" style="margin-top:24px"><div class="eyebrow">desafios sem prazo</div><h2>Um bingo para explorar.</h2><p class="muted small">Marcas que aparecem naturalmente conforme você conclui histórias. Sem obrigação de completar tudo.</p><div class="bingo" style="margin-top:23px">'+bingo.map(([label,done,ic])=>'<div class="bingo-cell '+(done?'done':'')+'">'+icon(done?'check':ic)+'<span>'+label+'</span></div>').join('')+'</div></section>';
@@ -4552,7 +4855,7 @@ function comparisonHtml(aId,bId){
 }
 function settingsPage(){
  const last=S.lastExport?new Date(S.lastExport).toLocaleDateString('pt-BR'):'Ainda não exportado';
- return heading('O seu cantinho <em>tem o seu jeito.</em>','Ajustes pequenos para uma biblioteca mais sua.')+'<div id="account-panel">'+KAccountViews.panel(Accounts.info())+'</div><div class="settings-layout"><section class="card"><div class="eyebrow">aparência</div><h2>Papel, tinta e patinhas.</h2><p class="small muted">Escolha os detalhes que deixam sua estante aconchegante.</p><div class="row between" style="margin-top:22px"><div><h3>Tema do site</h3><span class="small muted">'+(S.settings.theme==='dark'?'Noite tranquila':'Papel clarinho')+'</span></div>'+action(S.settings.theme==='dark'?'Usar tema claro':'Usar tema escuro','theme','', '',S.settings.theme==='dark'?'sun':'moon')+'</div><hr><h3>Cor dos detalhes</h3><div class="swatches">'+[['sage','#6b805f','Verde sálvia'],['rose','#a16f60','Rosa antigo'],['lavender','#8a7293','Lavanda']].map(([key,color,name])=>'<button class="swatch '+(S.settings.accent===key?'selected':'')+'" style="--c:'+color+'" data-action="accent" data-id="'+key+'" aria-label="'+name+'" title="'+name+'"></button>').join('')+'</div><hr><div class="row between"><div><h3>Meta anual</h3><p class="small muted">'+(S.goals?.[C.today().slice(0,4)]||S.goal)+' livros em '+C.today().slice(0,4)+'</p></div>'+action('Ajustar','goal','','','edit')+'</div><hr><h3>Meu gatinho</h3><p class="small muted">Seu pet tem um ateliê com pelagens e acessórios combináveis.</p>'+action('Abrir o ateliê','customize-pet','ghost','','arrow')+'</section><section class="card"><div class="eyebrow">sua biblioteca merece cuidado</div><h2>Guarde suas histórias.</h2><p class="small muted">'+(Accounts.info().mode==='account'?'Sua conta guarda livros, avaliações, registros e pet na nuvem. Confira a indicação de sincronização antes de fechar; o backup também permite manter uma cópia com você.':'Seus livros, registros, avaliações e o pet ficam neste navegador. O backup leva tudo em um arquivo para guardar ou importar em outro dispositivo.')+'</p><dl class="definition-list" style="margin:22px 0"><dt>Livros cadastrados</dt><dd>'+S.books.length+'</dd><dt>Sessões de leitura</dt><dd>'+S.logs.length+'</dd><dt>Último backup exportado</dt><dd>'+esc(last)+'</dd></dl><div class="stack-sm">'+action('Exportar minha biblioteca','export','primary full','','download')+action('Importar um backup','import','full','','upload')+action('Exportar livros em CSV','export-csv','full','','list')+'</div><input id="backup-file" type="file" accept=".json,application/json" hidden><div class="privacy-note">'+icon('shield')+'<p>'+(Accounts.info().mode==='account'?'Entre na mesma conta em outro aparelho para abrir sua biblioteca. Em um aparelho compartilhado, use Sair ao terminar. Dados pendentes ficam temporariamente nesta aba até serem sincronizados.':'Sem uma conta, esta biblioteca é compartilhada por quem usa este perfil do navegador e não sincroniza entre aparelhos. Entre na sua conta para usar sua biblioteca pessoal na nuvem.')+'</p></div>'+(storageBlocked?'<div class="hint error" style="margin-top:20px">'+esc(loaded.warning)+'<div style="margin-top:10px">'+action('Baixar dados para recuperação','export-raw','small','','download')+'</div></div>':'')+'</section>'+(Kindle?Kindle.cardHtml():'')+'<section class="card"><div class="eyebrow">como cada história entra no percurso</div><h2>Cada status tem seu lugar.</h2><div class="stack-sm"><p class="small"><strong>Quero ler:</strong> lista de desejos, sem datas nem nota final.</p><p class="small"><strong>Lendo:</strong> início, progresso e mapa das leituras em andamento.</p><p class="small"><strong>Lido:</strong> término, nota, ranking e estatísticas de conclusão.</p><p class="small"><strong>Abandonado:</strong> histórico preservado, sem contar como concluído.</p></div><hr><p class="small muted">O Wrapped é liberado na página inicial no último dia do mês. Se você não abrir nesse dia, o resumo fica disponível no mês seguinte. Ele considera as conclusões datadas e as sessões de leitura do período.</p></section><section class="card"><div class="eyebrow">fichas e fontes</div><h2>Um catálogo que se amplia.</h2><p class="small"><strong>'+Catalog.catalogStats.books+' livros de '+Catalog.catalogStats.authors+' autorias no catálogo incluído.</strong> As consultas online ampliam essa seleção.</p><p class="small muted">Busca por título, autoria ou ISBN na Open Library e no Google Livros, com fichas complementares de vários gêneros. As correspondências são ordenadas pelo livro procurado, sem prioridade por nacionalidade ou editora.</p><p class="small muted">Informações variam entre edições. Capas de livros não incluídos no catálogo local dependem de internet; você pode selecionar uma edição ou adicionar uma imagem.</p><p class="small muted">Recomendações usam afinidades de gênero e assunto informadas nos catálogos. Revise dados sugeridos antes de salvar.</p><hr><div class="row wrap"><a href="https://openlibrary.org/" class="small" target="_blank" rel="noopener noreferrer">Open Library</a><a href="https://books.google.com/" class="small" target="_blank" rel="noopener noreferrer">Google Livros</a><a href="https://www.naturalearthdata.com/" class="small" target="_blank" rel="noopener noreferrer">Natural Earth</a></div><p class="field-help" style="margin-top:19px">Kindógrafa · edição 4.4 · páginas & patinhas</p></section></div>';
+ return heading('O seu cantinho <em>tem o seu jeito.</em>','Ajustes pequenos para uma biblioteca mais sua.')+'<div id="account-panel">'+KAccountViews.panel(Accounts.info())+'</div><div class="settings-layout"><section class="card"><div class="eyebrow">aparência</div><h2>Papel, tinta e patinhas.</h2><p class="small muted">Escolha os detalhes que deixam sua estante aconchegante.</p><div class="row between" style="margin-top:22px"><div><h3>Tema do site</h3><span class="small muted">'+(S.settings.theme==='dark'?'Noite tranquila':'Papel clarinho')+'</span></div>'+action(S.settings.theme==='dark'?'Usar tema claro':'Usar tema escuro','theme','', '',S.settings.theme==='dark'?'sun':'moon')+'</div><hr><h3>Cor dos detalhes</h3><div class="swatches">'+[['sage','#6b805f','Verde sálvia'],['rose','#a16f60','Rosa antigo'],['lavender','#8a7293','Lavanda']].map(([key,color,name])=>'<button class="swatch '+(S.settings.accent===key?'selected':'')+'" style="--c:'+color+'" data-action="accent" data-id="'+key+'" aria-label="'+name+'" title="'+name+'"></button>').join('')+'</div><hr><div class="row between"><div><h3>Meta anual</h3><p class="small muted">'+(S.goals?.[C.today().slice(0,4)]||S.goal)+' livros em '+C.today().slice(0,4)+'</p></div>'+action('Ajustar','goal','','','edit')+'</div><hr><h3>Meu gatinho</h3><p class="small muted">Seu pet tem um ateliê com pelagens e acessórios combináveis.</p>'+action('Abrir o ateliê','customize-pet','ghost','','arrow')+'</section><section class="card"><div class="eyebrow">sua biblioteca merece cuidado</div><h2>Guarde suas histórias.</h2><p class="small muted">'+(Accounts.info().mode==='account'?'Sua conta guarda livros, avaliações, registros e pet na nuvem. Confira a indicação de sincronização antes de fechar; o backup também permite manter uma cópia com você.':'Seus livros, registros, avaliações e o pet ficam neste navegador. O backup leva tudo em um arquivo para guardar ou importar em outro dispositivo.')+'</p><dl class="definition-list" style="margin:22px 0"><dt>Livros cadastrados</dt><dd>'+S.books.length+'</dd><dt>Sessões de leitura</dt><dd>'+S.logs.length+'</dd><dt>Último backup exportado</dt><dd>'+esc(last)+'</dd></dl><div class="stack-sm">'+action('Exportar minha biblioteca','export','primary full','','download')+action('Importar um backup','import','full','','upload')+action('Exportar livros em CSV','export-csv','full','','list')+'</div><input id="backup-file" type="file" accept=".json,application/json" hidden><div class="privacy-note">'+icon('shield')+'<p>'+(Accounts.info().mode==='account'?'Entre na mesma conta em outro aparelho para abrir sua biblioteca. Em um aparelho compartilhado, use Sair ao terminar. Dados pendentes ficam temporariamente nesta aba até serem sincronizados.':'Sem uma conta, esta biblioteca é compartilhada por quem usa este perfil do navegador e não sincroniza entre aparelhos. Entre na sua conta para usar sua biblioteca pessoal na nuvem.')+'</p></div>'+(storageBlocked?'<div class="hint error" style="margin-top:20px">'+esc(loaded.warning)+'<div style="margin-top:10px">'+action('Baixar dados para recuperação','export-raw','small','','download')+'</div></div>':'')+'</section>'+(Kindle?Kindle.cardHtml():'')+'<section class="card"><div class="eyebrow">como cada história entra no percurso</div><h2>Cada status tem seu lugar.</h2><div class="stack-sm"><p class="small"><strong>Quero ler:</strong> lista de desejos, sem datas nem nota final.</p><p class="small"><strong>Lendo:</strong> início, progresso e mapa das leituras em andamento.</p><p class="small"><strong>Lido:</strong> término, nota, ranking e estatísticas de conclusão.</p><p class="small"><strong>Abandonado:</strong> histórico preservado, sem contar como concluído.</p></div><hr><p class="small muted">O Wrapped é liberado na página inicial no último dia do mês. Se você não abrir nesse dia, o resumo fica disponível no mês seguinte. Ele considera as conclusões datadas e as sessões de leitura do período.</p></section><section class="card"><div class="eyebrow">fichas e fontes</div><h2>Um catálogo que se amplia.</h2><p class="small"><strong>'+Catalog.catalogStats.books+' livros de '+Catalog.catalogStats.authors+' autorias no catálogo incluído.</strong> As consultas online ampliam essa seleção.</p><p class="small muted">Busca por título, autoria ou ISBN na Open Library e no Google Livros, com fichas complementares de vários gêneros. As correspondências são ordenadas pelo livro procurado, sem prioridade por nacionalidade ou editora.</p><p class="small muted">Informações variam entre edições. Capas de livros não incluídos no catálogo local dependem de internet; você pode selecionar uma edição ou adicionar uma imagem.</p><p class="small muted">Recomendações usam afinidades de gênero e assunto informadas nos catálogos. Revise dados sugeridos antes de salvar.</p><hr><div class="row wrap"><a href="https://openlibrary.org/" class="small" target="_blank" rel="noopener noreferrer">Open Library</a><a href="https://books.google.com/" class="small" target="_blank" rel="noopener noreferrer">Google Livros</a><a href="https://www.naturalearthdata.com/" class="small" target="_blank" rel="noopener noreferrer">Natural Earth</a></div><p class="field-help" style="margin-top:19px">Kindógrafa · edição 4.5 · páginas & patinhas</p></section></div>';
 }
 function download(blob,name,type='application/json'){
  const file=blob instanceof Blob?blob:new Blob([blob],{type}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -4747,6 +5050,7 @@ document.addEventListener('click',async e=>{
    case 'lookup-online':clearTimeout(searchTimer);await lookupBook(true);break;
    case 'complete-metadata':clearTimeout(searchTimer);await completeMetadata();break;
    case 'edition':await chooseEdition(Number(id));break;
+   case 'remembered-author':chooseRememberedAuthor(Number(id));break;
    case 'cover-options':$('cover-options').hidden=!$('cover-options').hidden;break;
    case 'apply-cover-url':{const url=$('book-form').elements.coverUrl.value.trim();if(!safeCover(url)||!/^https:/.test(url)){toast('Use o endereço HTTPS de uma imagem.',true);break;}modalContext.coverVersion=(modalContext.coverVersion||0)+1;modalContext.coverChangedByUser=true;modalContext.cover=safeCover(url);UI.formTouched=true;$('edit-cover').innerHTML=cover({title:$('field-title').value,author:$('field-author').value,cover:url});break;}
    case 'remove-cover':modalContext.coverVersion=(modalContext.coverVersion||0)+1;modalContext.coverChangedByUser=true;modalContext.cover='';$('edit-cover').innerHTML=cover({title:$('field-title').value,author:$('field-author').value});UI.formTouched=true;break;
@@ -4794,6 +5098,8 @@ document.addEventListener('input',e=>{
  if(t.id==='library-search'){UI.query=t.value;$('library-results').innerHTML=shelf(filterBooks(),UI.layout==='list'?'list':'');$('results-count').textContent=filterBooks().length+' livros encontrados';return;}
  if(f?.id==='book-form'){
   UI.formTouched=true;markMetadataInput(t);
+  if(t.name==='rating'||/^c[0-7]$/.test(t.name))modalContext?.ratingTouched?.add(t.name);
+  if(t.name==='author')updateAuthorSuggestions();else closeAuthorSuggestions();
   if(t.name==='title'||t.name==='author'){
    clearTimeout(searchTimer);searchController?.abort();searchSeq++;
    if(modalContext)modalContext.autoApplied=false;
@@ -4814,9 +5120,15 @@ document.addEventListener('input',e=>{
  }
  if(f?.id==='pet-form'){$('pet-preview').innerHTML=catArt(petDraft(),null,false,false);}
 });
+document.addEventListener('keydown',authorSuggestionKey);
+document.addEventListener('focusin',e=>{if(e.target.id==='field-author')updateAuthorSuggestions();else if(!e.target.closest('#author-memory'))closeAuthorSuggestions();});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-action="remembered-author"]'))e.preventDefault();else if(e.target.id!=='field-author')closeAuthorSuggestions();});
 document.addEventListener('change',async e=>{
  const t=e.target;
  if(t.form?.id==='book-form')markMetadataInput(t);
+ if(t.form?.id==='book-form'&&(t.name==='rating'||/^c[0-7]$/.test(t.name))){
+  try{t.value=C.displayRating(t.value);if(/^c[0-7]$/.test(t.name))updateCriterion(t.name.slice(1),'text',t);}catch(_){}
+ }
  if(t.id.startsWith('lab-')){await Lab?.onChange(t);return;}
  if(t.id.startsWith('story-')){await Stories?.onChange?.(t);return;}
   if(t.id.startsWith('kindle-')){await Kindle?.onChange(t);return;}
