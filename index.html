@@ -7,6 +7,16 @@
 <meta name="description" content="Kindógrafa: seu diário de leituras, notas construídas por aspectos e um gatinho que cresce com as suas histórias.">
 <meta name="referrer" content="no-referrer">
 <title>Kindógrafa · páginas &amp; patinhas</title>
+<script type="application/json" id="kindografa-cloud-config">{
+  "apiKey": "AIzaSyCjBDVoef5iK4qnswMIuYhudjWx4RRagHY",
+  "authDomain": "kindografa.firebaseapp.com",
+  "databaseURL": "https://kindografa-default-rtdb.firebaseio.com",
+  "projectId": "kindografa",
+  "storageBucket": "kindografa.firebasestorage.app",
+  "messagingSenderId": "304820892439",
+  "appId": "1:304820892439:web:a23c171bbd73b6853d3d52",
+  "measurementId": "G-GLJ8WFW7JV"
+}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f7f2e7'/%3E%3Cpath d='M16 31 13 10l15 13h8l15-13-3 21c8 25-40 25-32 0Z' fill='%23d6ae87' stroke='%233b4436' stroke-width='2'/%3E%3Cpath d='M22 33h4m12 0h4M29 40h6M10 48q12-4 22 3 10-7 22-3v10q-12-3-22 2-10-5-22-2Z' fill='%23e3e7d3' stroke='%233b4436' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 @charset "UTF-8";
@@ -102,6 +112,25 @@ body.dark .wrapped-intro,body.dark .wrapped-invite{border-color:#899874}
 .wrapped-invite [data-action="dismiss-wrapped"]{color:#eeeeda;border-color:#bdc9ae80;background:transparent}.wrapped-invite [data-action="dismiss-wrapped"]:hover{background:#ffffff12}.section-cat-doodle{display:inline-flex;width:52px;align-items:center;margin-left:10px;flex-shrink:0;transform:rotate(-7deg)}.section-cat-doodle svg{width:52px;height:45px}
 .rating-criteria{display:grid;gap:20px;margin-top:20px}.criterion-row{border-bottom:1px dashed var(--line);padding-bottom:17px}.criterion-row:last-child{border:0}.criterion-number{max-width:108px;text-align:right;font-size:.9rem;font-weight:650;background:var(--paper);padding:7px 9px;overflow:hidden}.criterion-row input[type=range]{appearance:none;-webkit-appearance:none;border:0;padding:0;background:var(--sage-light);height:10px;border-radius:99px;margin-top:16px;width:100%;accent-color:var(--sage);cursor:pointer;display:block}.criterion-row input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:21px;height:21px;background:var(--sage);border:3px solid var(--surface);border-radius:50%;box-shadow:0 0 0 1px var(--sage);cursor:grab}.criterion-row input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--sage);border:3px solid var(--surface);border-radius:50%}.criterion-row input[type=range].unset{opacity:.45}.calculated-rating{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:25px 20px;background:var(--paper);border:1px dashed #b7bca6;border-radius:45% 5% 3% 3%/3% 4% 3% 5%;margin-top:22px;overflow:hidden}.calculated-rating .eyebrow{font-size:.62rem;margin:0}.calculated-rating strong{font:400 2.85rem Georgia,serif;color:var(--gold);line-height:1.3;overflow-wrap:anywhere;max-width:100%}.calculated-rating .muted{font-size:.73rem}.page-heading{position:relative;padding-right:55px}.page-cat-sticker{position:absolute;right:0;top:5px;width:54px;transform:rotate(6deg);pointer-events:none}.page-cat-sticker svg{width:100%;height:auto}.page-heading>.btn{margin-right:12px}.page-heading em{font-weight:400;color:var(--sage)}.world-map,.kg-world-map{width:100%;height:auto;display:block;border-radius:17px;--map-ocean:#f0f1e8;--map-grid:#d9dfd2;--map-land:#dbe1d1;--map-border:#f8f6ed;--map-visited:#7c936d;--map-selected:#bb8a5f}.dark .world-map,.dark .kg-world-map{--map-ocean:#29382e;--map-grid:#334733;--map-land:#42513c;--map-border:#27342a;--map-visited:#9bb681;--map-selected:#c59960}.world-map .country,.kg-world-map .country{outline:none}.world-map .country:focus,.kg-world-map .country:focus{filter:drop-shadow(0 0 2px var(--gold))}.pet-preview .doodle-scene{max-height:300px}.pet-room #pet-preview{max-height:300px}.field-help a{overflow-wrap:anywhere}.book-card .book-info{flex-wrap:wrap}.rating{font-variant-numeric:tabular-nums}.rating-criteria .inline-checkbox{font-size:.9rem}.criterion-row .row{gap:16px}.top-actions .btn{white-space:nowrap}.button-label{white-space:nowrap}.rec-card .source a{word-break:break-word}.page-heading h1{overflow-wrap:break-word}.stat-bar-row .label-row{overflow-wrap:anywhere}.dialog .rating{max-width:100%;overflow-wrap:anywhere}.wrapped-intro .big-number{word-break:break-all}.form-grid input[type=range]{min-width:0}.edition:focus-visible{outline-offset:0}.form-grid>label,.form-grid>div{min-width:0}.book-info .rating{max-width:100%;font-size:.8rem}.world-map .country.visited{stroke-width:.65}.toast{animation:toast-in .2s ease-out}.pet-room svg{max-height:none}#pet-preview>svg{max-height:300px}details .spoiler{padding:5px 0}.book-detail-actions{flex-wrap:wrap}.dialog-foot .icon-btn{flex-shrink:0}.dialog-foot{flex-wrap:wrap}.native-link{text-decoration:underline}.stats-mini-card{min-width:0}.row>h2{margin-bottom:0}.hint .btn{margin-top:9px}.page-cat-sticker svg{color:var(--ink)}.sidebar-pet{transform:rotate(-1deg)}
 @media(max-width:480px){.page-heading{padding-right:38px}.page-cat-sticker{width:38px;top:5px}.page-heading h1{font-size:2.05rem}.page-heading>.btn{margin-right:0;padding:9px}.page-heading>.btn>span{display:none}.page-heading>.btn>.icon{width:19px;height:19px}.criterion-number{max-width:90px}.rating-criteria .inline-checkbox{font-size:.79rem}.criterion-row input[type=range]{margin-top:17px}.calculated-rating strong{font-size:2.5rem}.dialog-foot .book-detail-actions{width:100%;flex:1 0 100%}.pet-room .pet-bubble{max-width:132px}.page-heading p{font-size:.78rem}.form-grid .full{grid-column:1/-1}}
+
+/* Account UI: the same original pen doodles and quiet paper as the reading app. */
+.account-gate-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,465px);gap:clamp(30px,5vw,74px);align-items:center;max-width:1030px;margin:clamp(20px,4vh,60px) auto;padding:0 4px;min-width:0}
+.account-intro{padding:8px 0;position:relative;min-width:0}.account-intro h1{font-size:clamp(2.8rem,4.3vw,4.4rem);line-height:1.06;max-width:470px;margin:0 0 21px}.account-intro h1 em{font-weight:400;color:var(--sage)}.account-intro>p{max-width:365px;color:var(--muted);font-size:.95rem;line-height:1.8}.account-intro-art{width:240px;height:205px;display:flex;align-items:center;justify-content:center;position:relative;margin:25px 0 2px 24px;transform:rotate(-5deg)}.account-intro-art:before{content:"";position:absolute;inset:7px 12px 0;border:1px dashed var(--line);border-radius:46% 52% 43% 55%/54% 43% 56% 45%;background:var(--surface);z-index:-1}.account-intro-art .kg-sticker{width:192px;height:160px;color:var(--ink)}.account-handnote{display:block;margin-left:27px;margin-top:6px;font:1.04rem "Comic Sans MS","Chalkboard SE",cursive;color:var(--muted);transform:rotate(-3deg)}
+.account-card.card{padding:31px 32px 27px;min-width:0;border-color:var(--line);box-shadow:3px 4px 0 #343b2310;border-radius:18px 24px 19px 23px/22px 18px 25px 19px}.account-card>.eyebrow{font-size:.62rem;margin-bottom:12px}.account-card h2{font-size:2rem;line-height:1.15;margin-bottom:12px}.account-card-intro{font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:22px;overflow-wrap:anywhere}.account-form{margin:0}.account-form fieldset{border:0;min-width:0;padding:0;margin:0}.account-field{margin:0 0 16px;min-width:0}.account-field>label{font-size:.81rem;font-weight:650;margin-bottom:7px}.account-field>input{display:block;width:100%;min-width:0;font-size:.92rem}.account-field .field-help{margin-bottom:0;font-size:.72rem}.account-password-field{position:relative}.account-password-field>input{display:block;width:100%;padding-right:48px;min-width:0;font-size:.92rem}.account-password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:37px;height:35px;padding:7px;border:0;background:transparent;color:var(--muted);border-radius:9px}.account-password-toggle:hover{background:var(--soft);color:var(--ink)}.account-password-toggle .icon{width:19px;height:19px}.account-password-toggle[aria-pressed=true]{color:var(--sage);background:var(--sage-light)}.account-remember{display:flex;align-items:flex-start;gap:10px;font-size:.76rem;font-weight:500;color:var(--ink);margin:6px 0 16px;line-height:1.5}.account-remember>input{margin:2px 0 0;flex-shrink:0}.account-remember small{display:block;font-size:.68rem;color:var(--muted);font-weight:400;margin-top:4px}.account-forgot{display:flex;justify-content:flex-end;margin:-7px 0 13px}.account-forgot .btn{font-size:.74rem;padding:4px 0}.account-submit{min-height:45px;font-size:.87rem;margin-top:2px}.account-switch{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:.77rem;color:var(--muted);margin:20px 0 0}.account-switch>.btn{font-size:.77rem;padding:3px 0}.account-messages{min-width:0}.account-alert{padding:12px 14px;background:var(--sage-light);color:var(--sage-dark);border:1px solid var(--line);border-radius:10px 13px 11px 14px;font-size:.8rem;line-height:1.6;overflow-wrap:anywhere;margin-bottom:18px}.account-alert.error{background:#faeee6;color:#8d4437;border-color:#e7c5b9}.account-guest{margin-top:20px}.account-divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.68rem;margin-bottom:17px;white-space:nowrap}.account-divider:before,.account-divider:after{content:"";height:1px;background:var(--line);flex:1}.account-guest-button{min-height:43px;background:var(--paper)}.account-guest>p{font-size:.67rem;line-height:1.65;color:var(--muted);margin:10px 2px 0;text-align:center}.account-actions{display:flex;flex-direction:column;gap:11px;margin-top:20px}.account-actions.row{flex-direction:row}.account-actions .btn{max-width:100%;white-space:normal}.account-help{font-size:.79rem;line-height:1.7;color:var(--muted);margin:17px 0 0}.account-email-label{padding:12px 15px;border:1px dashed var(--line);border-radius:11px;background:var(--paper);font-size:.88rem;font-weight:600;overflow-wrap:anywhere;margin:15px 0}.account-loading{display:flex;align-items:center;justify-content:center;gap:13px;padding:28px 15px;font-size:.85rem;color:var(--muted)}.account-spinner{width:26px;height:26px;border:2px solid var(--line);border-top-color:var(--sage);border-radius:50%;animation:account-spin .9s linear infinite;flex-shrink:0}.account-setup-note{padding:17px 18px;border:1px dashed var(--line);border-radius:13px;background:var(--paper);font-size:.82rem;line-height:1.65}.account-setup-note strong{display:block;font-size:.84rem;margin-bottom:7px}.account-setup-note p{font-size:.78rem;color:var(--muted);margin:0}
+.account-panel{min-width:0}.account-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}.account-panel-heading h2{font-size:1.65rem}.account-panel-cat{width:63px;flex-shrink:0;transform:rotate(5deg)}.account-panel-cat .kg-sticker{width:63px}.account-local-summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border:1px dashed var(--line);border-radius:11px;background:var(--paper);margin-top:17px;font-size:.76rem;color:var(--muted)}.account-local-summary strong{font-family:Georgia,serif;font-weight:400;font-size:1.35rem;color:var(--ink)}.account-local-notice{margin-top:17px;line-height:1.65}.account-identity{display:flex;align-items:center;gap:15px;margin:15px 0 17px;min-width:0}.account-identity>div{min-width:0}.account-identity h2{font-size:1.7rem;margin:0 0 6px;overflow-wrap:anywhere}.account-avatar{width:49px;height:49px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font:1.5rem Georgia,serif;background:var(--sage-light);color:var(--sage);border:1px solid var(--line);border-radius:48% 53% 45% 55%/54% 46% 55% 47%}.account-email{font-size:.79rem;color:var(--muted);overflow-wrap:anywhere;margin:0}.account-sync-state{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:.78rem;line-height:1.6;margin:0;min-width:0}.account-sync-state>span:last-child{overflow-wrap:anywhere}.account-sync-dot{width:7px;height:7px;border-radius:50%;background:#8a957a;flex-shrink:0;margin-top:6px}.account-sync-state.is-synced .account-sync-dot{background:#6c9362}.account-sync-state.is-pending .account-sync-dot,.account-sync-state.is-offline .account-sync-dot{background:#b49b64}.account-sync-state.is-conflict .account-sync-dot,.account-sync-state.is-error .account-sync-dot{background:#b4715d}.account-sync-state.is-syncing .account-sync-dot{animation:account-pulse 1.3s ease-in-out infinite}.account-migration-hint{margin-top:20px;padding:16px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}.account-migration-hint strong{font-size:.82rem}.account-migration-hint p{font-size:.75rem;color:var(--muted);margin:7px 0 12px;line-height:1.65}.account-chip.btn{gap:7px;padding:7px 11px;border-radius:11px 13px 10px 14px;min-height:37px;position:relative;background:var(--surface);color:var(--ink);flex-shrink:0;max-width:145px;font-size:.77rem}.account-chip .kg-sticker{width:24px;height:23px;color:var(--ink)}.account-chip-dot{position:absolute;width:5px;height:5px;background:#78936c;border-radius:50%;right:5px;top:5px}.account-banner{display:flex;justify-content:space-between;align-items:center;gap:17px;margin:0 0 22px;padding:13px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}.account-banner>div{min-width:0}.account-banner>.btn{flex-shrink:0}.account-banner.is-conflict,.account-banner.is-error{background:#faf1e5;border-color:#dec7a6}.account-banner.is-conflict .account-sync-state,.account-banner.is-error .account-sync-state{color:#8b5a38}
+.account-review{min-width:0}.account-review-intro{display:flex;align-items:center;gap:18px;margin-bottom:20px}.account-review-intro>div:last-child{min-width:0}.account-review-intro h3{font-family:Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.25;margin-bottom:10px}.account-review-intro p{line-height:1.7}.account-review-cat{width:74px;flex-shrink:0}.account-review-cat .kg-sticker{width:74px}.account-version-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:21px 0}.account-version{padding:19px 17px;border:1px solid var(--line);border-radius:13px 17px 12px 18px;background:var(--paper);min-width:0}.account-version.cloud{background:var(--sage-light)}.account-version h3{font-size:.83rem;margin-bottom:14px}.account-version dl{display:grid;gap:12px;margin:0}.account-version dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:15px}.account-version dt{font-size:.75rem;color:var(--muted)}.account-version dd{font:1.3rem Georgia,serif;color:var(--ink);margin:0;overflow-wrap:anywhere}.account-export-first{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0 21px;border-bottom:1px dashed var(--line);margin-bottom:5px}.account-export-first p{font-size:.77rem;line-height:1.65;color:var(--muted);margin:0;max-width:330px}.account-export-first>.btn{flex-shrink:0}.account-choice-list{display:grid}.account-choice{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:21px 0;border-bottom:1px solid var(--line)}.account-choice:last-child{border-bottom:0;padding-bottom:4px}.account-choice>div{min-width:0;flex:1}.account-choice h4{font-size:.84rem;margin-bottom:7px}.account-choice p{font-size:.76rem;color:var(--muted);line-height:1.65;margin:0}.account-choice>.btn{flex-shrink:0;max-width:205px;font-size:.76rem;white-space:normal;text-align:center}.account-review-note{font-size:.81rem;line-height:1.75;color:var(--muted);margin:20px 0;overflow-wrap:anywhere}
+body.dark .account-card.card{box-shadow:3px 4px 0 #0002}body.dark .account-alert.error{background:#47372b;color:#e5b49f;border-color:#795b45}body.dark .account-banner.is-conflict,body.dark .account-banner.is-error{background:#403829;border-color:#746342}body.dark .account-banner.is-conflict .account-sync-state,body.dark .account-banner.is-error .account-sync-state{color:#dfc59c}
+@keyframes account-spin{to{transform:rotate(360deg)}}@keyframes account-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:1000px){.account-gate-layout{gap:33px;grid-template-columns:minmax(0,1fr) minmax(310px,425px)}.account-card.card{padding:27px 25px}.account-intro h1{font-size:3.2rem}.account-intro-art{width:205px;margin-left:8px}.account-intro-art .kg-sticker{width:165px}}
+@media(max-width:800px){.account-gate-layout{grid-template-columns:1fr;max-width:490px;margin:12px auto 30px;gap:26px}.account-intro{text-align:center;padding-top:0}.account-intro h1{font-size:2.7rem;margin:0 auto 14px}.account-intro>.eyebrow{font-size:.6rem;margin-bottom:15px}.account-intro>p{font-size:.82rem;max-width:350px;margin:0 auto}.account-intro-art{position:absolute;width:75px;height:70px;right:-2px;bottom:48px;margin:0;opacity:.9;transform:rotate(8deg)}.account-intro-art:before{display:none}.account-intro-art .kg-sticker{width:67px;height:60px}.account-handnote{display:none}.account-card.card{padding:27px 28px}.account-card h2{font-size:1.9rem}.account-choice{gap:17px}.account-choice>.btn{max-width:185px}}
+@media(max-width:480px){.account-gate-layout{padding:0;margin:5px auto 23px;gap:22px}.account-intro h1{font-size:2.42rem;max-width:290px;margin-bottom:12px}.account-intro>.eyebrow{font-size:.56rem;letter-spacing:.13em;margin-bottom:14px}.account-intro>p{font-size:.76rem;max-width:270px}.account-intro-art{width:43px;height:44px;right:0;bottom:65px;transform:rotate(12deg)}.account-intro-art .kg-sticker{width:40px;height:36px}.account-card.card{padding:24px 22px 22px}.account-card h2{font-size:1.75rem}.account-card-intro{font-size:.78rem;margin-bottom:20px}.account-field>input,.account-password-field>input{font-size:16px;padding-top:10px;padding-bottom:10px}.account-field>label{font-size:.78rem}.account-remember{font-size:.72rem}.account-remember small{font-size:.64rem}.account-submit{font-size:.82rem}.account-switch{font-size:.73rem}.account-switch>.btn{font-size:.73rem}.account-guest-button{font-size:.8rem}.account-guest>p{font-size:.64rem}.account-actions.row{align-items:stretch;flex-direction:column}.account-actions.row>.btn{width:100%}.account-panel-heading h2{font-size:1.5rem}.account-panel-cat,.account-panel-cat .kg-sticker{width:48px}.account-panel-heading{gap:12px}.account-banner{align-items:stretch;flex-direction:column;gap:10px;padding:13px 14px}.account-banner .btn{align-self:flex-start;font-size:.73rem}.account-sync-state{font-size:.73rem}.account-review-intro{gap:13px;align-items:flex-start}.account-review-intro h3{font-size:1.3rem}.account-review-cat,.account-review-cat .kg-sticker{width:53px}.account-review-intro p{font-size:.76rem}.account-version-grid{gap:10px}.account-version{padding:16px 12px}.account-version h3{font-size:.75rem;line-height:1.5}.account-version dl>div{display:block}.account-version dt{font-size:.7rem}.account-version dd{font-size:1.45rem;margin-top:3px}.account-export-first{flex-direction:column;align-items:stretch;gap:11px}.account-export-first>.btn{align-self:flex-start;font-size:.73rem}.account-choice{flex-direction:column;align-items:stretch;gap:13px;padding:19px 0}.account-choice>.btn{max-width:none;width:100%;font-size:.77rem}.account-review-note{font-size:.77rem}.account-email-label{font-size:.79rem}.account-chip.btn{padding:7px;max-width:none;min-width:36px;width:36px;height:36px}.account-chip-label{display:none}.account-chip .kg-sticker{width:23px;height:22px}.account-chip-dot{right:3px;top:3px}}
+@media(prefers-reduced-motion:reduce){.account-spinner,.account-sync-state.is-syncing .account-sync-dot{animation:none}}
+
+/* Full-page account gate; the section layout intentionally has a different class. */
+body.account-gate .sidebar,body.account-gate .mobile-nav,body.account-gate .screen-overlay,body.account-gate .menu-toggle{display:none!important}
+body.account-gate .app{margin:0;min-height:100dvh}body.account-gate .view{max-width:1200px;padding:28px 38px 45px;min-height:calc(100dvh - 86px)}body.account-gate .topbar{padding:0 clamp(20px,5vw,72px)}body.account-gate .skip{left:16px}
+@media(max-width:760px){body.account-gate .view{padding:24px 18px 36px;min-height:calc(100dvh - 70px)}body.account-gate .topbar{padding:0 18px}body.account-gate .toast{bottom:22px}}
+@media(max-width:480px){body.account-gate .view{padding:21px 16px 30px}}
 
 </style>
 </head>
@@ -1330,13 +1359,757 @@ body.dark .wrapped-intro,body.dark .wrapped-invite{border-color:#899874}
 
 
 ;
+/* Kindógrafa · Firebase Auth + Realtime Database REST transport.
+ * Firebase web SDK 13.4.0: https://firebase.google.com/docs/web/alt-setup
+ * Auth persistence: https://firebase.google.com/docs/auth/web/auth-state-persistence
+ * ID-token auth: https://firebase.google.com/docs/database/rest/auth
+ * Conditional PUT / ETags: https://firebase.google.com/docs/database/rest/save-data
+ * No database SDK, offline write queue, automatic retry or application-state storage.
+ */
+(function (global) {
+  'use strict';
+  const SDK_VERSION = '13.4.0';
+  const MAX_PAYLOAD_BYTES = 5000000;
+  const DEFAULT_TIMEOUT = 15000;
+  const ownErrors = new WeakSet();
+  const messages = {
+    'cloud/config': 'A conexão com a conta ainda precisa ser configurada pelo responsável pelo site.',
+    'cloud/sdk-unavailable': 'Não foi possível abrir o serviço de contas. Confira a conexão e tente novamente.',
+    'cloud/start-timeout': 'O serviço de contas demorou para responder. Tente novamente.',
+    'cloud/not-signed-in': 'Entre na sua conta para acessar a biblioteca online.',
+    'cloud/email-unverified': 'Confirme seu e-mail antes de acessar a biblioteca online. Depois, atualize a confirmação no aplicativo.',
+    'cloud/session-changed': 'A conta mudou durante esta operação. Nenhum resultado será aplicado à sessão atual.',
+    'cloud/busy': 'Aguarde a operação da conta terminar antes de tentar novamente.',
+    'cloud/cancelled': 'A operação foi cancelada.',
+    'cloud/timeout': 'A biblioteca online demorou para responder. Confira a conexão e atualize o estado da conta.',
+    'cloud/network': 'Não foi possível alcançar a biblioteca online. Confira a conexão e tente atualizar.',
+    'cloud/permission-denied': 'O acesso à biblioteca online foi negado. Confirme seu e-mail; se o problema continuar, o responsável pelo site deve conferir as regras do banco.',
+    'cloud/unavailable': 'A biblioteca online está temporariamente indisponível. Tente atualizar mais tarde.',
+    'cloud/conflict': 'A biblioteca online mudou em outro acesso. Compare as versões antes de salvar novamente.',
+    'cloud/too-large': 'Sua biblioteca ultrapassou o limite de 5 MB para sincronização. Exporte um backup e reduza imagens grandes antes de tentar novamente.',
+    'cloud/invalid-state': 'Não foi possível preparar esta biblioteca para salvar. Exporte um backup e confira os dados.',
+    'cloud/invalid-record': 'A biblioteca online está em um formato inesperado. Ela não será substituída automaticamente.',
+    'cloud/missing-etag': 'Não foi possível confirmar a versão da biblioteca online. Atualize antes de salvar.',
+    'cloud/invalid-revision': 'A versão da biblioteca não é válida. Atualize antes de salvar.',
+    'cloud/invalid-commit': 'Não foi possível identificar este salvamento. Atualize e tente novamente.',
+    'cloud/unknown': 'Não foi possível concluir a operação. Confira a conexão e tente novamente.',
+    'auth/invalid-email': 'Confira o endereço de e-mail informado.',
+    'auth/missing-email': 'Informe seu endereço de e-mail.',
+    'auth/invalid-credential': 'Não foi possível entrar. Confira o e-mail e a senha.',
+    'auth/wrong-password': 'Não foi possível entrar. Confira o e-mail e a senha.',
+    'auth/user-not-found': 'Não foi possível entrar. Confira o e-mail e a senha.',
+    'auth/email-already-in-use': 'Este e-mail já tem uma conta. Entre com sua senha ou solicite a recuperação.',
+    'auth/weak-password': 'A senha não atende aos requisitos da conta. Escolha uma senha mais longa e confira os requisitos apresentados.',
+    'auth/password-does-not-meet-requirements': 'A senha não atende aos requisitos da conta. Escolha uma senha mais longa e confira os requisitos apresentados.',
+    'auth/missing-password': 'Informe sua senha.',
+    'auth/too-many-requests': 'Houve muitas tentativas em pouco tempo. Aguarde um pouco antes de tentar novamente.',
+    'auth/network-request-failed': 'O serviço de contas não respondeu. Confira a conexão e tente novamente.',
+    'auth/user-disabled': 'Esta conta está desativada. Entre em contato com o responsável pelo site.',
+    'auth/operation-not-allowed': 'O acesso por e-mail e senha ainda precisa ser ativado pelo responsável pelo site.',
+    'auth/unauthorized-domain': 'Este endereço do site ainda precisa ser autorizado na configuração de contas.',
+    'auth/invalid-api-key': 'A configuração do serviço de contas precisa ser revisada pelo responsável pelo site.',
+    'auth/app-not-authorized': 'A configuração do serviço de contas precisa ser revisada pelo responsável pelo site.',
+    'auth/configuration-not-found': 'O serviço de contas ainda precisa ser ativado pelo responsável pelo site.',
+    'auth/web-storage-unsupported': 'O navegador bloqueou o armazenamento necessário para a sessão. Verifique as permissões do site.',
+    'auth/unsupported-persistence-type': 'O navegador não conseguiu guardar esta sessão. Verifique as permissões do site.',
+    'auth/requires-recent-login': 'Entre novamente na conta para concluir esta operação.',
+    'auth/user-token-expired': 'Sua sessão expirou. Entre novamente na conta.',
+    'auth/invalid-user-token': 'Sua sessão não é mais válida. Entre novamente na conta.'
+  };
+  function errorMessage(error) {
+    return error && Object.prototype.hasOwnProperty.call(messages, error.code) ? messages[error.code] : (error && error.name === 'AbortError' ? messages['cloud/cancelled'] : messages['cloud/unknown']);
+  }
+  function fault(code, details) {
+    const e = new Error(errorMessage({code}));
+    e.name = code === 'cloud/cancelled' ? 'AbortError' : 'KindografaCloudError';
+    e.code = code;
+    if (details) Object.assign(e, details);
+    ownErrors.add(e);
+    return e;
+  }
+  function safeError(error, fallback = 'cloud/unknown') {
+    if (error && ownErrors.has(error)) return error;
+    return fault(error && Object.prototype.hasOwnProperty.call(messages, error.code) ? error.code : fallback);
+  }
+  function object(value) { return !!value && typeof value === 'object' && !Array.isArray(value); }
+  function cleanConfig(config) {
+    if (!object(config)) return null;
+    const c = {};
+    for (const key of ['apiKey', 'authDomain', 'projectId', 'databaseURL', 'appId']) {
+      if (typeof config[key] !== 'string' || !config[key].trim() || config[key].length > 1024) return null;
+      c[key] = config[key].trim();
+    }
+    if (!/^[A-Za-z0-9_-]{20,100}$/.test(c.apiKey) || !/^[a-z][a-z0-9-]{4,62}$/.test(c.projectId) || !/^1:\d+:web:[A-Za-z0-9_-]+$/.test(c.appId)) return null;
+    if (!/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(c.authDomain) || !c.authDomain.includes('.') || c.authDomain.includes('..')) return null;
+    try {
+      const url = new URL(c.databaseURL);
+      if (url.protocol !== 'https:' || url.username || url.password || url.port || url.search || url.hash || !['', '/'].includes(url.pathname)) return null;
+      if (!/^[a-z0-9-]+\.firebaseio\.com$/.test(url.hostname) && !/^[a-z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app$/.test(url.hostname)) return null;
+      c.databaseURL = url.origin;
+    } catch (_) { return null; }
+    return c;
+  }
+  function validConfig(config) { return !!cleanConfig(config); }
+  function normalizedUser(user) {
+    if (!user || typeof user.uid !== 'string' || !user.uid) return null;
+    return {uid:user.uid, email:typeof user.email === 'string' ? user.email : '', displayName:typeof user.displayName === 'string' ? user.displayName : '', emailVerified:user.emailVerified === true};
+  }
+  function byteLength(value) { return new TextEncoder().encode(value).length; }
+  function validCommit(value) { return typeof value === 'string' && value.length > 0 && value.length <= 128 && !/[\x00-\x1f\x7f]/.test(value); }
+  function requireETag(value) {
+    if (typeof value !== 'string' || !value || value.length > 512 || value === '*' || /[\x00-\x20\x7f,]/.test(value)) throw fault('cloud/missing-etag');
+    return value;
+  }
+  function parseRecord(value) {
+    if (value === null) return null;
+    if (!object(value) || Object.keys(value).sort().join(',') !== 'commitId,format,payload,revision,updatedAt' || value.format !== 1 || !Number.isSafeInteger(value.revision) || value.revision < 1 || typeof value.payload !== 'string' || !value.payload || !validCommit(value.commitId) || !Number.isSafeInteger(value.updatedAt) || value.updatedAt < 0) throw fault('cloud/invalid-record');
+    if (value.payload.length > MAX_PAYLOAD_BYTES || byteLength(value.payload) > MAX_PAYLOAD_BYTES) throw fault('cloud/too-large');
+    return {format:1, revision:value.revision, payload:value.payload, commitId:value.commitId, updatedAt:value.updatedAt};
+  }
+  function appName(config) {
+    let hash = 2166136261;
+    for (const ch of config.appId) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+    return 'kindografa-' + config.projectId + '-' + (hash >>> 0).toString(36);
+  }
+  async function defaultLoadSDK() {
+    const [app, auth] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')
+    ]);
+    return Object.assign({}, app, auth);
+  }
+  function timeBound(promise, milliseconds, code) {
+    let timer;
+    return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(fault(code)), milliseconds); })]).finally(() => clearTimeout(timer));
+  }
+
+  // Explicit dependency injection keeps deterministic tests independent of real accounts.
+  // Production uses create(config); optional {loadSDK, fetch, timeoutMs} replaces adapters only.
+  function create(config, options = {}) {
+    const settings = cleanConfig(config);
+    if (!settings) throw fault('cloud/config');
+    const loadSDK = options.loadSDK || defaultLoadSDK;
+    const fetcher = options.fetch || ((url, init) => global.fetch(url, init));
+    const timeout = options.timeoutMs === undefined ? DEFAULT_TIMEOUT : Math.max(10, Math.min(DEFAULT_TIMEOUT, Number(options.timeoutMs) || DEFAULT_TIMEOUT));
+    let sdk = null, auth = null, initialization = null, initialReady = false, unsubscribe = null;
+    let user = null, generation = 0, authIntent = 0, authAttempt = null, signingOut = false;
+    const listeners = new Set(), pending = new Set();
+    const getUser = () => user ? {...user} : null;
+    function notify() {
+      for (const listener of listeners) {
+        try { listener(getUser()); } catch (_) { /* UI listeners do not interrupt authentication or cancel observers. */ }
+      }
+    }
+    function cancelPending(code = 'cloud/session-changed') {
+      generation++;
+      for (const task of pending) {
+        task.reason = code;
+        task.controller.abort();
+      }
+    }
+    function publish(raw, force = false) {
+      const suppressed = signingOut || (authAttempt && authAttempt.id !== authIntent);
+      const next = suppressed ? null : normalizedUser(raw);
+      if ((user && user.uid) !== (next && next.uid)) cancelPending();
+      user = next;
+      if (force || !authAttempt) notify();
+    }
+    function start(onUser) {
+      if (typeof onUser === 'function') {
+        const added = !listeners.has(onUser);
+        listeners.add(onUser);
+        if (initialReady && added) { try { onUser(getUser()); } catch (_) {} }
+      }
+      if (initialReady) return Promise.resolve(getUser());
+      if (initialization) return initialization;
+      initialization = (async () => {
+        try {
+          sdk = sdk || await timeBound(Promise.resolve().then(loadSDK), timeout, 'cloud/sdk-unavailable');
+          // Restore the user's previously chosen persistence; each new sign-in explicitly
+          // chooses SESSION unless the user selected "Lembrar de mim". Forcing SESSION on
+          // every reload would silently undo a previous LOCAL choice.
+          auth = auth || sdk.getAuth(sdk.initializeApp(settings, appName(settings)));
+          auth.languageCode = 'pt-BR';
+          return await new Promise((resolve, reject) => {
+            let first = true;
+            const timer = setTimeout(() => {
+              if (!first) return;
+              first = false;
+              if (unsubscribe) unsubscribe();
+              unsubscribe = null;
+              reject(fault('cloud/start-timeout'));
+            }, timeout);
+            unsubscribe = sdk.onAuthStateChanged(auth, raw => {
+              if (first) { first = false; clearTimeout(timer); initialReady = true; }
+              publish(raw);
+              resolve(getUser());
+            }, error => {
+              clearTimeout(timer);
+              if (first) { first = false; reject(safeError(error)); }
+            });
+          });
+        } catch (error) {
+          initialization = null;
+          throw safeError(error, 'cloud/sdk-unavailable');
+        }
+      })();
+      return initialization;
+    }
+    function checkAttempt(attempt) {
+      if (authAttempt !== attempt || authIntent !== attempt.id || signingOut) throw fault('cloud/session-changed');
+    }
+    async function authenticate(kind, fields = {}) {
+      await start();
+      if (authAttempt || signingOut) throw fault('cloud/busy');
+      const attempt = {id:++authIntent};
+      authAttempt = attempt;
+      cancelPending();
+      let credential = null;
+      try {
+        await sdk.setPersistence(auth, fields.remember === true ? sdk.browserLocalPersistence : sdk.browserSessionPersistence);
+        checkAttempt(attempt);
+        credential = await (kind === 'signup' ? sdk.createUserWithEmailAndPassword : sdk.signInWithEmailAndPassword)(auth, String(fields.email || '').trim(), String(fields.password || ''));
+        checkAttempt(attempt);
+        if (!credential || !credential.user || auth.currentUser?.uid !== credential.user.uid) throw fault('cloud/session-changed');
+        if (kind !== 'signup') return normalizedUser(credential.user);
+        let profileError = '';
+        const name = String(fields.name || '').trim().slice(0, 128);
+        if (name) {
+          try { await sdk.updateProfile(credential.user, {displayName:name}); }
+          catch (error) { checkAttempt(attempt); profileError = errorMessage(error); }
+          checkAttempt(attempt);
+        }
+        let verificationSent = false, verificationError = '';
+        try { await sdk.sendEmailVerification(credential.user); verificationSent = true; }
+        catch (error) { checkAttempt(attempt); verificationError = errorMessage(error); }
+        checkAttempt(attempt);
+        return {verificationSent, verificationError, ...(profileError ? {profileError} : {})};
+      } catch (error) {
+        // Firebase Auth operations cannot be aborted midway. A sign-out intent must still
+        // win if a previously submitted sign-in finishes later.
+        if (attempt.id !== authIntent && credential && auth.currentUser?.uid === credential.user.uid) {
+          try { await sdk.signOut(auth); } catch (_) { /* Remain suppressed; no library request can use this session. */ }
+        }
+        throw safeError(error);
+      } finally {
+        const cancelled = attempt.id !== authIntent;
+        if (authAttempt === attempt) authAttempt = null;
+        if (cancelled && auth.currentUser) {
+          // Keep any late cancelled sign-in invisible even if storage blocked sign-out.
+          user = null;
+          signingOut = true;
+          notify();
+        } else publish(auth.currentUser);
+      }
+    }
+    async function signOut() {
+      ++authIntent;
+      signingOut = true;
+      cancelPending();
+      user = null;
+      notify();
+      try {
+        await start();
+        await sdk.signOut(auth);
+      } catch (error) {
+        throw safeError(error);
+      } finally {
+        // A still-running cancelled sign-in is suppressed by its intent number until
+        // it finishes and removes its SDK session in authenticate().
+        signingOut = false;
+        publish(auth && auth.currentUser);
+      }
+    }
+    async function captureSession(verified = true) {
+      await start();
+      if (signingOut || authAttempt) throw fault(authAttempt && authAttempt.id === authIntent ? 'cloud/busy' : 'cloud/session-changed');
+      const current = auth.currentUser;
+      if (!current || !user || current.uid !== user.uid) throw fault('cloud/not-signed-in');
+      if (verified && current.emailVerified !== true) throw fault('cloud/email-unverified');
+      return {uid:current.uid, user:current, generation};
+    }
+    function checkSession(capture) {
+      if (signingOut || authAttempt || generation !== capture.generation || auth.currentUser?.uid !== capture.uid || user?.uid !== capture.uid) throw fault('cloud/session-changed');
+    }
+    async function sendVerification() {
+      const capture = await captureSession(false);
+      try {
+        checkSession(capture);
+        await sdk.sendEmailVerification(capture.user);
+        checkSession(capture);
+        return {verificationSent:true};
+      } catch (error) { throw safeError(error); }
+    }
+    async function refreshUser() {
+      const capture = await captureSession(false);
+      try {
+        await sdk.reload(capture.user);
+        checkSession(capture);
+        await sdk.getIdToken(capture.user, true);
+        checkSession(capture);
+        publish(auth.currentUser);
+        return getUser();
+      } catch (error) { throw safeError(error); }
+    }
+    async function resetPassword(email) {
+      await start();
+      try { await sdk.sendPasswordResetEmail(auth, String(email || '').trim()); }
+      catch (error) {
+        // The same UI outcome is used whether the email is registered or not.
+        if (error && error.code === 'auth/user-not-found') return;
+        throw safeError(error);
+      }
+    }
+    function abortable(promise, task) {
+      return new Promise((resolve, reject) => {
+        const stop = () => reject(fault(task.reason || 'cloud/cancelled'));
+        if (task.controller.signal.aborted) { Promise.resolve(promise).catch(() => {}); stop(); return; }
+        task.controller.signal.addEventListener('abort', stop, {once:true});
+        Promise.resolve(promise).then(value => {
+          task.controller.signal.removeEventListener('abort', stop);
+          resolve(value);
+        }, error => {
+          task.controller.signal.removeEventListener('abort', stop);
+          reject(error);
+        });
+      });
+    }
+    async function request(method, body, etag, signal) {
+      if (signal && signal.aborted) throw fault('cloud/cancelled');
+      const capture = await captureSession();
+      const task = {controller:new AbortController(), reason:''};
+      const abortExternal = () => { task.reason = 'cloud/cancelled'; task.controller.abort(); };
+      if (signal) signal.addEventListener('abort', abortExternal, {once:true});
+      if (signal && signal.aborted) abortExternal();
+      const timer = setTimeout(() => { task.reason = 'cloud/timeout'; task.controller.abort(); }, timeout);
+      pending.add(task);
+      let sent = false;
+      try {
+        checkSession(capture);
+        if (task.controller.signal.aborted) throw fault(task.reason || 'cloud/cancelled');
+        const token = await abortable(sdk.getIdToken(capture.user), task);
+        checkSession(capture);
+        if (!token || typeof token !== 'string') throw fault('cloud/not-signed-in');
+        const url = new URL(settings.databaseURL + '/libraries/' + encodeURIComponent(capture.uid) + '.json');
+        url.searchParams.set('auth', token);
+        const headers = {'X-Firebase-ETag':'true'};
+        if (method === 'PUT') { headers['Content-Type'] = 'application/json'; headers['if-match'] = requireETag(etag); }
+        const init = {method, headers, signal:task.controller.signal, mode:'cors', credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer'};
+        if (method === 'PUT') init.body = body;
+        if (task.controller.signal.aborted) throw fault(task.reason || 'cloud/cancelled');
+        checkSession(capture);
+        sent = true;
+        const response = await abortable(fetcher(url.toString(), init), task);
+        checkSession(capture);
+        if (response.status !== 200 && response.status !== 412) {
+          throw fault(response.status === 401 || response.status === 403 ? 'cloud/permission-denied' : response.status === 429 || response.status >= 500 ? 'cloud/unavailable' : 'cloud/invalid-record', {status:response.status});
+        }
+        const text = await abortable(response.text(), task);
+        checkSession(capture);
+        if (text.length > MAX_PAYLOAD_BYTES * 6 + 2048) throw fault('cloud/too-large');
+        let raw;
+        try { raw = JSON.parse(text); } catch (_) { throw fault('cloud/invalid-record'); }
+        const result = {record:parseRecord(raw), etag:requireETag(response.headers.get('ETag'))};
+        if (response.status === 412) throw fault('cloud/conflict', {remote:result});
+        if (method === 'PUT') {
+          const expected = JSON.parse(body);
+          if (!result.record || result.record.commitId !== expected.commitId || result.record.revision !== expected.revision || result.record.payload !== expected.payload) throw fault('cloud/invalid-record');
+        }
+        checkSession(capture);
+        return result;
+      } catch (error) {
+        const safe = task.controller.signal.aborted ? fault(task.reason || 'cloud/cancelled') : safeError(error, 'cloud/network');
+        // A lost response is not proof that a PUT failed. The controller must read the
+        // current record and compare commitId before deciding whether another write is needed.
+        if (method === 'PUT' && sent && !['cloud/conflict', 'cloud/permission-denied'].includes(safe.code)) safe.ambiguous = true;
+        throw safe;
+      } finally {
+        clearTimeout(timer);
+        pending.delete(task);
+        if (signal) signal.removeEventListener('abort', abortExternal);
+      }
+    }
+    async function readLibrary({signal} = {}) { return request('GET', null, null, signal); }
+    async function writeLibrary(state, {etag, revision, commitId, signal} = {}) {
+      requireETag(etag);
+      if (!Number.isSafeInteger(revision) || revision < 0 || revision >= Number.MAX_SAFE_INTEGER) throw fault('cloud/invalid-revision');
+      if (!validCommit(commitId)) throw fault('cloud/invalid-commit');
+      if (!object(state)) throw fault('cloud/invalid-state');
+      let payload;
+      try { payload = JSON.stringify(state); } catch (_) { throw fault('cloud/invalid-state'); }
+      if (typeof payload !== 'string' || payload[0] !== '{') throw fault('cloud/invalid-state');
+      if (payload.length > MAX_PAYLOAD_BYTES || byteLength(payload) > MAX_PAYLOAD_BYTES) throw fault('cloud/too-large');
+      const body = JSON.stringify({format:1, revision:revision + 1, payload, commitId, updatedAt:{'.sv':'timestamp'}});
+      return request('PUT', body, etag, signal);
+    }
+    return Object.freeze({start, getUser, signUp:fields => authenticate('signup', fields), signIn:fields => authenticate('signin', fields), signOut, sendVerification, refreshUser, resetPassword, readLibrary, writeLibrary});
+  }
+  global.KFirebase = Object.freeze({validConfig, create, errorMessage, MAX_PAYLOAD_BYTES, SDK_VERSION});
+})(typeof window !== 'undefined' ? window : globalThis);
+
+;
+/* Kindógrafa account views. Pure HTML helpers: no authentication or storage here. */
+(function(global){
+  'use strict';
+  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const count=x=>Number.isFinite(Number(x))&&x!==null&&x!==undefined&&x!==''&&Number(x)>=0?Math.floor(Number(x)).toLocaleString('pt-BR'):'—';
+  const obj=x=>x&&typeof x==='object'?x:{};
+  const button=(label,action,classes='',id='',extra='')=>`<button type="button" class="btn ${esc(classes)}" data-action="${esc(action)}"${id?` data-id="${esc(id)}"`:''} ${extra}>${label}</button>`;
+  const cat=(kind='reading',classes='')=>global.KDoodles?.sticker?global.KDoodles.sticker(kind,classes):'<svg viewBox="0 0 120 100" class="kg-sticker" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 58L18 18L42 35Q61 27 78 34L101 17L96 60Q93 83 60 84Q28 83 23 58ZM36 55Q42 46 49 54M72 54Q78 45 84 53M55 62L65 62L60 68M60 68Q54 75 48 69M60 68Q68 75 74 68M33 65L7 58M33 73L8 76M87 64L113 57M87 72L115 76"/></g></svg>';
+  const eye='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const messages=(opts={})=>`<div class="account-messages"><p id="account-error" class="account-alert error" role="alert"${opts.error?'':' hidden'}>${esc(opts.error)}</p><p id="account-message" class="account-alert" role="status" aria-live="polite"${opts.message?'':' hidden'}>${esc(opts.message)}</p></div>`;
+  const guest=opts=>opts.guestAvailable===false?'':`<div class="account-guest"><div class="account-divider"><span>ou, por enquanto</span></div>${button('Continuar neste navegador','account-guest','full account-guest-button')}<p>Sem entrar, os registros ficam neste navegador e podem ser acessados por quem o utiliza. Eles não são sincronizados com uma conta.</p></div>`;
+  const password=(label,id,name,{signup=false,confirm=false}={})=>`<div class="account-field"><label for="${id}">${esc(label)}</label><div class="account-password-field"><input id="${id}" name="${name}" type="password" required${signup?' minlength="8"':''} autocomplete="${signup?'new-password':'current-password'}"${signup&&!confirm?' aria-describedby="account-password-help"':''}><button type="button" class="account-password-toggle" data-action="account-password" data-id="${id}" aria-controls="${id}" aria-pressed="false" aria-label="Mostrar ${confirm?'confirmação da senha':'senha'}">${eye}</button></div>${signup&&!confirm?'<p id="account-password-help" class="field-help">Use pelo menos 8 caracteres.</p>':''}</div>`;
+  const emailField=(opts,mode)=>`<div class="account-field"><label for="account-email">E-mail</label><input id="account-email" name="email" type="email" inputmode="email" autocomplete="${mode==='login'?'username':'email'}" autocapitalize="none" spellcheck="false" maxlength="254" required value="${esc(opts.email??opts.user?.email??'')}" placeholder="seuemail@exemplo.com"></div>`;
+  const remember=(opts={})=>`<label class="account-remember"><input type="checkbox" name="remember" id="account-remember"${opts.remember===true?' checked':''}><span>Manter minha conta conectada neste navegador.<small>Deixe desmarcado em um computador compartilhado.</small></span></label>`;
+  function form(mode,opts){
+    const busy=!!opts.busy;
+    const fields=mode==='signup'?`<div class="account-field"><label for="account-name">Como posso chamar você?</label><input id="account-name" name="name" type="text" autocomplete="nickname" maxlength="80" required value="${esc(opts.name??opts.user?.displayName??'')}" placeholder="Seu nome ou apelido"></div>`:'';
+    const submit=busy?(mode==='reset'?'Enviando…':mode==='signup'?'Criando seu cantinho…':'Entrando…'):(mode==='reset'?'Enviar link de recuperação':mode==='signup'?'Criar minha conta':'Entrar na Kindógrafa');
+    return `<form id="account-form" data-mode="${mode}" class="account-form" aria-busy="${busy}"><fieldset${busy?' disabled':''}>${fields}${emailField(opts,mode)}${mode!=='reset'?password('Senha','account-password','password',{signup:mode==='signup'}):''}${mode==='signup'?password('Confirmar senha','account-password-confirm','passwordConfirm',{signup:true,confirm:true}):''}${mode!=='reset'?remember(opts):''}${mode==='login'?'<div class="account-forgot">'+button('Esqueci minha senha','account-view','ghost small','reset')+'</div>':''}<button type="submit" class="btn primary full account-submit"${busy?' disabled':''}>${esc(submit)}</button></fieldset></form>`;
+  }
+  function gate(view='login',options={}){
+    const opts=obj(options),known=['login','signup','reset','verify','loading','error','setup'];
+    view=known.includes(view)?view:'login';
+    if(opts.configured===false&&['login','signup','reset'].includes(view))view='setup';
+    let heading='',intro='',body='',footer='',eyebrow='seu universo literário',art='reading';
+    if(view==='login'){
+      heading='Bom ter você de volta.';intro='Sua próxima história começa por aqui.';
+      body=messages(opts)+form('login',opts);
+      footer=`<p class="account-switch">Ainda não tem conta? ${button('Criar meu cantinho','account-view','ghost small','signup')}</p>`+guest(opts);
+    }else if(view==='signup'){
+      heading='Um cantinho só seu.';intro='Guarde suas leituras e leve seu companheiro com você para outros dispositivos.';
+      body=messages(opts)+form('signup',opts);
+      footer=`<p class="account-switch">Já tem uma conta? ${button('Entrar','account-view','ghost small','login')}</p>`+guest(opts);
+    }else if(view==='reset'){
+      heading='Vamos recuperar seu acesso.';intro='Informe o e-mail da sua conta para receber um link e escolher uma nova senha.';
+      body=messages(opts)+form('reset',opts);
+      footer='<p class="account-switch">'+button('Voltar para entrar','account-view','ghost small','login')+'</p>';
+    }else if(view==='verify'){
+      heading='Só falta confirmar seu e-mail.';intro='Abra a mensagem de confirmação enviada para o endereço abaixo. Depois, volte para continuar.';
+      body=`${messages(opts)}<div class="account-email-label">${esc(opts.user?.email||opts.email||'E-mail da sua conta')}</div><p class="account-help">Confira também a pasta de spam. A confirmação ajuda a manter sua biblioteca vinculada ao endereço certo.</p><div class="account-actions">${button(opts.busy?'Conferindo…':'Já confirmei meu e-mail','account-verify','primary full','',''+(opts.busy?'disabled':''))}${button('Enviar outro e-mail','account-resend','full','',opts.busy?'disabled':'')}${button('Usar outra conta','account-logout','ghost full')}</div>`;
+      footer=guest(opts);
+    }else if(view==='loading'){
+      heading='Encontrando a sua estante…';intro='Estamos conectando sua conta e conferindo seus registros.';art='sleeping';
+      body=`${messages(opts)}<div class="account-loading" role="status" aria-live="polite"><span class="account-spinner" aria-hidden="true"></span><span>Um instante, por favor.</span></div>`;
+    }else if(view==='error'){
+      heading='Não conseguimos abrir sua conta agora.';intro='Você pode tentar novamente sem criar uma nova conta.';art='peek';
+      body=`${messages({...opts,error:opts.error||'A conexão com sua conta não foi concluída.'})}<div class="account-actions">${button('Tentar novamente','account-retry','primary full','',opts.busy?'disabled':'')}${button('Voltar para entrar','account-view','ghost full','login')}</div>`;
+      footer=guest(opts);
+    }else{
+      heading='Contas aguardam ativação.';intro='A sua Kindógrafa já pode ser usada neste navegador. O acesso por conta ainda precisa ser ativado pelo responsável pelo site.';art='peek';
+      body=`${messages(opts)}<div class="account-setup-note"><strong>Por enquanto, sua estante fica aqui.</strong><p>Livros, notas, diário e gatinho podem ser usados localmente. A sincronização entre dispositivos ficará disponível depois que as contas forem ativadas.</p></div><div class="account-actions">${button('Configurar contas do site','account-setup','full')}</div>`;
+      footer=guest(opts);
+    }
+    const configured=opts.configured!==false&&view!=='setup';
+    return `<section class="account-gate-layout" data-account-view="${view}"><div class="account-intro"><div class="eyebrow">kindógrafa · páginas &amp; patinhas</div><h1>Suas histórias.<br><em>O seu cantinho.</em></h1><p>${configured?'Uma biblioteca pessoal, um companheiro de leitura e todos os seus pequenos encontros entre páginas.':'Sua biblioteca cresce a cada história, no seu ritmo e do seu jeito.'}</p><div class="account-intro-art">${cat(art)}</div><span class="account-handnote">tem um lugar aqui para você.</span></div><div class="account-card card"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(heading)}</h2><p class="account-card-intro">${esc(intro)}</p>${body}${footer}</div></section>`;
+  }
+  const syncText={synced:'Tudo salvo na sua conta.',pending:'Há alterações aguardando envio.',syncing:'Salvando suas alterações…',offline:'Sem conexão. As alterações estão neste dispositivo.',conflict:'Há duas versões da sua biblioteca para revisar.',error:'Não foi possível confirmar o salvamento na conta.'};
+  function syncState(info={}){
+    const state=Object.hasOwn(syncText,info.sync)?info.sync:'pending';
+    return `<p class="account-sync-state is-${state}" role="status"><span class="account-sync-dot" aria-hidden="true"></span><span>${esc(info.syncMessage||syncText[state])}</span></p>`;
+  }
+  function panel(raw={}){
+    const info=obj(raw),user=obj(info.user),isAccount=info.mode==='account';
+    if(!isAccount)return `<section class="card account-panel"><div class="account-panel-heading"><div><div class="eyebrow">seu acesso à kindógrafa</div><h2>Sua biblioteca neste navegador.</h2></div><div class="account-panel-cat">${cat('reading')}</div></div><p class="small muted">Você está usando sem entrar. ${info.configured===false?'As contas ainda aguardam ativação neste site.':'Entre ou crie uma conta para sincronizar suas leituras entre dispositivos.'}</p><div class="account-local-summary"><strong>${count(info.guestCount)} livros</strong><span>na biblioteca local</span></div><div class="account-actions row wrap">${button(info.configured===false?'Sobre as contas':'Entrar ou criar conta','account-open','primary')}</div><p class="field-help account-local-notice">Os registros locais ficam disponíveis para quem usa este navegador. Faça um backup para guardar uma cópia.</p></section>`;
+    const initial=Array.from(String(user.displayName||user.email||'K').trim())[0]||'K';
+    return `<section class="card account-panel"><div class="eyebrow">sua biblioteca com você</div><div class="account-identity"><span class="account-avatar" aria-hidden="true">${esc(initial.toLocaleUpperCase('pt-BR'))}</span><div><h2>${esc(user.displayName||'Minha conta')}</h2><p class="account-email">${esc(user.email||'')}</p></div></div>${syncState(info)}${info.canMigrate?`<div class="account-migration-hint"><strong>Também há registros neste navegador.</strong><p>Você pode revisar a biblioteca local e escolher se deseja trazê-la para esta conta.</p>${button('Revisar biblioteca local','account-migrate','small')}</div>`:''}<div class="account-actions row wrap">${button(info.sync==='syncing'?'Salvando…':'Sincronizar agora','account-sync','primary','',info.sync==='syncing'?'disabled':'')}${button('Sair da conta','account-logout','')}</div></section>`;
+  }
+  function chip(raw={}){
+    const info=obj(raw),signed=info.mode==='account',label=signed?'Minha conta':'Entrar';
+    return `<button type="button" class="btn small account-chip" data-action="account-open" aria-label="${label}" title="${label}">${cat('catface','account-chip-cat')}<span class="account-chip-label">${label}</span>${signed?'<i class="account-chip-dot" aria-hidden="true"></i>':''}</button>`;
+  }
+  function banner(raw={}){
+    const info=obj(raw);if(info.mode!=='account'||!['pending','offline','conflict','error','syncing'].includes(info.sync))return '';
+    const conflict=info.sync==='conflict',syncing=info.sync==='syncing';
+    return `<section class="account-banner is-${esc(info.sync)}" aria-live="polite"><div>${syncState(info)}</div>${syncing?'':button(conflict?'Revisar versões':'Tentar sincronizar',conflict?'account-conflict':'account-sync','small')}</section>`;
+  }
+  function countsCard(title,books,logs,kind=''){
+    return `<section class="account-version ${esc(kind)}"><h3>${esc(title)}</h3><dl><div><dt>Livros</dt><dd>${count(books)}</dd></div><div><dt>Registros de leitura</dt><dd>${count(logs)}</dd></div></dl></section>`;
+  }
+  function conflict(raw={}){
+    const info=obj(raw),local=obj(info.local),cloud=obj(info.cloud);
+    const localBooks=info.localBooks??info.pendingBooks??local.books?.length,localLogs=info.localLogs??info.pendingLogs??local.logs?.length,cloudBooks=info.cloudBooks??cloud.books?.length,cloudLogs=info.cloudLogs??cloud.logs?.length;
+    return `<div class="account-review"><div class="account-review-intro"><div class="account-review-cat">${cat('peek')}</div><div><h3>Vamos escolher como reunir suas histórias.</h3><p class="small muted">Há alterações feitas neste dispositivo e uma versão diferente na sua conta. Nenhuma escolha foi aplicada automaticamente.</p></div></div>${info.email?`<p class="account-email-label">${esc(info.email)}</p>`:''}<div class="account-version-grid">${countsCard('Neste dispositivo',localBooks,localLogs,'local')}${countsCard('Na sua conta',cloudBooks,cloudLogs,'cloud')}</div><div class="account-export-first"><p>Você pode guardar uma cópia dos registros deste dispositivo antes de escolher.</p>${button('Baixar cópia deste dispositivo','account-export-pending','small')}</div><div class="account-choice-list"><div class="account-choice"><div><h4>Juntar as duas bibliotecas</h4><p>Combinar os livros e os registros das duas versões. Se as duas versões alteraram o mesmo registro, prevalece a versão da conta. O pet e as preferências seguem a conta. Itens removidos em apenas uma versão podem reaparecer ao mesclar.</p></div>${button('Mesclar as bibliotecas','account-merge-cloud','primary')}</div><div class="account-choice"><div><h4>Continuar com a versão da conta</h4><p>A biblioteca aberta neste dispositivo será substituída pela versão que está na conta.</p></div>${button('Usar versão da conta','account-use-cloud','')}</div><div class="account-choice"><div><h4>Enviar a versão deste dispositivo</h4><p>Esta versão será enviada e substituirá a biblioteca da conta. Você confirmará essa escolha antes da substituição.</p></div>${button('Manter versão deste dispositivo','account-keep-local','danger')}</div></div></div>`;
+  }
+  function migration(raw={}){
+    const info=obj(raw);
+    return `<div class="account-review"><div class="account-review-intro"><div class="account-review-cat">${cat('reading')}</div><div><h3>Levar estas histórias para sua conta?</h3><p class="small muted">Revise os registros locais e confirme que eles são seus antes de importá-los.</p></div></div><p class="account-email-label">${esc(info.email||'Conta conectada')}</p><div class="account-version-grid">${countsCard('Biblioteca deste navegador',info.guestBooks,info.guestLogs,'local')}${countsCard('Biblioteca da conta',info.cloudBooks,info.cloudLogs,'cloud')}</div><p class="account-review-note">Os registros locais serão mesclados à biblioteca da conta. Se a conta estiver vazia, seu pet e suas preferências também serão trazidos. Se já houver registros na conta, o pet e as preferências dela serão mantidos. A biblioteca local original continua neste navegador. A importação só começa quando você confirmar abaixo.</p><div class="account-actions row wrap">${button('Trazer meus registros para esta conta','account-migrate-confirm','primary')}${button('Cancelar','close-modal','')}</div></div>`;
+  }
+  global.KAccountViews=Object.freeze({gate,panel,chip,banner,conflict,migration});
+})(window);
+
+;
+/* Kindógrafa · sessões isoladas, rascunhos temporários e sincronização com revisão. */
+(function (global) {
+'use strict';
+const C=global.KCore, F=global.KFirebase;
+const copy=v=>JSON.parse(JSON.stringify(v));
+const bytes=v=>new TextEncoder().encode(v).length;
+function readConfig(){try{return JSON.parse(document.getElementById('kindografa-cloud-config')?.textContent||'{}');}catch(_){return {};}}
+function create(options={}){
+ const config=options.config||readConfig(), configured=!!F?.validConfig(config);
+ const client=configured?(options.client||F.create(config)):null;
+ let cacheStore=options.storage;
+ if(!cacheStore){try{cacheStore=global.sessionStorage;}catch(_){cacheStore=null;}}
+ const guestReadStorage={getItem:key=>global.localStorage.getItem(key),setItem:()=>{throw new Error('Somente leitura.');}};
+ const notify=()=>options.onChange?.(info());
+ let mode=configured?'loading':'guest', view='', user=null, phase='', status='synced', syncMessage='', authMessage='', authError='', busy=false;
+ let state=null, base={record:null,etag:null}, pending=false, pendingId='', attemptId='', uncertain=false, remoteConflict=null;
+ let epoch=0, timer=null, flight=null, dirtyVersion=0, lastPull=0, lastSynced='', started=false, cacheIssue='';
+ const cacheKey=uid=>'kindografa:account:'+config.projectId+':'+uid;
+ const active=(token,uid)=>epoch===token&&user?.uid===uid&&mode==='account';
+ const human=e=>e?.userFacing?e.message:F?.errorMessage(e)||'Não foi possível concluir. Tente novamente.';
+ function error(code,message){return Object.assign(new Error(message),{code,userFacing:true});}
+ function currentGuest(activate=false){return C.load(activate?undefined:guestReadStorage);}
+ function guestInfo(){
+  const g=currentGuest();
+  const count=g.blocked?0:g.state.books.length, logs=g.blocked?0:g.state.logs.length;
+  const available=!g.blocked&&(count>0||logs>0);
+  const already=state&&available&&g.state.books.every(b=>state.books.some(x=>x.id===b.id))&&g.state.logs.every(l=>state.logs.some(x=>x.id===l.id));
+  return {loaded:g,count,logs,available,canMigrate:mode==='account'&&available&&!already};
+ }
+ function info(){
+  const g=guestInfo();
+  return {mode,configured,user:user?{...user}:null,sync:status,syncMessage,view,gate:gate(),busy,error:authError,message:authMessage,
+   pending,lastSynced,guestCount:g.count,guestLogs:g.logs,guestAvailable:g.available,canMigrate:g.canMigrate,cacheIssue};
+ }
+ function gate(){if(view)return view;if(mode==='loading')return 'loading';if(mode==='signedout')return 'login';if(mode==='verify')return 'verify';if(mode==='error')return 'error';return '';}
+ function envelope(){
+  const lightBase={etag:base.etag,record:base.record?{format:base.record.format,revision:base.record.revision,commitId:base.record.commitId,updatedAt:base.record.updatedAt}:null};
+  return {version:1,uid:user.uid,state,base:lightBase,pending,pendingId,attemptId,uncertain,lastSynced,dirtyVersion};
+ }
+ function checkpoint(){return {state,base,pending,pendingId,attemptId,uncertain,remoteConflict,lastSynced,dirtyVersion,status,syncMessage};}
+ function restore(point){({state,base,pending,pendingId,attemptId,uncertain,remoteConflict,lastSynced,dirtyVersion,status,syncMessage}=point);}
+ function saveCache(){
+  if(!user||!state)return;
+  try{cacheStore.setItem(cacheKey(user.uid),JSON.stringify(envelope()));cacheIssue='';}
+  catch(_){throw error('cloud/cache','O navegador não conseguiu guardar o rascunho desta conta. Exporte um backup antes de fechar a aba.');}
+ }
+ function getCache(uid){
+  let raw;
+  try{raw=cacheStore.getItem(cacheKey(uid));}catch(_){throw error('cloud/cache','O navegador bloqueou o armazenamento da sessão. Permita os dados do site para entrar.');}
+  if(!raw)return null;
+  try{
+   const e=JSON.parse(raw);
+   if(e.version!==1||e.uid!==uid||!e.base||typeof e.pending!=='boolean')throw new Error();
+   const normalized=C.normalize(e.state,{strict:true});
+   if(e.pending&&(!e.pendingId||typeof e.base.etag!=='string'))throw new Error();
+   return {...e,state:normalized};
+  }catch(_){throw error('cloud/cache-corrupt','Há um rascunho desta conta que não pôde ser lido. Baixe a cópia de recuperação antes de redefinir esta sessão.');}
+ }
+ function adopt(next,{reset=false,loaded=null}={}){state=copy(next);options.onData?.(copy(state),{mode,reset,loaded});}
+ function setStatus(next,message=''){status=next;syncMessage=message;notify();}
+ function normalizedRemote(remote){
+  if(!remote||typeof remote.etag!=='string')throw error('cloud/invalid-record','A nuvem não devolveu uma revisão válida. Nenhum dado foi substituído.');
+  if(!remote.record)return C.defaults();
+  try{return C.normalize(JSON.parse(remote.record.payload),{strict:true});}
+  catch(_){throw error('cloud/invalid-record','A biblioteca na nuvem não pôde ser lida com segurança. Seus dados desta aba foram preservados.');}
+ }
+ function conflict(remote){normalizedRemote(remote);remoteConflict=copy(remote);uncertain=false;saveCache();setStatus('conflict','Esta biblioteca também mudou em outro aparelho. Escolha como conciliar as duas versões.');}
+ function useRemote(remote,{reset=false}={}){
+  const next=normalizedRemote(remote);
+  const before=checkpoint();
+  base=copy(remote);pending=false;pendingId='';attemptId='';uncertain=false;remoteConflict=null;lastSynced=new Date().toISOString();
+  state=next;try{saveCache();}catch(e){restore(before);throw e;}adopt(next,{reset});setStatus('synced','Biblioteca sincronizada com a sua conta.');
+ }
+ function reconcile(remote){
+  normalizedRemote(remote);
+  const id=remote.record?.commitId;
+  if(pending&&id&&(id===pendingId||id===attemptId)){
+   base=copy(remote);attemptId='';uncertain=false;lastSynced=new Date().toISOString();
+   if(id===pendingId){pending=false;pendingId='';}
+   saveCache();return true;
+  }
+  if(pending&&remote.etag!==base.etag){conflict(remote);return false;}
+  if(!pending){
+   if(remote.etag!==base.etag&&options.canApplyRemote?.()===false){remoteConflict=copy(remote);setStatus('conflict','Há uma versão mais recente na nuvem. Feche a ficha em edição para revisar.');return false;}
+   useRemote(remote);return true;
+  }
+  base=copy(remote);uncertain=false;saveCache();return true;
+ }
+ async function onUser(next){
+  const nextPhase=next?(next.emailVerified?'verified':'unverified'):'none';
+  if(next?.uid===user?.uid&&nextPhase===phase&&mode!=='error'){user=next?{...next}:null;notify();return;}
+  clearTimeout(timer);epoch++;flight=null;
+  const token=epoch;user=next?{...next}:null;phase=nextPhase;view='';authError='';authMessage='';
+  state=null;pending=false;pendingId='';attemptId='';remoteConflict=null;uncertain=false;lastSynced='';cacheIssue='';dirtyVersion=0;base={record:null,etag:null};
+  mode=next?(next.emailVerified?'loading':'verify'):'signedout';
+  options.onReset?.();notify();
+  if(!next||!next.emailVerified)return;
+  let cached;
+  try{cached=getCache(next.uid);}catch(e){mode='error';cacheIssue=e.code;authError=human(e);notify();return;}
+  if(cached){
+   state=cached.state;base=cached.base;pending=cached.pending;pendingId=cached.pendingId||'';attemptId=cached.attemptId||'';uncertain=!!cached.uncertain;
+   lastSynced=cached.lastSynced||'';dirtyVersion=cached.dirtyVersion||0;
+  }
+  try{
+   const remote=await client.readLibrary();if(token!==epoch||next.uid!==user?.uid)return;
+   mode='account';
+   if(!cached){useRemote(remote,{reset:true});}
+   else {adopt(state,{reset:true});if(!reconcile(remote))return;}
+   if(pending)await flush();
+  }catch(e){
+   if(token!==epoch)return;
+   if(cached){mode='account';adopt(state,{reset:true});setStatus(e.code==='cloud/timeout'||e.code==='cloud/network'?'offline':'error',human(e));}
+   else{mode='error';authError=human(e);notify();}
+  }
+ }
+ async function start(){
+  if(started)return;started=true;
+  if(!configured){notify();return;}
+  try{await client.start(next=>{onUser(next).catch(e=>{mode='error';authError=human(e);notify();});});}
+  catch(e){mode='error';authError=human(e);notify();}
+ }
+ function open(next='login'){view=configured?next:'setup';authError='';authMessage='';notify();}
+ function guest(){
+  if(user)throw error('cloud/signout-first','Saia da sua conta antes de abrir a biblioteca deste navegador.');
+  epoch++;clearTimeout(timer);mode='guest';view='';status='synced';authError='';authMessage='';
+  const loaded=currentGuest(true);adopt(loaded.state,{reset:true,loaded});notify();
+ }
+ async function authAction(kind,values={}){
+  if(!configured){open('setup');return false;}if(busy)return false;
+  busy=true;authError='';authMessage='';notify();
+  try{
+   if(kind==='signup'){
+    if(values.password!==values.passwordConfirm)throw error('auth/password-mismatch','As duas senhas precisam ser iguais.');
+    if((values.password||'').length<8)throw error('auth/weak-password','Use uma senha com pelo menos 8 caracteres.');
+    const result=await client.signUp(values);
+    authMessage=result.verificationSent?'Enviamos um link de confirmação para seu e-mail.':result.verificationError||'Conta criada. Solicite o e-mail de confirmação para continuar.';
+   }else if(kind==='login'){await client.signIn(values);}
+   else if(kind==='reset'){await client.resetPassword(values.email);authMessage='Se houver uma conta para esse e-mail, você receberá as instruções para redefinir a senha. Confira também a pasta de spam.';}
+   else if(kind==='verify'){await client.refreshUser();if(!user?.emailVerified)authMessage='A confirmação ainda não apareceu. Abra o link recebido por e-mail e tente novamente.';}
+   else if(kind==='resend'){await client.sendVerification();authMessage='Enviamos outro link de confirmação. Confira também a pasta de spam.';}
+   return true;
+  }catch(e){authError=human(e);return false;}
+  finally{busy=false;notify();}
+ }
+ function commit(next,{replaceBlocked=false}={}){
+  if(mode==='guest'){const result=C.persist(next,undefined,{replaceBlocked});return {...result,state:next};}
+  if(mode!=='account'||!user?.emailVerified||!state||!base.etag)return {ok:false,error:'Aguarde a biblioteca da sua conta abrir antes de salvar.'};
+  try{
+   const normalized=C.normalize(next,{strict:true});normalized.updatedAt=new Date().toISOString();
+   if(bytes(JSON.stringify(normalized))>(F.MAX_PAYLOAD_BYTES||5000000))throw error('cloud/size','Esta biblioteca ultrapassa o limite de 5 MB por conta nesta versão. Exporte um backup e use capas por endereço para reduzir o tamanho.');
+   const before={state,pending,pendingId,dirtyVersion};
+   state=normalized;pending=true;pendingId=C.uid();dirtyVersion++;
+   try{saveCache();}catch(e){state=before.state;pending=before.pending;pendingId=before.pendingId;dirtyVersion=before.dirtyVersion;throw e;}
+   if(status!=='conflict'){status=navigator.onLine===false?'offline':'pending';syncMessage='Mudanças guardadas nesta aba; aguardando confirmação da nuvem.';}
+   notify();clearTimeout(timer);timer=setTimeout(()=>flush(),600);
+   return {ok:true,state:copy(state)};
+  }catch(e){return {ok:false,error:human(e)};}
+ }
+ async function flush({pull=false}={}){
+  if(mode!=='account'||!user?.emailVerified||!state)return false;
+  if(flight)return flight;
+  if(status==='conflict')return false;
+  const token=epoch,uid=user.uid;
+  const job=(async()=>{
+   try{
+    if(navigator.onLine===false)throw error('cloud/network','Sem conexão. As mudanças ainda estão só nesta aba; mantenha-a aberta ou exporte um backup.');
+    setStatus('syncing',pending?'Salvando suas histórias na nuvem…':'Conferindo a sua biblioteca…');
+    if(pull||uncertain||!pending){
+     const remote=await client.readLibrary();if(!active(token,uid))return false;
+     lastPull=Date.now();if(!reconcile(remote))return false;
+    }
+    if(!pending){setStatus('synced','Biblioteca sincronizada com a sua conta.');return true;}
+    const sent=copy(state),id=pendingId,revision=base.record?.revision||0;
+    attemptId=id;uncertain=true;saveCache();
+    const remote=await client.writeLibrary(sent,{etag:base.etag,revision,commitId:id});
+    if(!active(token,uid))return false;
+    base=copy(remote);attemptId='';uncertain=false;lastSynced=new Date().toISOString();
+    if(pendingId===id){pending=false;pendingId='';}
+    saveCache();setStatus(pending?'pending':'synced',pending?'Uma alteração mais recente está aguardando envio.':'Biblioteca sincronizada com a sua conta.');
+    return !pending;
+   }catch(e){
+    if(!active(token,uid))return false;
+    if(e.code==='cloud/conflict'&&e.remote){
+     try{if(reconcile(e.remote)&&pending)timer=setTimeout(()=>flush(),100);}catch(inner){setStatus('error',human(inner));}
+     return false;
+    }
+    uncertain=uncertain||!!e.ambiguous;
+    try{saveCache();}catch(cacheError){cacheIssue=cacheError.code;}
+    setStatus(e.code==='cloud/network'||e.code==='cloud/timeout'?'offline':'error',human(e));return false;
+   }
+  })();
+  flight=job;
+  const result=await job;
+  if(epoch===token&&flight===job){flight=null;if(pending&&status==='pending'){clearTimeout(timer);timer=setTimeout(()=>flush(),200);}}
+  return result;
+ }
+ function conflictInfo(){
+  if(!remoteConflict)return null;
+  const remote=normalizedRemote(remoteConflict);
+  return {localBooks:state.books.length,localLogs:state.logs.length,cloudBooks:remote.books.length,cloudLogs:remote.logs.length,
+   localState:copy(state),cloudState:remote,email:user?.email||'',pending};
+ }
+ async function resolveConflict(choice){
+  if(!remoteConflict||mode!=='account')return false;
+  const remote=copy(remoteConflict),remoteState=normalizedRemote(remote),local=copy(state);
+  if(choice==='cloud'){useRemote(remote);return {ok:true};}
+  let next=local,merged=null;
+  if(choice==='merge'){
+   const known=new Set(remoteState.books.map(b=>b.id));
+   const additions={...local,books:local.books.filter(b=>!known.has(b.id))};
+   merged=C.merge(remoteState,additions);merged.skippedBooks+=local.books.length-additions.books.length;next=merged.state;
+  }
+  const before=checkpoint();base=remote;remoteConflict=null;attemptId='';uncertain=false;status='pending';
+  const result=commit(next);if(!result.ok){restore(before);notify();return result;}
+  adopt(result.state);await flush();return {ok:true,merged};
+ }
+ function migrationInfo(){const g=guestInfo();return {guestBooks:g.count,guestLogs:g.logs,cloudBooks:state?.books.length||0,cloudLogs:state?.logs.length||0,email:user?.email||''};}
+ async function migrate(){
+  if(mode!=='account')return {ok:false,error:'Entre na sua conta primeiro.'};
+  if(status==='conflict')return {ok:false,error:'Resolva as duas versões antes de importar a biblioteca deste navegador.'};
+  const g=guestInfo();if(g.loaded.blocked||!g.available)return {ok:false,error:'Não encontramos uma biblioteca local válida para importar.'};
+  const empty=state.books.length===0&&state.logs.length===0;
+  const next=empty?g.loaded.state:C.merge(state,g.loaded.state).state;
+  const result=commit(next);if(result.ok){adopt(result.state);await flush();}return result;
+ }
+ async function logout({discardPending=false}={}){
+  if(pending&&!discardPending)return {ok:false,pending:true};
+  const uid=user?.uid;clearTimeout(timer);
+  if(!client){guest();return {ok:true};}
+  await client.signOut();
+  if(uid){try{cacheStore.removeItem(cacheKey(uid));}catch(_){}}
+  return {ok:true};
+ }
+ async function retry(){
+  authError='';authMessage='';view='';
+  if(!client){guest();return;}
+  if(mode==='account'){await flush({pull:true});return;}
+  if(!started){await start();return;}
+  const current=client.getUser();
+  if(current){phase='';await onUser(current);}else{mode='loading';notify();try{await client.start(next=>onUser(next));}catch(e){mode='error';authError=human(e);notify();}}
+ }
+ function rawCache(){if(!user)return '';try{return cacheStore.getItem(cacheKey(user.uid))||'';}catch(_){return '';}}
+ async function resetCache(){if(!user)return;try{cacheStore.removeItem(cacheKey(user.uid));}catch(_){return;}phase='';await onUser(client.getUser());}
+ function onFocus(){if(mode==='account'&&!document.hidden&&options.canApplyRemote?.()!==false&&Date.now()-lastPull>30000&&status!=='conflict')flush({pull:true});}
+ function snapshot(){return state?copy(state):null;}
+ return {start,info,gate,open,guest,authAction,commit,flush,retry,logout,conflictInfo,resolveConflict,migrationInfo,migrate,rawCache,resetCache,onFocus,snapshot};
+}
+global.KAccounts={create,readConfig};
+})(window);
+
+;
 (function () {
 'use strict';
 const C = window.KCore, M = window.KMap, Catalog = window.KCatalog;
-const loaded = C.load();
+let loaded = C.load();
 let S = loaded.state, storageBlocked = loaded.blocked;
 const UI = {tab:'home', query:'', status:'all', year:'all', genre:'all', sort:'recent', favorites:false, layout:'grid', mapMode:'country', mapStatus:'active', mapCountry:'', diaryMonth:C.today().slice(0,7), diaryDay:'', recMode:'similar', recMood:'', recBase:'', recResults:[], recMessage:'', recBusy:false, extras:'stats', petAction:'', formTouched:false};
 let modalContext = null, searchTimer, searchController, searchSeq=0, toastTimer, imported=null, wrappedPeriod='';
+const initialUI=JSON.parse(JSON.stringify(UI));
+let accountDraft={email:'',name:'',remember:false},privateEpoch=0;
+const Accounts=window.KAccounts.create({
+ canApplyRemote:()=>!document.getElementById('modal').open&&!UI.formTouched,
+ onReset(){resetPrivateView();render();},
+ onData(next,context){
+  if(context.reset)resetPrivateView();
+  S=next;loaded=context.loaded||{state:next,blocked:false,warning:'',migrated:false,rawBackup:null};storageBlocked=!!loaded.blocked;
+  render();
+ },
+ onChange:()=>updateAccountChrome()
+});
 const $ = id => document.getElementById(id);
 const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const compact = value => String(value == null ? '' : value).trim();
@@ -1428,9 +2201,10 @@ function brandMark(){return '<svg class="brand-mark" viewBox="0 0 40 42" aria-hi
 const navs=[['home','Meu cantinho','home'],['library','Minha estante','books'],['discover','Descobrir','sparkles'],['wishlist','Quero ler','bookmark'],['diary','Diário de leitura','diary'],['map','Passaporte literário','globe'],['pet','Meu companheiro','cat'],['extras','Estatísticas e extras','chart'],['settings','Preferências','settings']];
 function shell(){
  $('sidebar').innerHTML='<button class="icon-btn sidebar-close" data-action="close-menu" aria-label="Fechar menu">'+icon('close')+'</button><a class="brand" href="#inicio" data-action="tab" data-id="home">'+brandMark()+'kindógrafa.</a><div class="brand-subtitle">páginas & patinhas</div><div class="nav-label">seu universo literário</div><nav class="nav-items" aria-label="Navegação principal">'+navs.map((n,i)=>(i===7?'<div class="menu-divider"></div>':'')+'<button class="nav-button '+(UI.tab===n[0]?'active':'')+'" data-action="tab" data-id="'+n[0]+'"'+(UI.tab===n[0]?' aria-current="page"':'')+'>'+icon(n[2])+'<span>'+n[1]+'</span></button>').join('')+'</nav><div class="sidebar-bottom"><div class="sidebar-pet row">'+icon('paw')+'<div><strong>Uma página de cada vez.</strong><span class="muted">Seu ritmo também conta.</span></div></div><div class="sidebar-footer"><span class="status-dot '+(storageBlocked?'bad':'')+'"></span><span id="save-status">'+(storageBlocked?'Armazenamento precisa de atenção':'Sua estante neste navegador')+'</span></div></div>';
- $('topbar').innerHTML='<div class="row gap-sm"><button class="icon-btn menu-toggle" aria-label="Abrir menu" data-action="menu">'+icon('menu')+'</button><div class="breadcrumb"><span>Meu universo &nbsp; / &nbsp; </span><b>'+(matchMedia('(max-width:760px)').matches?'kindógrafa.':esc(navs.find(n=>n[0]===UI.tab)?.[1]||'Meu cantinho'))+'</b></div></div><div class="top-actions"><span class="top-date">'+new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'</span>'+iconButton('Alternar tema','theme',S.settings?.theme==='dark'?'sun':'moon')+'<button class="btn primary" data-action="new">'+icon('plus')+'<span class="button-label">Adicionar livro</span></button></div>';
+ $('topbar').innerHTML='<div class="row gap-sm"><button class="icon-btn menu-toggle" aria-label="Abrir menu" data-action="menu">'+icon('menu')+'</button><div class="breadcrumb"><span>Meu universo &nbsp; / &nbsp; </span><b>'+(matchMedia('(max-width:760px)').matches?'kindógrafa.':esc(navs.find(n=>n[0]===UI.tab)?.[1]||'Meu cantinho'))+'</b></div></div><div class="top-actions"><span class="top-date">'+new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'</span><span id="account-chip">'+KAccountViews.chip(Accounts.info())+'</span>'+iconButton('Alternar tema','theme',S.settings?.theme==='dark'?'sun':'moon')+'<button class="btn primary" data-action="new">'+icon('plus')+'<span class="button-label">Adicionar livro</span></button></div>';
  $('mobile-nav').innerHTML=[['home','Início','home'],['library','Estante','books'],['diary','Diário','diary'],['pet','Meu pet','cat'],['menu','Mais','menu']].map(n=>'<button data-action="'+(n[0]==='menu'?'menu':'tab')+'" data-id="'+n[0]+'" class="'+(UI.tab===n[0]?'active':'')+'"'+(UI.tab===n[0]?' aria-current="page"':'')+'>'+icon(n[2])+n[1]+'</button>').join('');
  document.body.classList.toggle('dark',S.settings?.theme==='dark');document.body.dataset.accent=S.settings?.accent||'sage';
+ const account=Accounts.info();if(account.mode==='account')$('save-status').textContent=account.sync==='synced'?'Sua estante salva na conta':account.sync==='syncing'?'Sincronizando com sua conta…':'Há mudanças para sincronizar';
 }
 function heading(title,desc,button=''){return '<div class="page-heading"><div><div class="eyebrow">kindógrafa · '+esc(navs.find(n=>n[0]===UI.tab)?.[1]||'sua biblioteca')+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>'+button+'</div>';}
 function bookCard(b){
@@ -1477,9 +2251,9 @@ function toast(message,error=false){
 function cloneState(){return JSON.parse(JSON.stringify(S));}
 function commit(next,message='',replaceBlocked=false){
  if(storageBlocked&&!replaceBlocked){toast('Exporte os dados de recuperação em Preferências antes de restaurar uma biblioteca válida.',true);return false;}
- const result=C.persist(next,undefined,{replaceBlocked});
+ const result=Accounts.commit(next,{replaceBlocked});
  if(!result.ok){toast(result.error||'Não foi possível salvar. Faça um backup dos registros.',true);return false;}
- S=next;storageBlocked=false;shell();if(message)toast(message);return true;
+ S=result.state||next;storageBlocked=false;shell();if(message)toast(message);return true;
 }
 function change(mutator,message=''){const next=cloneState();mutator(next);return commit(next,message);}
 function ratingPanel(b){
@@ -1649,9 +2423,9 @@ async function recommend(){
  let base=getBook(baseId);
  if(mode==='taste')base=readBooks().filter(b=>b.rating!=='').sort((a,b)=>C.ratingCompare(b.rating,a.rating))[0]||base;
  if(!base&&mode!=='surprise'){toast('Escolha um livro de referência ou experimente “Surpreenda-me”.');return;}
- UI.recBusy=true;UI.recMessage='Seu gatinho está procurando afinidades…';render();
- try{const result=await Catalog.recommend(base,S.books,{mode,mood:UI.recMood});UI.recResults=result.books||[];UI.recMessage=result.message|| (UI.recResults.length?'Sugestões encontradas a partir dos temas das fichas.':'Não encontramos resultados agora. Experimente outro gênero ou complete os temas da leitura.');}
- catch(e){UI.recResults=[];UI.recMessage='Não foi possível consultar os catálogos agora. O catálogo de autoras brasileiras continua disponível abaixo.';}
+ const accountToken=privateEpoch;UI.recBusy=true;UI.recMessage='Seu gatinho está procurando afinidades…';render();
+ try{const result=await Catalog.recommend(base,S.books,{mode,mood:UI.recMood});if(accountToken!==privateEpoch)return;UI.recResults=result.books||[];UI.recMessage=result.message|| (UI.recResults.length?'Sugestões encontradas a partir dos temas das fichas.':'Não encontramos resultados agora. Experimente outro gênero ou complete os temas da leitura.');}
+ catch(e){if(accountToken!==privateEpoch)return;UI.recResults=[];UI.recMessage='Não foi possível consultar os catálogos agora. O catálogo de autoras brasileiras continua disponível abaixo.';}
  UI.recBusy=false;if(UI.tab==='discover')render();
 }
 function addSuggestion(item){
@@ -1687,7 +2461,7 @@ function comparisonHtml(aId,bId){
 }
 function settingsPage(){
  const last=S.lastExport?new Date(S.lastExport).toLocaleDateString('pt-BR'):'Ainda não exportado';
- return heading('O seu cantinho <em>tem o seu jeito.</em>','Ajustes pequenos para uma biblioteca mais sua.')+'<div class="settings-layout"><section class="card"><div class="eyebrow">aparência</div><h2>Papel, tinta e patinhas.</h2><p class="small muted">Escolha os detalhes que deixam sua estante aconchegante.</p><div class="row between" style="margin-top:22px"><div><h3>Tema do site</h3><span class="small muted">'+(S.settings.theme==='dark'?'Noite tranquila':'Papel clarinho')+'</span></div>'+action(S.settings.theme==='dark'?'Usar tema claro':'Usar tema escuro','theme','', '',S.settings.theme==='dark'?'sun':'moon')+'</div><hr><h3>Cor dos detalhes</h3><div class="swatches">'+[['sage','#6b805f','Verde sálvia'],['rose','#a16f60','Rosa antigo'],['lavender','#8a7293','Lavanda']].map(([key,color,name])=>'<button class="swatch '+(S.settings.accent===key?'selected':'')+'" style="--c:'+color+'" data-action="accent" data-id="'+key+'" aria-label="'+name+'" title="'+name+'"></button>').join('')+'</div><hr><div class="row between"><div><h3>Meta anual</h3><p class="small muted">'+(S.goals?.[C.today().slice(0,4)]||S.goal)+' livros em '+C.today().slice(0,4)+'</p></div>'+action('Ajustar','goal','','','edit')+'</div><hr><h3>Meu gatinho</h3><p class="small muted">Seu pet tem um ateliê com pelagens e acessórios combináveis.</p>'+action('Abrir o ateliê','customize-pet','ghost','','arrow')+'</section><section class="card"><div class="eyebrow">sua biblioteca merece cuidado</div><h2>Guarde suas histórias.</h2><p class="small muted">Seus livros, registros, avaliações e o pet ficam neste navegador. O backup leva tudo em um arquivo para guardar ou importar em outro dispositivo.</p><dl class="definition-list" style="margin:22px 0"><dt>Livros cadastrados</dt><dd>'+S.books.length+'</dd><dt>Sessões de leitura</dt><dd>'+S.logs.length+'</dd><dt>Último backup exportado</dt><dd>'+esc(last)+'</dd></dl><div class="stack-sm">'+action('Exportar minha biblioteca','export','primary full','','download')+action('Importar um backup','import','full','','upload')+action('Exportar livros em CSV','export-csv','full','','list')+'</div><input id="backup-file" type="file" accept=".json,application/json" hidden><div class="privacy-note">'+icon('shield')+'<p>A biblioteca não sincroniza automaticamente entre computador e celular. Use o mesmo navegador e endereço do site para reencontrar os dados, ou transfira um backup.</p></div>'+(storageBlocked?'<div class="hint error" style="margin-top:20px">'+esc(loaded.warning)+'<div style="margin-top:10px">'+action('Baixar dados para recuperação','export-raw','small','','download')+'</div></div>':'')+'</section><section class="card"><div class="eyebrow">como cada história entra no percurso</div><h2>Cada status tem seu lugar.</h2><div class="stack-sm"><p class="small"><strong>Quero ler:</strong> lista de desejos, sem datas nem nota final.</p><p class="small"><strong>Lendo:</strong> início, progresso e mapa das leituras em andamento.</p><p class="small"><strong>Lido:</strong> término, nota construída, ranking e estatísticas de conclusão.</p><p class="small"><strong>Abandonado:</strong> histórico e impressões preservados, sem contar como concluído.</p></div><hr><p class="small muted">O Wrapped é liberado na página inicial no último dia do mês. Se você não abrir nesse dia, o resumo fica disponível no mês seguinte. Ele considera as conclusões datadas e as sessões de leitura do período.</p></section><section class="card"><div class="eyebrow">fichas e fontes</div><h2>Um catálogo que se amplia.</h2><p class="small muted">Busca por título, autoria ou ISBN na Open Library e consulta complementar ao Google Livros quando disponível. Um catálogo de autoras brasileiras inclui as capas solicitadas de Tay Ferreira e Tatiane Biasi.</p><p class="small muted">Informações variam entre edições. Capas de livros não incluídos no catálogo local dependem de internet; você pode selecionar uma edição ou adicionar uma imagem.</p><p class="small muted">Recomendações usam afinidades de gênero e assunto informadas nos catálogos. Revise dados sugeridos antes de salvar.</p><hr><div class="row wrap"><a href="https://openlibrary.org/" class="small" target="_blank" rel="noopener noreferrer">Open Library</a><a href="https://www.unicornbooks.com.br/" class="small" target="_blank" rel="noopener noreferrer">Unicorn Books</a><a href="https://www.naturalearthdata.com/" class="small" target="_blank" rel="noopener noreferrer">Natural Earth</a></div><p class="field-help" style="margin-top:19px">Kindógrafa · edição 3.0 · páginas & patinhas</p></section></div>';
+ return heading('O seu cantinho <em>tem o seu jeito.</em>','Ajustes pequenos para uma biblioteca mais sua.')+'<div id="account-panel">'+KAccountViews.panel(Accounts.info())+'</div><div class="settings-layout"><section class="card"><div class="eyebrow">aparência</div><h2>Papel, tinta e patinhas.</h2><p class="small muted">Escolha os detalhes que deixam sua estante aconchegante.</p><div class="row between" style="margin-top:22px"><div><h3>Tema do site</h3><span class="small muted">'+(S.settings.theme==='dark'?'Noite tranquila':'Papel clarinho')+'</span></div>'+action(S.settings.theme==='dark'?'Usar tema claro':'Usar tema escuro','theme','', '',S.settings.theme==='dark'?'sun':'moon')+'</div><hr><h3>Cor dos detalhes</h3><div class="swatches">'+[['sage','#6b805f','Verde sálvia'],['rose','#a16f60','Rosa antigo'],['lavender','#8a7293','Lavanda']].map(([key,color,name])=>'<button class="swatch '+(S.settings.accent===key?'selected':'')+'" style="--c:'+color+'" data-action="accent" data-id="'+key+'" aria-label="'+name+'" title="'+name+'"></button>').join('')+'</div><hr><div class="row between"><div><h3>Meta anual</h3><p class="small muted">'+(S.goals?.[C.today().slice(0,4)]||S.goal)+' livros em '+C.today().slice(0,4)+'</p></div>'+action('Ajustar','goal','','','edit')+'</div><hr><h3>Meu gatinho</h3><p class="small muted">Seu pet tem um ateliê com pelagens e acessórios combináveis.</p>'+action('Abrir o ateliê','customize-pet','ghost','','arrow')+'</section><section class="card"><div class="eyebrow">sua biblioteca merece cuidado</div><h2>Guarde suas histórias.</h2><p class="small muted">'+(Accounts.info().mode==='account'?'Sua conta guarda livros, avaliações, registros e pet na nuvem. Confira a indicação de sincronização antes de fechar; o backup também permite manter uma cópia com você.':'Seus livros, registros, avaliações e o pet ficam neste navegador. O backup leva tudo em um arquivo para guardar ou importar em outro dispositivo.')+'</p><dl class="definition-list" style="margin:22px 0"><dt>Livros cadastrados</dt><dd>'+S.books.length+'</dd><dt>Sessões de leitura</dt><dd>'+S.logs.length+'</dd><dt>Último backup exportado</dt><dd>'+esc(last)+'</dd></dl><div class="stack-sm">'+action('Exportar minha biblioteca','export','primary full','','download')+action('Importar um backup','import','full','','upload')+action('Exportar livros em CSV','export-csv','full','','list')+'</div><input id="backup-file" type="file" accept=".json,application/json" hidden><div class="privacy-note">'+icon('shield')+'<p>'+(Accounts.info().mode==='account'?'Entre na mesma conta em outro aparelho para abrir sua biblioteca. Em um aparelho compartilhado, use Sair ao terminar. Dados pendentes ficam temporariamente nesta aba até serem sincronizados.':'Sem uma conta, esta biblioteca é compartilhada por quem usa este perfil do navegador e não sincroniza entre aparelhos. Entre na sua conta para usar sua biblioteca pessoal na nuvem.')+'</p></div>'+(storageBlocked?'<div class="hint error" style="margin-top:20px">'+esc(loaded.warning)+'<div style="margin-top:10px">'+action('Baixar dados para recuperação','export-raw','small','','download')+'</div></div>':'')+'</section><section class="card"><div class="eyebrow">como cada história entra no percurso</div><h2>Cada status tem seu lugar.</h2><div class="stack-sm"><p class="small"><strong>Quero ler:</strong> lista de desejos, sem datas nem nota final.</p><p class="small"><strong>Lendo:</strong> início, progresso e mapa das leituras em andamento.</p><p class="small"><strong>Lido:</strong> término, nota construída, ranking e estatísticas de conclusão.</p><p class="small"><strong>Abandonado:</strong> histórico e impressões preservados, sem contar como concluído.</p></div><hr><p class="small muted">O Wrapped é liberado na página inicial no último dia do mês. Se você não abrir nesse dia, o resumo fica disponível no mês seguinte. Ele considera as conclusões datadas e as sessões de leitura do período.</p></section><section class="card"><div class="eyebrow">fichas e fontes</div><h2>Um catálogo que se amplia.</h2><p class="small muted">Busca por título, autoria ou ISBN na Open Library e consulta complementar ao Google Livros quando disponível. Um catálogo de autoras brasileiras inclui as capas solicitadas de Tay Ferreira e Tatiane Biasi.</p><p class="small muted">Informações variam entre edições. Capas de livros não incluídos no catálogo local dependem de internet; você pode selecionar uma edição ou adicionar uma imagem.</p><p class="small muted">Recomendações usam afinidades de gênero e assunto informadas nos catálogos. Revise dados sugeridos antes de salvar.</p><hr><div class="row wrap"><a href="https://openlibrary.org/" class="small" target="_blank" rel="noopener noreferrer">Open Library</a><a href="https://www.unicornbooks.com.br/" class="small" target="_blank" rel="noopener noreferrer">Unicorn Books</a><a href="https://www.naturalearthdata.com/" class="small" target="_blank" rel="noopener noreferrer">Natural Earth</a></div><p class="field-help" style="margin-top:19px">Kindógrafa · edição 3.1 · páginas & patinhas</p></section></div>';
 }
 function download(blob,name,type='application/json'){
  const file=blob instanceof Blob?blob:new Blob([blob],{type}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -1700,16 +2474,17 @@ function exportBackup(){
  toast('Backup gerado. Guarde o arquivo em um lugar seguro.');
 }
 async function importBackup(file){
+ const accountToken=privateEpoch;
  if(!file)return;
  if(file.size>20*1024*1024){toast('Esse arquivo é grande demais para uma biblioteca local. Use um backup JSON de até 20 MB.',true);return;}
  try{
-  const raw=JSON.parse(await file.text());imported=C.normalize(raw,{strict:true});
-  dialog('Seu backup está pronto para entrar','<p>Arquivo: <strong>'+esc(file.name)+'</strong></p><div class="backup-summary"><p><strong>'+imported.books.length+'</strong> livros · <strong>'+imported.logs.length+'</strong> sessões de leitura</p><p>Companheiro: '+esc(imported.pet.name)+'</p></div><div class="stack" style="margin-top:20px"><div><h3>Mesclar bibliotecas</h3><p class="small muted">Acrescenta registros novos e preserva os dados que já estão neste navegador. Duplicatas reconhecidas não são repetidas.</p></div><div><h3>Substituir pelo backup</h3><p class="small muted">Restaura os livros, o pet e as preferências deste arquivo no lugar da biblioteca atual. Exporte sua biblioteca atual antes de substituir.</p></div></div>',action('Cancelar','close-modal')+(storageBlocked?'':action('Mesclar','import-merge','primary'))+action('Substituir pelo backup','import-replace',storageBlocked?'primary':'danger'),{kind:'import'});
+  const raw=JSON.parse(await file.text());if(accountToken!==privateEpoch)return;imported=C.normalize(raw,{strict:true});
+  dialog('Seu backup está pronto para entrar','<p>Arquivo: <strong>'+esc(file.name)+'</strong></p><div class="backup-summary"><p><strong>'+imported.books.length+'</strong> livros · <strong>'+imported.logs.length+'</strong> sessões de leitura</p><p>Companheiro: '+esc(imported.pet.name)+'</p></div><div class="stack" style="margin-top:20px"><div><h3>Mesclar bibliotecas</h3><p class="small muted">Acrescenta registros novos e preserva os dados da biblioteca atual. Duplicatas reconhecidas não são repetidas.</p></div><div><h3>Substituir pelo backup</h3><p class="small muted">Restaura os livros, o pet e as preferências deste arquivo no lugar da biblioteca atual. Exporte sua biblioteca atual antes de substituir.</p></div></div>',action('Cancelar','close-modal')+(storageBlocked?'':action('Mesclar','import-merge','primary'))+action('Substituir pelo backup','import-replace',storageBlocked?'primary':'danger'),{kind:'import'});
  }catch(e){imported=null;toast(e.message||'Não foi possível ler esse backup. Os dados atuais continuam preservados.',true);}
 }
 function applyImport(replace){
  if(!imported)return;
- if(replace&&!confirm('Substituir os registros deste navegador pelos dados do backup selecionado?'))return;
+ if(replace&&!confirm('Substituir os registros da biblioteca atual pelos dados do backup selecionado? Se você estiver na sua conta, essa alteração também será sincronizada.'))return;
  try{
   const merged=replace?null:C.merge(S,imported),next=replace?imported:merged.state;
   if(commit(next,replace?'Biblioteca restaurada a partir do backup.':merged.addedBooks+' livros e '+merged.addedLogs+' sessões acrescentados.',replace&&storageBlocked)){imported=null;closeModal(true);render();}
@@ -1729,8 +2504,9 @@ function openWrapped(period,annual=false){
  dialog(annual?'Um ano inteiro entre páginas':'Seu mês entre páginas',window.KReports?KReports.wrappedHTML(S,period,{annual}):'<p>Retrospectiva indisponível.</p>',action('Fechar','close-modal')+(!annual&&period.endsWith('-12')?action('Retrospectiva do ano','wrapped-year','',period):'')+action('Baixar meu cartão','download-wrapped','primary',annual?'annual':'monthly','download'),{kind:'wrapped',period,annual});
 }
 async function exportWrapped(annual=false){
+ const accountToken=privateEpoch;
  const button=$('modal').querySelector('[data-action=download-wrapped]');if(button)button.disabled=true;
- try{const blob=await KReports.exportPNG(S,wrappedPeriod,{annual});download(blob,'kindografa-'+(annual?wrappedPeriod.slice(0,4):wrappedPeriod)+'.png','image/png');toast('Seu cartão está pronto para guardar ou compartilhar.');}catch(e){toast('Não foi possível criar o cartão. Tente novamente.',true);}finally{if(button)button.disabled=false;}
+ try{const blob=await KReports.exportPNG(S,wrappedPeriod,{annual});if(accountToken!==privateEpoch)return;download(blob,'kindografa-'+(annual?wrappedPeriod.slice(0,4):wrappedPeriod)+'.png','image/png');toast('Seu cartão está pronto para guardar ou compartilhar.');}catch(e){toast('Não foi possível criar o cartão. Tente novamente.',true);}finally{if(button)button.disabled=false;}
 }
 function shareReview(b){
  if(!b)return;
@@ -1751,10 +2527,86 @@ function shareReview(b){
 function goalEditor(){
  const year=C.today().slice(0,4);dialog('Sua meta, no seu ritmo','<form id="goal-form"><p class="muted">Quantas histórias você gostaria de concluir em '+year+'?</p>'+field('goal','Minha meta de livros',S.goals?.[year]||S.goal,'number','required min="1" max="10000" step="1"')+'<p class="field-help">A meta acompanha as conclusões do ano. Você pode ajustá-la quando quiser.</p></form>',action('Cancelar','close-modal')+'<button type="submit" form="goal-form" class="btn primary">Salvar meta</button>',{kind:'goal'});
 }
+function resetPrivateView(){
+ privateEpoch++;closeModal(true);$('modal').innerHTML='';closeMenu();clearTimeout(toastTimer);$('toast').hidden=true;$('toast').textContent='';
+ S=C.defaults();loaded={state:S,blocked:false,warning:'',migrated:false,rawBackup:null};storageBlocked=false;
+ imported=null;wrappedPeriod='';Object.keys(UI).forEach(key=>delete UI[key]);Object.assign(UI,JSON.parse(JSON.stringify(initialUI)),{diaryMonth:C.today().slice(0,7)});
+}
+function renderAccountGate(){
+ const info=Accounts.info();document.body.classList.add('account-gate');
+ $('sidebar').innerHTML='';$('mobile-nav').innerHTML='';
+ $('topbar').innerHTML='<a class="brand" href="#" data-action="account-guest">'+brandMark()+'kindógrafa.</a>'+(info.user?action('Sair','account-logout','small'):action('Minha biblioteca local','account-guest','small'));
+ $('main').innerHTML=KAccountViews.gate(info.gate,{...info,...accountDraft,guestAvailable:!info.user})+(info.cacheIssue?'<div class="card" style="max-width:490px;margin:20px auto"><h3>Recuperar o rascunho desta sessão</h3><p class="small muted">Guarde a cópia antes de redefinir. A redefinição abre novamente a versão da nuvem.</p><div class="row wrap">'+action('Baixar dados de recuperação','account-export-cache','small')+action('Redefinir sessão local','account-reset-cache','danger small')+'</div></div>':'');
+ document.title='Sua conta · Kindógrafa';
+}
+function updateAccountChrome(){
+ if(Accounts.gate()){renderAccountGate();return;}
+ if(document.body.classList.contains('account-gate')){render();return;}
+ const info=Accounts.info();
+ if($('account-chip'))$('account-chip').innerHTML=KAccountViews.chip(info);
+ if($('account-status'))$('account-status').innerHTML=KAccountViews.banner(info);
+ if($('account-panel'))$('account-panel').innerHTML=KAccountViews.panel(info);
+ if(modalContext?.kind==='account'&&$('account-dialog-panel'))$('account-dialog-panel').innerHTML=KAccountViews.panel(info);
+ if($('save-status'))$('save-status').textContent=info.mode==='account'?(info.sync==='synced'?'Sua estante salva na conta':info.sync==='syncing'?'Sincronizando com sua conta…':'Há mudanças para sincronizar'):storageBlocked?'Armazenamento precisa de atenção':'Sua estante neste navegador';
+}
+function accountDialog(){
+ const info=Accounts.info();
+ if(info.mode!=='account'){if($('modal').open){closeModal();if($('modal').open)return;}Accounts.open('login');return;}
+ dialog('Minha conta','<div id="account-dialog-panel">'+KAccountViews.panel(info)+'</div>','',{kind:'account'});
+}
+function pendingBackup(){const next=Accounts.snapshot()||S;download(JSON.stringify({...next,exportedAt:new Date().toISOString()},null,2),'kindografa-copia-'+C.today()+'.json');toast('Cópia completa gerada. Guarde o arquivo antes de sair.');}
+function showConflict(){
+ const info=Accounts.conflictInfo();if(!info){toast('Não há versões pendentes para revisar.');return;}
+ dialog('Duas versões, suas histórias',KAccountViews.conflict(info),action('Decidir depois','close-modal'),{kind:'account-conflict'});
+}
+async function handleAccountAction(name,id,target){
+ switch(name){
+  case 'account-open':accountDialog();break;
+  case 'account-view':Accounts.open(id);break;
+  case 'account-guest':
+   if(Accounts.info().user){toast('Use Sair antes de abrir a biblioteca sem conta.',true);return;}
+   Accounts.guest();break;
+  case 'account-password':{const input=$(id);if(!input)return;const visible=input.type==='password';input.type=visible?'text':'password';target.setAttribute('aria-pressed',String(visible));target.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');input.focus();break;}
+  case 'account-verify':await Accounts.authAction('verify');break;
+  case 'account-resend':await Accounts.authAction('resend');break;
+  case 'account-retry':await Accounts.retry();break;
+  case 'account-sync':
+   if(Accounts.info().sync==='conflict'){showConflict();return;}
+   await Accounts.flush({pull:true});if(Accounts.info().sync==='conflict')showConflict();break;
+  case 'account-logout':{
+   if($('modal').open&&UI.formTouched){closeModal();if($('modal').open)return;}
+   const result=await Accounts.logout();
+   if(!result.ok&&result.pending)dialog('Antes de sair…','<p>Há mudanças que ainda não chegaram à sua conta. Elas estão guardadas temporariamente nesta aba.</p><p class="small muted">Tente sincronizar ou baixe uma cópia completa antes de sair. Sair sem sincronizar descarta esse rascunho da sessão.</p><div class="stack-sm">'+action('Tentar sincronizar','account-sync','primary')+action('Baixar minha cópia','account-export-pending')+action('Sair e descartar o rascunho','account-logout-discard','danger')+'</div>',action('Continuar aqui','close-modal'),{kind:'account-logout'});
+   else{accountDraft={email:'',name:'',remember:false};render();}break;
+  }
+  case 'account-logout-discard':if(confirm('Sair e remover desta aba as alterações que ainda não foram sincronizadas? Guarde a cópia antes, se quiser preservá-las.')){await Accounts.logout({discardPending:true});accountDraft={email:'',name:'',remember:false};render();}break;
+  case 'account-export-pending':pendingBackup();break;
+  case 'account-conflict':showConflict();break;
+  case 'account-use-cloud':
+  case 'account-merge-cloud':
+  case 'account-keep-local':{
+   const choice=name==='account-use-cloud'?'cloud':name==='account-merge-cloud'?'merge':'local';
+   if(choice==='cloud'&&!confirm('Substituir a biblioteca desta aba pela versão da sua conta? Mudanças locais pendentes serão descartadas.'))return;
+   if(choice==='local'&&!confirm('Enviar a versão desta aba e substituir os dados que estão na sua conta? Essa mudança será vista nos seus outros aparelhos.'))return;
+   const result=await Accounts.resolveConflict(choice);
+   if(result?.ok){closeModal(true);render();if(Accounts.info().sync==='conflict')showConflict();else toast(choice==='merge'?'Bibliotecas mescladas. Nos registros alterados nas duas versões, foram mantidos os dados da conta.':'A versão escolhida foi aplicada. Confira o estado da sincronização.');}
+   else if(result?.error)toast(result.error,true);break;
+  }
+  case 'account-migrate':dialog('Trazer minha biblioteca',KAccountViews.migration(Accounts.migrationInfo()),'',{kind:'account-migrate'});break;
+  case 'account-migrate-confirm':{
+   const result=await Accounts.migrate();if(result.ok){closeModal(true);render();toast('Seus registros foram importados. A biblioteca local original continua preservada.');}else toast(result.error,true);break;
+  }
+  case 'account-setup':dialog('Ativar contas na Kindógrafa','<p>Esta versão já inclui cadastro, entrada e sincronização. A ativação precisa do projeto Firebase do responsável pelo site.</p><p>Abra o arquivo <strong>ativar-contas.html</strong> que acompanha esta atualização. Ele explica a configuração e gera o index.html para publicar no GitHub.</p><p class="small muted">Enquanto isso, sua biblioteca pode continuar sendo usada neste navegador. Faça um backup em Preferências para guardar uma cópia.</p>',action('Entendi','close-modal'),{kind:'account-setup'});break;
+  case 'account-export-cache':download(Accounts.rawCache(),'kindografa-recuperacao-conta-'+C.today()+'.json');toast('Dados de recuperação baixados.');break;
+  case 'account-reset-cache':if(confirm('Redefinir o rascunho local desta sessão e abrir novamente a biblioteca da nuvem? Baixe os dados de recuperação antes, se necessário.'))await Accounts.resetCache();break;
+ }
+}
 function render(){
+ if(Accounts.gate()){renderAccountGate();return;}
+ document.body.classList.remove('account-gate');
  shell();
  const views={home,library,wishlist,diary,map:mapPage,pet:petPage,discover:discovery,extras,settings:settingsPage};
- $('main').innerHTML=(views[UI.tab]||home)()+'<div class="footer-note">Feito de histórias, rabiscos e companhia. &nbsp; ♡ &nbsp; kindógrafa.</div>';
+ $('main').innerHTML='<div id="account-status">'+KAccountViews.banner(Accounts.info())+'</div>'+(views[UI.tab]||home)()+'<div class="footer-note">Feito de histórias, rabiscos e companhia. &nbsp; ♡ &nbsp; kindógrafa.</div>';
  if(window.KDoodles){
   const title=$('main').querySelector('.page-heading');if(title){const el=document.createElement('div');el.className='page-cat-sticker';el.innerHTML=KDoodles.sticker(UI.tab==='pet'?'catface':UI.tab==='diary'?'sleeping':'peek');title.append(el);}
   if(UI.tab==='home'){$('main').querySelectorAll('.section-head h2').forEach((h,i)=>{const d=document.createElement('span');d.className='section-cat-doodle';d.innerHTML=KDoodles.sticker(i%2?'sleeping':'peek');h.append(d);});}
@@ -1774,6 +2626,8 @@ document.addEventListener('click',async e=>{
  if(!target)return;
  e.preventDefault();const a=target.dataset.action,id=target.dataset.id||'',b=getBook(id);
  try{
+  if(a.startsWith('account-')){await handleAccountAction(a,id,target);return;}
+  if(Accounts.gate()&&a!=='close-modal')return;
   switch(a){
    case 'tab':navigate(id);break;
    case 'menu':$('sidebar').classList.add('open');$('screen-overlay').classList.add('show');break;
@@ -1863,7 +2717,12 @@ document.addEventListener('change',async e=>{
  if(t.id==='field-recMood')UI.recMood=t.value;
  if(t.id==='backup-file'){const file=t.files?.[0];t.value='';await importBackup(file);}
 });
-document.addEventListener('submit',e=>{
+document.addEventListener('submit',async e=>{
+ if(e.target.id==='account-form'){
+  e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));data.remember=f.elements.remember?.checked===true;
+  data.email=String(data.email||'').trim();data.name=String(data.name||'').trim();accountDraft={email:data.email,name:data.name,remember:data.remember};
+  await Accounts.authAction(f.dataset.mode,data);return;
+ }
  const f=e.target;if(!['book-form','log-form','pet-form','goal-form'].includes(f.id))return;e.preventDefault();
  if(f.id==='book-form')submitBook(f);
  if(f.id==='log-form')submitLog(f);
@@ -1874,13 +2733,18 @@ document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.hidd
 document.addEventListener('keydown',e=>{const country=e.target.closest?.('[data-country]');if(country&&(e.key==='Enter'||e.key===' ')){e.preventDefault();UI.mapCountry=M.normalize(country.dataset.country);render();}});
 $('modal').addEventListener('cancel',e=>{e.preventDefault();closeModal();});
 $('screen-overlay').addEventListener('click',closeMenu);
-window.addEventListener('storage',e=>{if(e.key==='kindografa')toast('A biblioteca foi alterada em outra aba. Recarregue esta página antes de continuar para ver os dados mais recentes.',true);});
+window.addEventListener('storage',e=>{if(e.key==='kindografa'&&Accounts.info().mode==='guest')toast('A biblioteca foi alterada em outra aba. Recarregue esta página antes de continuar para ver os dados mais recentes.',true);});
+window.addEventListener('beforeunload',e=>{if(Accounts.info().pending){e.preventDefault();e.returnValue='';}});
+window.addEventListener('online',()=>Accounts.onFocus());
+window.addEventListener('focus',()=>Accounts.onFocus());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Accounts.onFocus();});
 let lastKnownDate=C.today();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lastKnownDate!==C.today()){lastKnownDate=C.today();if(!$('modal').open)render();}});
 $('countries-list').innerHTML=M.countries.map(c=>'<option value="'+esc(c.name)+'"></option>').join('');
 render();
 if(loaded.migrated)toast('Sua biblioteca anterior foi reconhecida. Livros, notas e pet continuam aqui.');
 if(loaded.warning&&!loaded.blocked)toast(loaded.warning,true);
+Accounts.start();
 })();
 
 </script>
