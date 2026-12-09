@@ -256,6 +256,13 @@ body.account-gate .app{margin:0;min-height:100dvh}body.account-gate .view{max-wi
 /* Posição prevista antes de salvar uma sessão. */
 #log-progress-preview{color:var(--ink);background:var(--soft);border-left:3px solid var(--sage);padding:10px 12px;border-radius:0 8px 8px 0;line-height:1.6}
 
+/* Uma confirmação curta, dentro do registro que completou o livro. */
+.log-completion{margin-top:18px;padding:18px;border:1px solid var(--sage);border-radius:12px;background:var(--soft);color:var(--ink)}
+.log-completion h3{margin:0 0 8px}
+.log-completion p{margin:0;line-height:1.6}
+.log-completion-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.log-completion-actions .btn{flex:1 1 180px;justify-content:center}
+
 /* Small shared layout for the experiences; reading forms stay compact. */
 .feature-tabs{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:4px;margin:0 0 24px}
 .feature-tabs .btn{white-space:normal;text-align:center}
@@ -910,6 +917,48 @@ body.dark .hero-copy { color-scheme: light; }
     next.logs = next.logs.filter(log => log.id !== id);
     return syncReadingProgress(next);
   }
+  function completionFromLog(state, logId) {
+    const log = (state?.logs || []).find(item => item.id === logId);
+    const book = (state?.books || []).find(item => item.id === log?.book);
+    if (!book || book.status !== 'Lendo' || !Number.isSafeInteger(book.pages) || book.pages <= 0 || !Number.isSafeInteger(log.pages) || log.pages <= 0) return null;
+    const anchors = book.progressAnchors, links = log.progressLinks;
+    // Only an active page contribution can finish a book. Old sessions and
+    // sessions superseded by a manual correction keep their history intact.
+    if (anchors?.version !== 1 || anchors.status !== 'Lendo' || !anchors.pages?.id || links?.version !== 1 || links.bookId !== book.id || links.pages !== anchors.pages.id) return null;
+    const pages = bookProgress(state, book).pages;
+    if (pages < book.pages) return null;
+    return {bookId: book.id, title: book.title, date: log.date, pages, total: book.pages};
+  }
+  function readingCompletion(beforeState, afterState, logId) {
+    const result = completionFromLog(afterState, logId);
+    if (!result) return null;
+    const previous = (beforeState?.logs || []).find(log => log.id === logId);
+    const current = afterState.logs.find(log => log.id === logId);
+    // Date/minute-only edits and reductions must not ask again. A new positive
+    // session can ask even at the limit if an earlier confirmation was declined.
+    if (previous?.book === current.book && current.pages <= previous.pages) return null;
+    return result;
+  }
+  function finishReadingFromLog(state, logId) {
+    const next = normalize(clone(state));
+    const log = next.logs.find(item => item.id === logId);
+    const index = next.books.findIndex(book => book.id === log?.book);
+    if (!log || index < 0) throw new Error('Escolha uma sessão vinculada ao livro que você terminou.');
+    validateLog(log);
+    const previous = next.books[index];
+    // Repeating a confirmation is harmless and never replaces a finish date.
+    if (previous.status === 'Lido') return next;
+    if (previous.status !== 'Lendo') throw new Error('Só é possível concluir por páginas um livro que está marcado como Lendo.');
+    const completion = completionFromLog(next, logId);
+    if (!completion) throw new Error('Essa sessão não completa o andamento atual do livro. Confira o total e as páginas registradas.');
+    const finished = validateBook({...previous, status: 'Lido', currentPage: completion.pages, finished: log.date});
+    // Completion is not a new evaluation. Preserve stored precision and the
+    // entire rating history, including notes from older criteria calculations.
+    finished.rating = previous.rating;
+    next.books[index] = prepareBookProgress(next, finished);
+    if (global.KPetHouse) next.pet.house = global.KPetHouse.reconcile(next);
+    return next;
+  }
   function prepareBookProgress(state, validatedBook) {
     const book = normalizeBook(clone(validatedBook), 0);
     const previous = state.books.find(item => item.id === book.id);
@@ -1320,7 +1369,7 @@ body.dark .hero-copy { color-scheme: light; }
   }
   global.KCore = Object.freeze({KEY, VERSION, STATUS, LIMITS, STAGES, CRITERIA, MAX_RATING_DECIMALS, defaults, normalize, load, persist, today, uid, norm, tags, authorNames, rememberAuthor,
     validDate, dateNumber, rating, roundRating, ratingCompare, displayRating, meanRating, criteriaRating, safeCover, validateBook, validateLog,
-    completedYear, actualFinished, stats, petState, wrappedOffer, merge, bookProgress, withReadingLog, withoutReadingLog, prepareBookProgress});
+    completedYear, actualFinished, stats, petState, wrappedOffer, merge, bookProgress, withReadingLog, withoutReadingLog, prepareBookProgress, readingCompletion, finishReadingFromLog});
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
@@ -4935,13 +4984,14 @@ function diary(){
 }
 function logEditor(bookId='',date='',existing=null){
  const available=S.books.filter(b=>['Lendo','Lido','Abandonado'].includes(b.status)),log=existing||{book:bookId,date:date||C.today(),chapters:'',pages:'',minutes:'',notes:'',mood:''};
- const body='<form id="log-form"><div class="form-grid"><label>Livro<select name="book">'+option('','Leitura avulsa',log.book)+available.map(b=>option(b.id,b.title,log.book)).join('')+'</select></label>'+field('date','Data da leitura',log.date,'date','required max="'+C.today()+'"')+'</div><div class="form-grid" style="margin-top:18px">'+field('chapters','Capítulos lidos',log.chapters,'number','min="0" step="1" placeholder="Ex.: 3"')+field('pages','Páginas lidas',log.pages,'number','min="0" step="1" placeholder="Opcional"')+field('minutes','Minutos de leitura',log.minutes,'number','min="0" step="0.1" placeholder="Opcional"')+'</div><p class="field-help">Preencha pelo menos uma quantidade, apenas com o que leu nesta sessão.</p><p id="log-progress-preview" class="field-help" aria-live="polite" hidden></p><div class="hint" style="margin-top:18px"><strong id="log-xp-preview">Cada leitura faz seu gatinho crescer.</strong><p class="small" style="margin-top:5px">3 XP por capítulo, 1 XP a cada 5 páginas ou 1 XP a cada 10 minutos. Vale o maior valor.</p></div><p id="log-error" role="alert" class="form-error" hidden></p></form>';
+ const body='<form id="log-form"><div class="form-grid"><label>Livro<select name="book">'+option('','Leitura avulsa',log.book)+available.map(b=>option(b.id,b.title,log.book)).join('')+'</select></label>'+field('date','Data da leitura',log.date,'date','required max="'+C.today()+'"')+'</div><div class="form-grid" style="margin-top:18px">'+field('chapters','Capítulos lidos',log.chapters,'number','min="0" step="1" placeholder="Ex.: 3"')+field('pages','Páginas lidas',log.pages,'number','min="0" step="1" placeholder="Opcional"')+field('minutes','Minutos de leitura',log.minutes,'number','min="0" step="0.1" placeholder="Opcional"')+'</div><p class="field-help">Preencha pelo menos uma quantidade, apenas com o que leu nesta sessão.</p><p id="log-progress-preview" class="field-help" aria-live="polite" hidden></p><div class="hint" style="margin-top:18px"><strong id="log-xp-preview">Cada leitura faz seu gatinho crescer.</strong><p class="small" style="margin-top:5px">3 XP por capítulo, 1 XP a cada 5 páginas ou 1 XP a cada 10 minutos. Vale o maior valor.</p></div><section id="log-completion-prompt" class="log-completion" role="group" aria-labelledby="log-completion-title" aria-describedby="log-completion-date" hidden><h3 id="log-completion-title">Você terminou este livro?</h3><p id="log-completion-date" class="small"></p><div class="log-completion-actions">'+action('Sim, terminei','finish-log','primary','','check')+action('Ainda estou lendo','keep-log')+'</div></section><p id="log-error" role="alert" class="form-error" hidden></p></form>';
  dialog(existing?'Editar sessão de leitura':'Registrar leitura',body,action('Cancelar','close-modal')+'<button class="btn primary" type="submit" form="log-form">'+icon('paw')+'Salvar leitura</button>',{kind:'log',log,previewId:log.id||C.uid()});
  updateLogPreview();
 }
 function updateLogPreview(){
  const form=$('log-form'),ctx=modalContext,target=$('log-progress-preview');
  if(!form||ctx?.kind!=='log'||!target)return;
+ resetLogCompletion();
  const fields=Object.fromEntries(new FormData(form)),book=getBook(fields.book);
  target.hidden=true;target.textContent='';
  if(!book||book.status!=='Lendo')return;
@@ -4964,19 +5014,39 @@ function updateLogPreview(){
   target.hidden=false;
  }catch(_){/* A validação completa é apresentada ao salvar a sessão. */}
 }
-function submitLog(form){
+function resetLogCompletion(){
+ const prompt=$('log-completion-prompt'),submit=document.querySelector('button[type="submit"][form="log-form"]');
+ if(prompt)prompt.hidden=true;
+ if(submit)submit.hidden=false;
+ const error=$('log-error');if(error){error.hidden=true;error.textContent='';}
+}
+function submitLog(form,finishChoice=null){
+ if(!form||modalContext?.kind!=='log')return;
+ if(!form.reportValidity())return;
  try{
   const old=modalContext.log,fields=Object.fromEntries(new FormData(form)),book=getBook(fields.book),data=C.validateLog({...old,...fields,id:old.id||modalContext.previewId||C.uid(),bookTitle:book?.title||'Leitura avulsa'});
   if(book?.status==='Quero ler')throw new Error('Mude este livro para “Lendo” antes de registrar uma sessão.');
-  const next=C.withReadingLog(S,data),before=C.petState(S),after=C.petState(next);
+  let next=C.withReadingLog(S,data);
+  const completion=C.readingCompletion(S,next,data.id);
+  if(completion&&finishChoice===null){
+   $('log-completion-date').textContent='“'+completion.title+'” chegou à última página. A data de término será '+fmtDate(completion.date)+', a data desta leitura.';
+   $('log-completion-prompt').hidden=false;
+   $('log-error').hidden=true;
+   document.querySelector('button[type="submit"][form="log-form"]').hidden=true;
+   $('log-completion-prompt').querySelector('[data-action="finish-log"]').focus();
+   return;
+  }
+  if(completion&&finishChoice===true)next=C.finishReadingFromLog(next,data.id);
+  const before=C.petState(S),after=C.petState(next);
   let message=after.level>before.level?S.pet.name+' cresceu! Nova fase: '+after.stage+'.':old.id?'Registro de leitura atualizado.':'Leitura guardada. +'+fnum(data.xp)+' XP para '+S.pet.name+'.';
-  if(book?.status==='Lendo'){
+  if(completion&&finishChoice===true)message='“'+completion.title+'” marcado como Lido em '+fmtDate(completion.date)+'. '+message;
+  else if(book?.status==='Lendo'){
    const start=C.bookProgress(S,book),end=C.bookProgress(next,next.books.find(b=>b.id===book.id));
    if(start.pages!==end.pages)message+=' Você está na página '+fnum(end.pages)+'.';
    else if(start.chapters!==end.chapters)message+=' Você está no capítulo '+fnum(end.chapters)+'.';
   }
   if(commit(next,message)){closeModal(true);render();}
- }catch(e){$('log-error').textContent=e.message;$('log-error').hidden=false;}
+ }catch(e){resetLogCompletion();$('log-error').textContent=e.message;$('log-error').hidden=false;}
 }
 
 function petPage(){
@@ -5058,7 +5128,7 @@ function comparisonHtml(aId,bId){
 }
 function settingsPage(){
  const last=S.lastExport?new Date(S.lastExport).toLocaleDateString('pt-BR'):'Ainda não exportado';
- return heading('O seu cantinho <em>tem o seu jeito.</em>','Ajustes pequenos para uma biblioteca mais sua.')+'<div id="account-panel">'+KAccountViews.panel(Accounts.info())+'</div><div class="settings-layout"><section class="card"><div class="eyebrow">aparência</div><h2>Papel, tinta e patinhas.</h2><p class="small muted">Escolha os detalhes que deixam sua estante aconchegante.</p><div class="row between" style="margin-top:22px"><div><h3>Tema do site</h3><span class="small muted">'+(S.settings.theme==='dark'?'Noite tranquila':'Papel clarinho')+'</span></div>'+action(S.settings.theme==='dark'?'Usar tema claro':'Usar tema escuro','theme','', '',S.settings.theme==='dark'?'sun':'moon')+'</div><hr><h3>Cor dos detalhes</h3><div class="swatches">'+[['sage','#6b805f','Verde sálvia'],['rose','#a16f60','Rosa antigo'],['lavender','#8a7293','Lavanda']].map(([key,color,name])=>'<button class="swatch '+(S.settings.accent===key?'selected':'')+'" style="--c:'+color+'" data-action="accent" data-id="'+key+'" aria-label="'+name+'" title="'+name+'"></button>').join('')+'</div><hr><div class="row between"><div><h3>Meta anual</h3><p class="small muted">'+(S.goals?.[C.today().slice(0,4)]||S.goal)+' livros em '+C.today().slice(0,4)+'</p></div>'+action('Ajustar','goal','','','edit')+'</div><hr><h3>Meu gatinho</h3><p class="small muted">Seu pet tem um ateliê com pelagens e acessórios combináveis.</p>'+action('Abrir o ateliê','customize-pet','ghost','','arrow')+'</section><section class="card"><div class="eyebrow">sua biblioteca merece cuidado</div><h2>Guarde suas histórias.</h2><p class="small muted">'+(Accounts.info().mode==='account'?'Sua conta guarda livros, avaliações, registros e pet na nuvem. Confira a indicação de sincronização antes de fechar; o backup também permite manter uma cópia com você.':'Seus livros, registros, avaliações e o pet ficam neste navegador. O backup leva tudo em um arquivo para guardar ou importar em outro dispositivo.')+'</p><dl class="definition-list" style="margin:22px 0"><dt>Livros cadastrados</dt><dd>'+S.books.length+'</dd><dt>Sessões de leitura</dt><dd>'+S.logs.length+'</dd><dt>Último backup exportado</dt><dd>'+esc(last)+'</dd></dl><div class="stack-sm">'+action('Exportar minha biblioteca','export','primary full','','download')+action('Importar um backup','import','full','','upload')+action('Exportar livros em CSV','export-csv','full','','list')+'</div><input id="backup-file" type="file" accept=".json,application/json" hidden><div class="privacy-note">'+icon('shield')+'<p>'+(Accounts.info().mode==='account'?'Entre na mesma conta em outro aparelho para abrir sua biblioteca. Em um aparelho compartilhado, use Sair ao terminar. Dados pendentes ficam temporariamente nesta aba até serem sincronizados.':'Sem uma conta, esta biblioteca é compartilhada por quem usa este perfil do navegador e não sincroniza entre aparelhos. Entre na sua conta para usar sua biblioteca pessoal na nuvem.')+'</p></div>'+(storageBlocked?'<div class="hint error" style="margin-top:20px">'+esc(loaded.warning)+'<div style="margin-top:10px">'+action('Baixar dados para recuperação','export-raw','small','','download')+'</div></div>':'')+'</section>'+(Kindle?Kindle.cardHtml():'')+'<section class="card"><div class="eyebrow">como cada história entra no percurso</div><h2>Cada status tem seu lugar.</h2><div class="stack-sm"><p class="small"><strong>Quero ler:</strong> lista de desejos, sem datas nem nota final.</p><p class="small"><strong>Lendo:</strong> início, progresso e mapa das leituras em andamento.</p><p class="small"><strong>Lido:</strong> término, nota, ranking e estatísticas de conclusão.</p><p class="small"><strong>Abandonado:</strong> histórico preservado, sem contar como concluído.</p></div><hr><p class="small muted">O Wrapped é liberado na página inicial no último dia do mês. Se você não abrir nesse dia, o resumo fica disponível no mês seguinte. Ele considera as conclusões datadas e as sessões de leitura do período.</p></section><section class="card"><div class="eyebrow">fichas e fontes</div><h2>Um catálogo que se amplia.</h2><p class="small"><strong>'+Catalog.catalogStats.books+' livros de '+Catalog.catalogStats.authors+' autorias no catálogo incluído.</strong> As consultas online ampliam essa seleção.</p><p class="small muted">Busca por título, autoria ou ISBN na Open Library e no Google Livros, com fichas complementares de vários gêneros. As correspondências são ordenadas pelo livro procurado, sem prioridade por nacionalidade ou editora.</p><p class="small muted">Informações variam entre edições. Capas de livros não incluídos no catálogo local dependem de internet; você pode selecionar uma edição ou adicionar uma imagem.</p><p class="small muted">Recomendações usam afinidades de gênero e assunto informadas nos catálogos. Revise dados sugeridos antes de salvar.</p><hr><div class="row wrap"><a href="https://openlibrary.org/" class="small" target="_blank" rel="noopener noreferrer">Open Library</a><a href="https://books.google.com/" class="small" target="_blank" rel="noopener noreferrer">Google Livros</a><a href="https://www.naturalearthdata.com/" class="small" target="_blank" rel="noopener noreferrer">Natural Earth</a></div><p class="field-help" style="margin-top:19px">Kindógrafa · edição 4.6 · páginas & patinhas</p></section></div>';
+ return heading('O seu cantinho <em>tem o seu jeito.</em>','Ajustes pequenos para uma biblioteca mais sua.')+'<div id="account-panel">'+KAccountViews.panel(Accounts.info())+'</div><div class="settings-layout"><section class="card"><div class="eyebrow">aparência</div><h2>Papel, tinta e patinhas.</h2><p class="small muted">Escolha os detalhes que deixam sua estante aconchegante.</p><div class="row between" style="margin-top:22px"><div><h3>Tema do site</h3><span class="small muted">'+(S.settings.theme==='dark'?'Noite tranquila':'Papel clarinho')+'</span></div>'+action(S.settings.theme==='dark'?'Usar tema claro':'Usar tema escuro','theme','', '',S.settings.theme==='dark'?'sun':'moon')+'</div><hr><h3>Cor dos detalhes</h3><div class="swatches">'+[['sage','#6b805f','Verde sálvia'],['rose','#a16f60','Rosa antigo'],['lavender','#8a7293','Lavanda']].map(([key,color,name])=>'<button class="swatch '+(S.settings.accent===key?'selected':'')+'" style="--c:'+color+'" data-action="accent" data-id="'+key+'" aria-label="'+name+'" title="'+name+'"></button>').join('')+'</div><hr><div class="row between"><div><h3>Meta anual</h3><p class="small muted">'+(S.goals?.[C.today().slice(0,4)]||S.goal)+' livros em '+C.today().slice(0,4)+'</p></div>'+action('Ajustar','goal','','','edit')+'</div><hr><h3>Meu gatinho</h3><p class="small muted">Seu pet tem um ateliê com pelagens e acessórios combináveis.</p>'+action('Abrir o ateliê','customize-pet','ghost','','arrow')+'</section><section class="card"><div class="eyebrow">sua biblioteca merece cuidado</div><h2>Guarde suas histórias.</h2><p class="small muted">'+(Accounts.info().mode==='account'?'Sua conta guarda livros, avaliações, registros e pet na nuvem. Confira a indicação de sincronização antes de fechar; o backup também permite manter uma cópia com você.':'Seus livros, registros, avaliações e o pet ficam neste navegador. O backup leva tudo em um arquivo para guardar ou importar em outro dispositivo.')+'</p><dl class="definition-list" style="margin:22px 0"><dt>Livros cadastrados</dt><dd>'+S.books.length+'</dd><dt>Sessões de leitura</dt><dd>'+S.logs.length+'</dd><dt>Último backup exportado</dt><dd>'+esc(last)+'</dd></dl><div class="stack-sm">'+action('Exportar minha biblioteca','export','primary full','','download')+action('Importar um backup','import','full','','upload')+action('Exportar livros em CSV','export-csv','full','','list')+'</div><input id="backup-file" type="file" accept=".json,application/json" hidden><div class="privacy-note">'+icon('shield')+'<p>'+(Accounts.info().mode==='account'?'Entre na mesma conta em outro aparelho para abrir sua biblioteca. Em um aparelho compartilhado, use Sair ao terminar. Dados pendentes ficam temporariamente nesta aba até serem sincronizados.':'Sem uma conta, esta biblioteca é compartilhada por quem usa este perfil do navegador e não sincroniza entre aparelhos. Entre na sua conta para usar sua biblioteca pessoal na nuvem.')+'</p></div>'+(storageBlocked?'<div class="hint error" style="margin-top:20px">'+esc(loaded.warning)+'<div style="margin-top:10px">'+action('Baixar dados para recuperação','export-raw','small','','download')+'</div></div>':'')+'</section>'+(Kindle?Kindle.cardHtml():'')+'<section class="card"><div class="eyebrow">como cada história entra no percurso</div><h2>Cada status tem seu lugar.</h2><div class="stack-sm"><p class="small"><strong>Quero ler:</strong> lista de desejos, sem datas nem nota final.</p><p class="small"><strong>Lendo:</strong> início, progresso e mapa das leituras em andamento.</p><p class="small"><strong>Lido:</strong> término, nota, ranking e estatísticas de conclusão.</p><p class="small"><strong>Abandonado:</strong> histórico preservado, sem contar como concluído.</p></div><hr><p class="small muted">O Wrapped é liberado na página inicial no último dia do mês. Se você não abrir nesse dia, o resumo fica disponível no mês seguinte. Ele considera as conclusões datadas e as sessões de leitura do período.</p></section><section class="card"><div class="eyebrow">fichas e fontes</div><h2>Um catálogo que se amplia.</h2><p class="small"><strong>'+Catalog.catalogStats.books+' livros de '+Catalog.catalogStats.authors+' autorias no catálogo incluído.</strong> As consultas online ampliam essa seleção.</p><p class="small muted">Busca por título, autoria ou ISBN na Open Library e no Google Livros, com fichas complementares de vários gêneros. As correspondências são ordenadas pelo livro procurado, sem prioridade por nacionalidade ou editora.</p><p class="small muted">Informações variam entre edições. Capas de livros não incluídos no catálogo local dependem de internet; você pode selecionar uma edição ou adicionar uma imagem.</p><p class="small muted">Recomendações usam afinidades de gênero e assunto informadas nos catálogos. Revise dados sugeridos antes de salvar.</p><hr><div class="row wrap"><a href="https://openlibrary.org/" class="small" target="_blank" rel="noopener noreferrer">Open Library</a><a href="https://books.google.com/" class="small" target="_blank" rel="noopener noreferrer">Google Livros</a><a href="https://www.naturalearthdata.com/" class="small" target="_blank" rel="noopener noreferrer">Natural Earth</a></div><p class="field-help" style="margin-top:19px">Kindógrafa · edição 4.7 · páginas & patinhas</p></section></div>';
 }
 function download(blob,name,type='application/json'){
  const file=blob instanceof Blob?blob:new Blob([blob],{type}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -5266,6 +5336,8 @@ document.addEventListener('click',async e=>{
    case 'log':logEditor(id);break;
    case 'log-date':logEditor('',id);break;
    case 'edit-log':{const l=S.logs.find(x=>x.id===id);if(l)logEditor('','',l);break;}
+   case 'finish-log':submitLog($('log-form'),true);break;
+   case 'keep-log':submitLog($('log-form'),false);break;
    case 'delete-log':if(confirm('Excluir esta sessão? O andamento vinculado e o XP serão recalculados.')){if(commit(C.withoutReadingLog(S,id),'Sessão excluída.'))render();}break;
    case 'calendar-prev':changeMonth(-1);break;
    case 'calendar-next':changeMonth(1);break;
